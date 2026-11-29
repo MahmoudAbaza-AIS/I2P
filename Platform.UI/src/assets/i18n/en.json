@@ -79,7 +79,8 @@
       "label": "Designer tools",
       "file": "File",
       "import": "Import SVG",
-      "export": "Export SVG + JSON",
+      "export": "Export SVG + JSON (.zip)…",
+      "exportHint": "Save the edited SVG and its JSON definition together in one ZIP file and choose where to save it",
       "history": "History",
       "undo": "Undo",
       "redo": "Redo",
@@ -136,12 +137,18 @@
       "tooLarge": "The SVG file exceeds the 10 MB limit.",
       "invalidSvg": "The selected file is not valid SVG.",
       "noSvgRoot": "The selected document does not have an SVG root element.",
-      "loadFailed": "The symbol file could not be loaded."
+      "loadFailed": "The symbol file could not be loaded.",
+      "exportFailed": "The file could not be saved. Check that the location is writable and try again."
+    },
+    "export": {
+      "zipType": "ZIP archive (SVG + JSON)"
     },
     "status": {
       "empty": "Open a symbol to begin.",
       "imported": "Opened {{name}}. Use Ctrl/Cmd + click to select multiple parts.",
-      "exported": "Exported {{name}}.svg and {{name}}.json.",
+      "saved": "Saved {{file}}.",
+      "downloaded": "{{file}} was sent to your browser's downloads.",
+      "exportCancelled": "Export cancelled.",
       "undone": "Undone.",
       "redone": "Redone.",
       "locked": "Part locked against canvas dragging.",

@@ -9,7 +9,7 @@ import {
 } from '../testing/symbol-fixtures';
 import { buildBreakdown } from './symbol-breakdown.service';
 import { addText, rename, setStyle, toggleLock } from './symbol-edit.service';
-import { exportSymbol } from './symbol-export.service';
+import { exportSymbol, exportSymbolPackage } from './symbol-export.service';
 import { SymbolHistoryService } from './symbol-history.service';
 
 const NOW = '2026-11-23T00:00:00.000Z';
@@ -41,6 +41,28 @@ describe('symbol export', () => {
     const ids = buildBreakdown(doc).flat.map((p) => p.id);
     const again = docFrom(exportSymbol(doc, 'x', NOW).svg);
     expect(buildBreakdown(again).flat.map((p) => p.id)).toEqual(ids);
+  });
+
+  it('bundles <name>.svg and <name>.json (pointing at the SVG) in <name>.zip', () => {
+    const doc = docFrom(readSample('icons/tile-bed.svg'));
+    const pkg = exportSymbolPackage(doc, 'Tile bed', NOW);
+    expect(pkg.fileName).toBe('Tile-bed.zip');
+    // Entries are stored uncompressed, so the archive text holds both files verbatim.
+    const text = new TextDecoder().decode(pkg.zip);
+    const single = exportSymbol(doc, 'Tile bed', NOW, 'Tile-bed.svg');
+    expect(text).toContain('Tile-bed.svg');
+    expect(text).toContain('Tile-bed.json');
+    expect(text).toContain(single.svg);
+    expect(text).toContain(JSON.stringify(single.definition, null, 2));
+    expect(single.definition.svgFile).toBe('Tile-bed.svg');
+  });
+
+  it('points the JSON definition at the SVG file name it was saved as', () => {
+    const doc = docFrom(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect/></svg>',
+    );
+    expect(exportSymbol(doc, 'x', NOW).definition.svgFile).toBe('symbol.svg');
+    expect(exportSymbol(doc, 'x', NOW, 'pump-01.svg').definition.svgFile).toBe('pump-01.svg');
   });
 
   it('writes POC-compatible metadata attributes and JSON schema v1', () => {

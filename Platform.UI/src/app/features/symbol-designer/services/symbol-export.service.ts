@@ -2,11 +2,20 @@ import { Injectable } from '@angular/core';
 import { SymbolDefinition, SymbolDocument, SymbolElementMetadata } from '../models/symbol.model';
 import { SymbolPart } from '../models/symbol-part.model';
 import { SVG_NS, num, readViewBox } from '../utils/svg-dom';
+import { safeFileName } from '../utils/file';
+import { createZip } from '../utils/zip';
 import { buildBreakdown } from './symbol-breakdown.service';
 
 export interface SymbolExport {
   readonly svg: string;
   readonly definition: SymbolDefinition;
+}
+
+/** The SVG and its JSON definition bundled in one ZIP archive. */
+export interface SymbolPackage {
+  /** Suggested archive name, e.g. `pump-01.zip`. */
+  readonly fileName: string;
+  readonly zip: Uint8Array<ArrayBuffer>;
 }
 
 /** Visit `a` and its structural twin `b` (a deep clone) in parallel. */
@@ -36,8 +45,14 @@ function optStr(el: Element, attr: string): string | undefined {
  * annotated with the persistent part metadata (POC-compatible attributes:
  * `data-symbol-element`, `data-name`, `data-role`, `data-locked`) and parts
  * without an `id` receive their deterministic part id.
+ * `svgFile` is the SVG file name the JSON definition refers to.
  */
-export function exportSymbol(doc: SymbolDocument, name: string, createdAt: string): SymbolExport {
+export function exportSymbol(
+  doc: SymbolDocument,
+  name: string,
+  createdAt: string,
+  svgFile = 'symbol.svg',
+): SymbolExport {
   const breakdown = buildBreakdown(doc);
   const clone = doc.root.cloneNode(true) as SVGSVGElement;
   const elements: SymbolElementMetadata[] = [];
@@ -63,7 +78,7 @@ export function exportSymbol(doc: SymbolDocument, name: string, createdAt: strin
       width: vb.width,
       height: vb.height,
       viewBox: `${vb.x} ${vb.y} ${vb.width} ${vb.height}`,
-      svgFile: 'symbol.svg',
+      svgFile,
       elements,
       createdAt,
     },
@@ -104,9 +119,44 @@ function describe(el: Element, part: SymbolPart): SymbolElementMetadata {
   };
 }
 
+/**
+ * Bundle the exported symbol as `<base>.zip` containing `<base>.svg` and
+ * `<base>.json`; the definition's `svgFile` points at the SVG entry.
+ */
+export function exportSymbolPackage(
+  doc: SymbolDocument,
+  name: string,
+  createdAt: string,
+): SymbolPackage {
+  const base = safeFileName(name);
+  const svgFile = `${base}.svg`;
+  const out = exportSymbol(doc, name, createdAt, svgFile);
+  const zip = createZip(
+    [
+      { name: svgFile, content: out.svg },
+      { name: `${base}.json`, content: JSON.stringify(out.definition, null, 2) },
+    ],
+    new Date(createdAt),
+  );
+  return { fileName: `${base}.zip`, zip };
+}
+
 @Injectable({ providedIn: 'root' })
 export class SymbolExportService {
-  export(doc: SymbolDocument, name: string, createdAt = new Date().toISOString()): SymbolExport {
-    return exportSymbol(doc, name, createdAt);
+  export(
+    doc: SymbolDocument,
+    name: string,
+    svgFile?: string,
+    createdAt = new Date().toISOString(),
+  ): SymbolExport {
+    return exportSymbol(doc, name, createdAt, svgFile);
+  }
+
+  exportPackage(
+    doc: SymbolDocument,
+    name: string,
+    createdAt = new Date().toISOString(),
+  ): SymbolPackage {
+    return exportSymbolPackage(doc, name, createdAt);
   }
 }

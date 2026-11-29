@@ -19,7 +19,7 @@ import {
 import { SymbolExportService } from '../services/symbol-export.service';
 import { SymbolHistoryService } from '../services/symbol-history.service';
 import { SymbolLibraryService } from '../services/symbol-library.service';
-import { downloadText, safeFileName } from '../utils/file';
+import { saveFile } from '../utils/file';
 import { DEFAULT_VIEWPORT, Viewport, ZOOM_STEP, pan, zoomAt } from '../utils/viewport';
 
 export type LoadState = 'idle' | 'loading' | 'ready' | 'error';
@@ -68,6 +68,8 @@ export class SymbolDesignerStore {
   readonly loadError = signal<LoadError | null>(null);
   readonly activeSource = signal<string | null>(null);
   readonly imported = signal<readonly ImportedSymbol[]>([]);
+  /** A save dialog / write is in progress (one export at a time). */
+  readonly exporting = signal(false);
 
   // ── Selection ──────────────────────────────────────────────────────────
   readonly selection = signal<readonly string[]>([]);
@@ -428,19 +430,36 @@ export class SymbolDesignerStore {
 
   // ── Export ─────────────────────────────────────────────────────────────
 
-  exportFiles(): void {
+  /**
+   * Save the edited SVG and its JSON definition as one ZIP archive. One save
+   * dialog: the user picks the location and name once (log D28).
+   */
+  async exportPackage(): Promise<void> {
     const doc = this.doc();
-    if (!doc) return;
-    const name = this.symbolName().trim() || 'symbol';
-    const base = safeFileName(name);
-    const out = this.exporter.export(doc, name);
-    downloadText(this.document, `${base}.svg`, out.svg, 'image/svg+xml');
-    downloadText(
-      this.document,
-      `${base}.json`,
-      JSON.stringify(out.definition, null, 2),
-      'application/json',
-    );
-    this.setStatus({ key: 'symbolDesigner.status.exported', params: { name: base } });
+    if (!doc || this.exporting()) return;
+    const pkg = this.exporter.exportPackage(doc, this.symbolName().trim() || 'symbol');
+
+    this.exporting.set(true);
+    try {
+      const result = await saveFile(this.document, {
+        suggestedName: pkg.fileName,
+        content: new Blob([pkg.zip], { type: 'application/zip' }),
+        mime: 'application/zip',
+        extension: '.zip',
+        description: this.transloco.translate('symbolDesigner.export.zipType'),
+      });
+      if (result.outcome === 'cancelled') {
+        this.setStatus({ key: 'symbolDesigner.status.exportCancelled' });
+        return;
+      }
+      this.setStatus({
+        key: `symbolDesigner.status.${result.outcome}`,
+        params: { file: result.fileName },
+      });
+    } catch {
+      this.setStatus({ key: 'symbolDesigner.errors.exportFailed' }, 'warn');
+    } finally {
+      this.exporting.set(false);
+    }
   }
 }
