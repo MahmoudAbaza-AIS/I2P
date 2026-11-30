@@ -1,5 +1,7 @@
 import { DOCUMENT, Injectable, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoService } from '@jsverse/transloco';
+import { filter, map, merge } from 'rxjs';
 import { StatusMessage, SymbolCommand } from '../models/symbol-command.model';
 import {
   EditTransform,
@@ -20,6 +22,7 @@ import { SymbolExportService } from '../services/symbol-export.service';
 import { SymbolHistoryService } from '../services/symbol-history.service';
 import { SymbolLibraryService } from '../services/symbol-library.service';
 import { saveFile } from '../utils/file';
+import { PartNameTranslator, formatPartLabel } from '../utils/part-naming';
 import { DEFAULT_VIEWPORT, Viewport, ZOOM_STEP, pan, zoomAt } from '../utils/viewport';
 
 export type LoadState = 'idle' | 'loading' | 'ready' | 'error';
@@ -62,6 +65,38 @@ export class SymbolDesignerStore {
   readonly roots = computed<readonly SymbolPart[]>(() => this.breakdown()?.roots ?? []);
   readonly partCount = computed(() => this.breakdown()?.flat.length ?? 0);
   readonly hasDocument = computed(() => this.doc() !== null);
+
+  /**
+   * Bumps when the UI language changes or its translations finish loading, so
+   * translated part names refresh (Transloco translates synchronously from loaded files).
+   */
+  private readonly i18nVersion = toSignal(
+    merge(
+      this.transloco.langChanges$,
+      this.transloco.events$.pipe(filter((e) => e.type === 'translationLoadSuccess')),
+    ).pipe(map((_, i) => i + 1)),
+    { initialValue: 0 },
+  );
+  /** Translated automatic names, cached per label for the current language. */
+  private readonly partNameCache = computed(() => {
+    this.i18nVersion();
+    return new Map<string, string>();
+  });
+  private readonly translatePartName: PartNameTranslator = (key, params) =>
+    this.transloco.translate(`symbolDesigner.partNames.${key}`, params);
+
+  /** Display name of a part: its user-given name, else its automatic name in the UI language. */
+  partName(part: SymbolPart): string {
+    if (!part.label) return part.name;
+    const cache = this.partNameCache();
+    const key = JSON.stringify(part.label);
+    let name = cache.get(key);
+    if (name === undefined) {
+      name = formatPartLabel(part.label, this.translatePartName);
+      cache.set(key, name);
+    }
+    return name;
+  }
 
   readonly symbolName = signal('');
   readonly loadState = signal<LoadState>('idle');

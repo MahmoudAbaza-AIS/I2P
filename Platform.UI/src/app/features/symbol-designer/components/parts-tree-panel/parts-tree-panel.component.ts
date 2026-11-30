@@ -96,9 +96,8 @@ const KIND_ICON: Readonly<Record<PartKind, DesignerIconName>> = {
               <span class="sd-tree__kind" [attr.data-kind]="row.part.kind"
                 ><app-designer-icon [name]="kindIcon[row.part.kind]"
               /></span>
-              <span class="sd-tree__name" dir="auto" [title]="row.part.name">{{
-                row.part.name
-              }}</span>
+              @let name = store.partName(row.part);
+              <span class="sd-tree__name" dir="auto" [title]="name">{{ name }}</span>
               <span class="sd-tree__tag sd-ltr">{{ row.part.tag }}</span>
               <span class="sd-tree__actions">
                 <button

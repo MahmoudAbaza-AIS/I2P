@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { REPRESENTATIVE, docFrom, readSample } from '../testing/symbol-fixtures';
 import { SymbolPart } from '../models/symbol-part.model';
-import { allocatePartId, buildBreakdown, defaultPartName } from './symbol-breakdown.service';
+import { allocatePartId, buildBreakdown } from './symbol-breakdown.service';
 
 const svg = (body: string) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${body}</svg>`;
@@ -70,14 +70,32 @@ describe('symbol breakdown', () => {
     ).toBeNull();
   });
 
-  it('derives default names like the POC', () => {
+  it('names parts by what they look like, numbering look-alike siblings top to bottom', () => {
     const doc = docFrom(
-      svg('<text>  A very long label that keeps going on </text><rect id="x"/><path/>'),
+      svg(
+        '<text>  A very long label that keeps going on </text>' +
+          '<rect id="pump_body" width="10" height="4"/>' +
+          '<path d="M0 5 H20" stroke="#ffffff"/><path d="M0 9 H20" stroke="#ffffff"/>' +
+          '<g clip-path="url(#c)"><circle r="3" fill="#ef4444"/><circle r="2" fill="#ef4444"/></g>',
+      ),
     );
-    const [text, rect, path] = Array.from(doc.root.children);
-    expect(defaultPartName(text)).toBe('A very long label that ke…');
-    expect(defaultPartName(rect)).toBe('x');
-    expect(defaultPartName(path)).toBe('Path');
+    const names = buildBreakdown(doc).flat.map((p) => p.name);
+    expect(names).toEqual([
+      'A very long label that ke…',
+      'Pump body', // meaningful source id wins
+      'White horizontal line 2', // document order is bottom-up; the tree lists topmost first
+      'White horizontal line 1',
+      'Clipped group · circle ×2',
+      'Red circle 2',
+      'Red circle 1',
+    ]);
+  });
+
+  it('keeps user-given names and exposes the automatic label only for unnamed parts', () => {
+    const doc = docFrom(svg('<rect data-name="Tank" width="4" height="4"/><circle r="2"/>'));
+    const [tank, dot] = buildBreakdown(doc).flat;
+    expect([tank.name, tank.label]).toEqual(['Tank', null]);
+    expect([dot.name, dot.label?.shape]).toEqual(['Black circle', 'circle']);
   });
 
   it('reports hidden parts', () => {

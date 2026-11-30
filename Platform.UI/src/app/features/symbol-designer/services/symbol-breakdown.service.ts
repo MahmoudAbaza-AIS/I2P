@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import {
   IDENTITY_EDIT_TRANSFORM,
+  PartLabel,
   PartMeta,
   SYMBOL_ROLES,
   SymbolElementRole,
@@ -14,6 +15,14 @@ import {
   inlineStyleValue,
   partKind,
 } from '../utils/svg-dom';
+import {
+  describeGroup,
+  describeLeaf,
+  englishPartNames,
+  formatPartLabel,
+  labelKey,
+  namingContext,
+} from '../utils/part-naming';
 
 /**
  * Editor attributes written by the POC (and by our exporter). On import they
@@ -90,17 +99,6 @@ export function newMeta(id: string, overrides: Partial<PartMeta> = {}): PartMeta
     pivot: null,
     ...overrides,
   };
-}
-
-/** Default display name (POC `defaultLayerName`, minus the random id). */
-export function defaultPartName(el: Element): string {
-  const tag = el.localName;
-  if (tag === 'text') {
-    const content = (el.textContent ?? '').trim();
-    if (content) return content.length > 28 ? content.slice(0, 25) + '…' : content;
-  }
-  const id = el.getAttribute('id');
-  return id || tag[0].toUpperCase() + tag.slice(1);
 }
 
 export function isElementVisible(el: Element): boolean {
@@ -184,13 +182,17 @@ export function buildBreakdown(doc: SymbolDocument): BreakdownResult {
       doc.meta.set(el, newMeta(allocatePartId(doc, 'part'), { role: initialRole(el) }));
   });
 
+  const labels = autoLabels(doc, order);
+
   for (let i = order.length - 1; i >= 0; i--) {
     const { el, parent, depth } = order[i];
     const m = doc.meta.get(el)!;
     const kids = (childrenOf.get(el) ?? []).slice();
+    const auto = labels.get(el)!;
     const part: SymbolPart = {
       id: m.id,
-      name: m.name ?? defaultPartName(el),
+      name: m.name ?? formatPartLabel(auto, englishPartNames),
+      label: m.name ? null : auto,
       tag: el.localName,
       kind: partKind(el.localName),
       role: m.role,
@@ -209,6 +211,62 @@ export function buildBreakdown(doc: SymbolDocument): BreakdownResult {
   }
   for (const { el } of order) flat.push(partOf.get(el)!);
   return { roots: childrenOf.get(null) ?? [], flat, byId, partOf };
+}
+
+/**
+ * Automatic labels for every part (log D29): leaves from geometry/paint,
+ * groups from their children (computed bottom-up), then an ordinal for
+ * siblings that would otherwise share a name ("White line 1", "White line 2"),
+ * numbered top to bottom as the parts tree lists them.
+ */
+function autoLabels(
+  doc: SymbolDocument,
+  order: readonly { el: Element; parent: Element | null }[],
+): Map<Element, PartLabel> {
+  const ctx = namingContext(doc.root);
+  const raw = new Map<Element, PartLabel>();
+  const kids = new Map<Element | null, Element[]>();
+  for (const { el, parent } of order) {
+    const list = kids.get(parent) ?? [];
+    list.push(el);
+    kids.set(parent, list);
+  }
+  // Reverse document order visits children before their parent.
+  for (let i = order.length - 1; i >= 0; i--) {
+    const { el } = order[i];
+    raw.set(
+      el,
+      el.localName === 'g'
+        ? describeGroup(
+            el,
+            (kids.get(el) ?? []).map((k) => raw.get(k)!),
+            ctx,
+          )
+        : describeLeaf(el, ctx),
+    );
+  }
+
+  const out = new Map<Element, PartLabel>();
+  for (const siblings of kids.values()) {
+    const byKey = new Map<string, Element[]>();
+    // Topmost (last painted) first, matching the tree.
+    for (let i = siblings.length - 1; i >= 0; i--) {
+      const el = siblings[i];
+      if (doc.meta.get(el)?.name) continue; // user-named parts keep their own name
+      const key = labelKey(raw.get(el)!);
+      const list = byKey.get(key) ?? [];
+      list.push(el);
+      byKey.set(key, list);
+    }
+    for (const list of byKey.values()) {
+      list.forEach((el, i) => {
+        const label = raw.get(el)!;
+        out.set(el, list.length > 1 ? { ...label, index: i + 1 } : label);
+      });
+    }
+    for (const el of siblings) if (!out.has(el)) out.set(el, raw.get(el)!);
+  }
+  return out;
 }
 
 /** Nearest ancestor-or-self element that is a part. */

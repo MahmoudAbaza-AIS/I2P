@@ -87,7 +87,9 @@ let uid = 0;
               <input
                 class="sd-input"
                 dir="auto"
-                [value]="part.name"
+                [value]="part.label ? '' : part.name"
+                [placeholder]="store.partName(part)"
+                [title]="'symbolDesigner.props.autoNameHint' | transloco"
                 (input)="store.rename(value($event))"
               />
             </label>

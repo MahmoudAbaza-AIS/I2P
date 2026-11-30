@@ -188,6 +188,7 @@
       "multiHint": "{{count}} parts selected. Properties apply to the first selected part.",
       "partId": "Part id",
       "objectName": "Part name",
+      "autoNameHint": "Leave empty to use the automatic name, which describes the part's shape and colour.",
       "role": "Semantic role",
       "roleHelp": "The role classifies the part. Its SVG type decides which controls are available.",
       "textContent": "Text content",
@@ -263,6 +264,99 @@
         "photos": "Photos",
         "shapes": "Shapes"
       }
+    },
+    "partNames": {
+      "shapes": {
+        "circle": "circle",
+        "ellipse": "ellipse",
+        "ring": "ring",
+        "arc": "arc",
+        "arcBand": "arc band",
+        "sector": "pie slice",
+        "circleSegment": "circle segment",
+        "square": "square",
+        "rectangle": "rectangle",
+        "roundedSquare": "rounded square",
+        "roundedRectangle": "rounded rectangle",
+        "pill": "pill",
+        "barHorizontal": "horizontal bar",
+        "barVertical": "vertical bar",
+        "barDiagonal": "diagonal bar",
+        "lineHorizontal": "horizontal line",
+        "lineVertical": "vertical line",
+        "lineDiagonal": "diagonal line",
+        "polyline": "polyline",
+        "triangle": "triangle",
+        "diamond": "diamond",
+        "parallelogram": "parallelogram",
+        "trapezoid": "trapezoid",
+        "quadrilateral": "quadrilateral",
+        "pentagon": "pentagon",
+        "hexagon": "hexagon",
+        "octagon": "octagon",
+        "polygon": "polygon",
+        "star": "star",
+        "curve": "curve",
+        "roundedShape": "rounded shape",
+        "teardrop": "teardrop",
+        "leaf": "leaf",
+        "curvedShape": "curved shape",
+        "outlinedText": "outlined text",
+        "compound": "compound shape",
+        "shape": "shape",
+        "image": "image",
+        "text": "text",
+        "instance": "instance",
+        "group": "group"
+      },
+      "colors": {
+        "red": "red",
+        "orange": "orange",
+        "yellow": "yellow",
+        "green": "green",
+        "teal": "teal",
+        "cyan": "cyan",
+        "blue": "blue",
+        "purple": "purple",
+        "pink": "pink",
+        "brown": "brown",
+        "gray": "gray",
+        "black": "black",
+        "white": "white"
+      },
+      "tone": {
+        "light": "light {{color}}",
+        "dark": "dark {{color}}"
+      },
+      "paint": {
+        "fill": "{{color}} {{shape}}",
+        "outline": "{{color}} {{shape}} outline",
+        "outlinePlain": "{{shape}} outline",
+        "gradient": "{{color}} gradient {{shape}}",
+        "gradientPlain": "gradient {{shape}}",
+        "pattern": "patterned {{shape}}"
+      },
+      "counted": {
+        "polygon": "{{shape}} ({{count}} sides)",
+        "star": "{{count}}-point {{shape}}",
+        "compound": "{{shape}} ({{count}} pieces)",
+        "group": "{{shape}} ({{count}} parts)"
+      },
+      "groups": {
+        "plain": "group",
+        "clip": "clipped group",
+        "mask": "masked group",
+        "shadow": "group with shadow",
+        "blur": "blurred group",
+        "filter": "filtered group"
+      },
+      "repeated": "{{of}} ×{{count}}",
+      "hollow": "{{shape}} with hole",
+      "groupOf": "{{shape}} · {{of}} ×{{count}}",
+      "groupSingle": "{{shape}} · {{inner}}",
+      "emptyGroup": "empty {{shape}}",
+      "instanceOf": "instance of {{inner}}",
+      "indexed": "{{name}} {{index}}"
     }
   }
 }

@@ -188,6 +188,7 @@
       "multiHint": "تم تحديد {{count}} أجزاء. تُطبَّق الخصائص على أول جزء محدد.",
       "partId": "معرّف الجزء",
       "objectName": "اسم الجزء",
+      "autoNameHint": "اتركه فارغًا لاستخدام الاسم التلقائي الذي يصف شكل الجزء ولونه.",
       "role": "الدور الدلالي",
       "roleHelp": "يصنّف الدور الجزء. نوع SVG الخاص به يحدد عناصر التحكم المتاحة.",
       "textContent": "محتوى النص",
@@ -263,6 +264,99 @@
         "photos": "الصور",
         "shapes": "الأشكال"
       }
+    },
+    "partNames": {
+      "shapes": {
+        "circle": "دائرة",
+        "ellipse": "شكل بيضاوي",
+        "ring": "حلقة",
+        "arc": "قوس",
+        "arcBand": "شريط قوسي",
+        "sector": "قطاع دائري",
+        "circleSegment": "قطعة دائرية",
+        "square": "مربع",
+        "rectangle": "مستطيل",
+        "roundedSquare": "مربع بزوايا مستديرة",
+        "roundedRectangle": "مستطيل بزوايا مستديرة",
+        "pill": "شكل كبسولة",
+        "barHorizontal": "شريط أفقي",
+        "barVertical": "شريط عمودي",
+        "barDiagonal": "شريط مائل",
+        "lineHorizontal": "خط أفقي",
+        "lineVertical": "خط عمودي",
+        "lineDiagonal": "خط مائل",
+        "polyline": "خط متعدد الأجزاء",
+        "triangle": "مثلث",
+        "diamond": "معيّن",
+        "parallelogram": "متوازي أضلاع",
+        "trapezoid": "شبه منحرف",
+        "quadrilateral": "شكل رباعي",
+        "pentagon": "خماسي",
+        "hexagon": "سداسي",
+        "octagon": "ثماني",
+        "polygon": "مضلع",
+        "star": "نجمة",
+        "curve": "منحنى",
+        "roundedShape": "شكل مستدير",
+        "teardrop": "شكل قطرة",
+        "leaf": "شكل ورقة",
+        "curvedShape": "شكل منحني",
+        "outlinedText": "نص محوّل إلى أشكال",
+        "compound": "شكل مركّب",
+        "shape": "شكل",
+        "image": "صورة",
+        "text": "نص",
+        "instance": "نسخة",
+        "group": "مجموعة"
+      },
+      "colors": {
+        "red": "الأحمر",
+        "orange": "البرتقالي",
+        "yellow": "الأصفر",
+        "green": "الأخضر",
+        "teal": "الأزرق المخضر",
+        "cyan": "السماوي",
+        "blue": "الأزرق",
+        "purple": "البنفسجي",
+        "pink": "الوردي",
+        "brown": "البني",
+        "gray": "الرمادي",
+        "black": "الأسود",
+        "white": "الأبيض"
+      },
+      "tone": {
+        "light": "{{color}} الفاتح",
+        "dark": "{{color}} الداكن"
+      },
+      "paint": {
+        "fill": "{{shape}} باللون {{color}}",
+        "outline": "حدود {{shape}} باللون {{color}}",
+        "outlinePlain": "حدود {{shape}}",
+        "gradient": "{{shape}} بتدرج من اللون {{color}}",
+        "gradientPlain": "{{shape}} بتدرج لوني",
+        "pattern": "{{shape}} بنقش"
+      },
+      "counted": {
+        "polygon": "{{shape}} (الأضلاع: {{count}})",
+        "star": "{{shape}} (الرؤوس: {{count}})",
+        "compound": "{{shape}} (القطع: {{count}})",
+        "group": "{{shape}} (الأجزاء: {{count}})"
+      },
+      "groups": {
+        "plain": "مجموعة",
+        "clip": "مجموعة مقصوصة",
+        "mask": "مجموعة بقناع",
+        "shadow": "مجموعة بظل",
+        "blur": "مجموعة مموّهة",
+        "filter": "مجموعة بمرشح"
+      },
+      "repeated": "{{of}} ×{{count}}",
+      "hollow": "{{shape}} بفتحة",
+      "groupOf": "{{shape}} · {{of}} ×{{count}}",
+      "groupSingle": "{{shape}} · {{inner}}",
+      "emptyGroup": "{{shape}} فارغة",
+      "instanceOf": "نسخة من {{inner}}",
+      "indexed": "{{name}} {{index}}"
     }
   }
 }
