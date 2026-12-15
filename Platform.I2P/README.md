@@ -102,10 +102,12 @@ Seeds never overwrite existing users (safe to restart / rerun).
 
 | URL | Purpose |
 |---|---|
-| `http://localhost:5044/scalar/v1` | Scalar UI (Mars theme) |
-| `http://localhost:5044/openapi/v1.json` | OpenAPI |
+| `http://localhost:5044/scalar/v1` | Scalar UI (Mars theme; **Development only**) |
+| `http://localhost:5044/openapi/v1.json` | OpenAPI (**Development only**) |
 | `http://localhost:5044/health/live` | Liveness (anonymous) |
 | `http://localhost:5044/health/ready` | Readiness (SQL / messaging) |
+
+Auth secrets for local F5 come from the `http`/`https` launch profile env vars (not from tracked `appsettings.*.json`). For compose, copy `.env.example` → `.env` and set `AUTH_*` / `RABBITMQ_*`. Outside Development, set `Auth__Authority` (IdP); local password login requires explicit `Auth__AllowLocalPasswordAuth=true`.
 
 HTTPS profile also serves `https://localhost:7174`.
 

@@ -26,6 +26,8 @@ public sealed class SeededRolesApiFactory
                 ["Auth:Authority"]                     = "",
                 ["Auth:DevBearerToken"]                = DevBearerApiFactory.DevToken,
                 ["Auth:DevTenantId"]                   = "tenant-test",
+                ["Auth:DefaultTenantId"]               = "tenant-test",
+                ["Auth:AllowLocalPasswordAuth"]        = "true",
                 ["Auth:DevRoles:0"]                    = Platform.I2P.Application.Security.I2PAuthPolicies.Roles.Admin,
                 ["Auth:DevRoles:1"]                    = Platform.I2P.Application.Security.I2PAuthPolicies.Roles.Administrator,
                 ["Auth:JwtSigningKey"]                 = DevBearerApiFactory.TestJwtSigningKey,

@@ -98,11 +98,12 @@ public sealed class I2PDbContext : DbContext
         {
             entity.ToTable("OutboxDeadLetters");
             entity.HasKey(x => x.Id);
+            entity.Property(x => x.TenantId).HasMaxLength(100).IsRequired();
             entity.Property(x => x.MessageType).HasMaxLength(500).IsRequired();
             entity.Property(x => x.PayloadJson).IsRequired();
             entity.Property(x => x.LastError).HasMaxLength(4000);
             entity.Property(x => x.Status).HasMaxLength(50).IsRequired();
-            entity.HasIndex(x => new { x.Status, x.FailedAtUtc });
+            entity.HasIndex(x => new { x.TenantId, x.Status, x.FailedAtUtc });
         });
 
         // Role management (I2P-163)
@@ -146,7 +147,9 @@ public sealed class I2PDbContext : DbContext
             entity.Property(x => x.UserName).HasMaxLength(200).IsRequired();
             entity.Property(x => x.PasswordHash).HasMaxLength(500).IsRequired();
             entity.Property(x => x.DisplayName).HasMaxLength(200);
+            entity.Property(x => x.TenantId).HasMaxLength(100).IsRequired();
             entity.HasIndex(x => x.UserName).IsUnique();
+            entity.HasIndex(x => x.TenantId);
         });
 
         modelBuilder.Entity<UserRole>(entity =>
@@ -187,6 +190,7 @@ public sealed class DeadLetterOutboxEntry
 {
     public Guid Id { get; set; }
     public Guid? OutboxMessageId { get; set; }
+    public string TenantId { get; set; } = string.Empty;
     public string MessageType { get; set; } = string.Empty;
     public string PayloadJson { get; set; } = string.Empty;
     public string? LastError { get; set; }

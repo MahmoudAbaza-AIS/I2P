@@ -58,6 +58,7 @@ public static class UserSeed
 
         await EnsureUserAsync(
             db,
+            configuration,
             username,
             password,
             displayName: "Platform Administrator",
@@ -74,6 +75,7 @@ public static class UserSeed
     /// </summary>
     public static async Task EnsureDevelopmentUsersAsync(
         I2PDbContext db,
+        IConfiguration configuration,
         IHostEnvironment environment,
         ILogger logger,
         CancellationToken cancellationToken = default)
@@ -83,9 +85,9 @@ public static class UserSeed
             return;
         }
 
-        // Regular active operator (can use Operator-gated UI such as Exchanges).
         await EnsureUserAsync(
             db,
+            configuration,
             DevelopmentUserNames.Operator,
             DevelopmentPassword,
             displayName: "Dev Operator",
@@ -95,9 +97,9 @@ public static class UserSeed
             logger,
             cancellationToken);
 
-        // Regular active viewer / reader (cannot use Operator-only routes).
         await EnsureUserAsync(
             db,
+            configuration,
             DevelopmentUserNames.Viewer,
             DevelopmentPassword,
             displayName: "Dev Viewer",
@@ -107,9 +109,9 @@ public static class UserSeed
             logger,
             cancellationToken);
 
-        // Inactive account — login must fail while the row remains for admin listing tests.
         await EnsureUserAsync(
             db,
+            configuration,
             DevelopmentUserNames.Inactive,
             DevelopmentPassword,
             displayName: "Dev Inactive User",
@@ -120,8 +122,26 @@ public static class UserSeed
             cancellationToken);
     }
 
+    internal static string ResolveSeedTenantId(IConfiguration configuration)
+    {
+        var tenantId = configuration["Auth:DevTenantId"];
+        if (string.IsNullOrWhiteSpace(tenantId))
+        {
+            tenantId = configuration["Auth:DefaultTenantId"];
+        }
+
+        if (string.IsNullOrWhiteSpace(tenantId))
+        {
+            throw new InvalidOperationException(
+                "Auth:DevTenantId or Auth:DefaultTenantId is required to seed users with a tenant scope.");
+        }
+
+        return tenantId.Trim();
+    }
+
     private static async Task EnsureUserAsync(
         I2PDbContext db,
+        IConfiguration configuration,
         string username,
         string password,
         string displayName,
@@ -139,12 +159,15 @@ public static class UserSeed
             return;
         }
 
+        var tenantId = ResolveSeedTenantId(configuration);
+
         var user = new PlatformUser
         {
             Id = Guid.NewGuid(),
             UserName = username,
             PasswordHash = Hasher.HashPassword(username, password),
             DisplayName = displayName,
+            TenantId = tenantId,
             IsDisabled = isDisabled,
             IsSystem = isSystem,
             CreatedAtUtc = DateTimeOffset.UtcNow,

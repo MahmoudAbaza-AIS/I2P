@@ -327,6 +327,7 @@ public sealed class Sprint1AuthTests : IClassFixture<DevBearerApiFactory>
             UserName = username,
             PasswordHash = Hasher.HashPassword(username, password),
             DisplayName = username,
+            TenantId = "tenant-test",
             IsDisabled = disabled,
             IsSystem = false,
             CreatedAtUtc = DateTimeOffset.UtcNow
@@ -353,6 +354,7 @@ public sealed class Sprint1AuthTests : IClassFixture<DevBearerApiFactory>
             UserName = username,
             PasswordHash = Hasher.HashPassword(username, password),
             DisplayName = username,
+            TenantId = "tenant-test",
             IsDisabled = false,
             IsSystem = false,
             CreatedAtUtc = DateTimeOffset.UtcNow

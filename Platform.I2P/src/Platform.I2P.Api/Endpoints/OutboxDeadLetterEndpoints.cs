@@ -19,20 +19,29 @@ public static class OutboxDeadLetterEndpoints
 
     private static async Task<IResult> ListAsync(
         IDeadLetterOutboxService deadLetters,
+        ICurrentUserContext user,
         CancellationToken cancellationToken)
     {
-        var items = await deadLetters.ListAsync(cancellationToken);
+        var items = await deadLetters.ListForTenantAsync(user.TenantId, cancellationToken);
         return Results.Ok(items);
     }
 
     private static async Task<IResult> RequeueAsync(
         Guid id,
-        ClaimsPrincipal user,
+        ClaimsPrincipal principal,
         IDeadLetterOutboxService deadLetters,
+        ICurrentUserContext user,
         CancellationToken cancellationToken)
     {
-        var actor = user.FindFirst(I2PAuthPolicies.ClaimTypes.Subject)?.Value ?? "admin";
-        await deadLetters.RequeueAsync(id, actor, cancellationToken);
-        return Results.NoContent();
+        var actor = principal.FindFirst(I2PAuthPolicies.ClaimTypes.Subject)?.Value ?? "admin";
+        try
+        {
+            await deadLetters.RequeueForTenantAsync(id, user.TenantId, actor, cancellationToken);
+            return Results.NoContent();
+        }
+        catch (InvalidOperationException ex) when (ex.Message.Contains("was not found", StringComparison.Ordinal))
+        {
+            return Results.NotFound();
+        }
     }
 }

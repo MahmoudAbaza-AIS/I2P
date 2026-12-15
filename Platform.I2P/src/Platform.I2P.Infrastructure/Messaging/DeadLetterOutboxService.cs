@@ -10,10 +10,18 @@ namespace Platform.I2P.Infrastructure.Messaging;
 
 public interface IDeadLetterOutboxService
 {
-    Task<IReadOnlyList<DeadLetterOutboxEntry>> ListAsync(CancellationToken cancellationToken = default);
-    Task RequeueAsync(Guid deadLetterId, string actor, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<DeadLetterOutboxEntry>> ListForTenantAsync(
+        string tenantId,
+        CancellationToken cancellationToken = default);
+
+    Task RequeueForTenantAsync(
+        Guid deadLetterId,
+        string tenantId,
+        string actor,
+        CancellationToken cancellationToken = default);
+
     /// <summary>Stages a dead-letter row; caller must <see cref="IUnitOfWork.SaveChangesAsync"/>.</summary>
-    void Stage(string messageType, string payloadJson, string error, int attemptCount);
+    void Stage(string tenantId, string messageType, string payloadJson, string error, int attemptCount);
 }
 
 public sealed class DeadLetterOutboxService : IDeadLetterOutboxService
@@ -38,17 +46,35 @@ public sealed class DeadLetterOutboxService : IDeadLetterOutboxService
         _metrics = metrics;
     }
 
-    public async Task<IReadOnlyList<DeadLetterOutboxEntry>> ListAsync(CancellationToken cancellationToken = default) =>
-        await _db.DeadLetterOutboxEntries.AsNoTracking()
-            .Where(x => x.Status == DeadLetterStatuses.DeadLettered)
+    public async Task<IReadOnlyList<DeadLetterOutboxEntry>> ListForTenantAsync(
+        string tenantId,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(tenantId))
+        {
+            throw new ArgumentException("Tenant id is required.", nameof(tenantId));
+        }
+
+        return await _db.DeadLetterOutboxEntries.AsNoTracking()
+            .Where(x => x.Status == DeadLetterStatuses.DeadLettered && x.TenantId == tenantId)
             .OrderByDescending(x => x.FailedAtUtc)
             .Take(500)
             .ToListAsync(cancellationToken);
+    }
 
-    public async Task RequeueAsync(Guid deadLetterId, string actor, CancellationToken cancellationToken = default)
+    public async Task RequeueForTenantAsync(
+        Guid deadLetterId,
+        string tenantId,
+        string actor,
+        CancellationToken cancellationToken = default)
     {
+        if (string.IsNullOrWhiteSpace(tenantId))
+        {
+            throw new ArgumentException("Tenant id is required.", nameof(tenantId));
+        }
+
         var entry = await _db.DeadLetterOutboxEntries
-            .FirstOrDefaultAsync(x => x.Id == deadLetterId, cancellationToken)
+            .FirstOrDefaultAsync(x => x.Id == deadLetterId && x.TenantId == tenantId, cancellationToken)
             ?? throw new InvalidOperationException($"Dead-letter '{deadLetterId}' was not found.");
 
         if (entry.Status != DeadLetterStatuses.DeadLettered)
@@ -94,11 +120,17 @@ public sealed class DeadLetterOutboxService : IDeadLetterOutboxService
         await _uow.SaveChangesAsync(cancellationToken);
     }
 
-    public void Stage(string messageType, string payloadJson, string error, int attemptCount)
+    public void Stage(string tenantId, string messageType, string payloadJson, string error, int attemptCount)
     {
+        if (string.IsNullOrWhiteSpace(tenantId))
+        {
+            throw new ArgumentException("Tenant id is required for dead-letter staging.", nameof(tenantId));
+        }
+
         _db.DeadLetterOutboxEntries.Add(new DeadLetterOutboxEntry
         {
             Id = Guid.NewGuid(),
+            TenantId = tenantId.Trim(),
             MessageType = messageType,
             PayloadJson = payloadJson,
             LastError = error.Length > 4000 ? error[..4000] : error,

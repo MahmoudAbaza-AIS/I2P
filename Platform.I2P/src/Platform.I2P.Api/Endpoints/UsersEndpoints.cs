@@ -40,6 +40,7 @@ public static class UsersEndpoints
     private static async Task<IResult> CreateAsync(
         CreateUserRequest request,
         ClaimsPrincipal userPrincipal,
+        ICurrentUserContext currentUser,
         I2PDbContext db,
         IAuditWriter audit,
         CancellationToken cancellationToken)
@@ -53,12 +54,17 @@ public static class UsersEndpoints
         if (exists)
             return Results.Problem($"User '{request.UserName.Trim()}' already exists.", statusCode: 409, title: "Conflict");
 
+        var tenantId = string.IsNullOrWhiteSpace(request.TenantId)
+            ? currentUser.TenantId
+            : request.TenantId.Trim();
+
         var user = new PlatformUser
         {
             Id = Guid.NewGuid(),
             UserName = request.UserName.Trim(),
             PasswordHash = Hasher.HashPassword(request.UserName.Trim(), request.Password),
             DisplayName = request.DisplayName?.Trim(),
+            TenantId = tenantId,
             IsDisabled = false,
             IsSystem = false,
             CreatedAtUtc = DateTimeOffset.UtcNow,
@@ -148,6 +154,7 @@ public sealed record UserDto(
     Guid Id,
     string UserName,
     string? DisplayName,
+    string TenantId,
     bool IsDisabled,
     bool IsSystem,
     DateTimeOffset CreatedAtUtc,
@@ -155,11 +162,11 @@ public sealed record UserDto(
     IReadOnlyList<string> Roles)
 {
     internal static UserDto FromEntity(PlatformUser u) =>
-        new(u.Id, u.UserName, u.DisplayName, u.IsDisabled, u.IsSystem,
+        new(u.Id, u.UserName, u.DisplayName, u.TenantId, u.IsDisabled, u.IsSystem,
             u.CreatedAtUtc, u.UpdatedAtUtc,
             u.UserRoles.Where(ur => ur.Role is not null)
                 .Select(ur => ur.Role.Name).OrderBy(n => n).ToList());
 }
 
-public sealed record CreateUserRequest(string UserName, string Password, string? DisplayName);
+public sealed record CreateUserRequest(string UserName, string Password, string? DisplayName, string? TenantId = null);
 public sealed record SetUserRolesRequest(IReadOnlyList<Guid>? RoleIds);

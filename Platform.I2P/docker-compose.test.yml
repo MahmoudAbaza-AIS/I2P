@@ -57,16 +57,20 @@ services:
       ConnectionStrings__I2P: "Server=sqlserver,1433;Database=PlatformI2P_Test;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;"
       # Messaging
       Messaging__RabbitMq__Host: "rabbitmq://rabbitmq"
-      Messaging__RabbitMq__Username: "${RABBITMQ_USER:-guest}"
-      Messaging__RabbitMq__Password: "${RABBITMQ_PASSWORD:-guest}"
+      # Username/password resolved via ISecretsProvider from RABBITMQ_USER / RABBITMQ_PASSWORD
+      RABBITMQ_USER: "${RABBITMQ_USER:-guest}"
+      RABBITMQ_PASSWORD: "${RABBITMQ_PASSWORD:-guest}"
       # Auth — DevBearer is active because ASPNETCORE_ENVIRONMENT=Development.
-      # Auth__Authority is NOT required in Development; set it for Production/PPR stacks.
+      # No burned secrets: set AUTH_* in .env (see .env.example). Empty values fail closed at runtime.
       Auth__DevBearerToken: "${AUTH_DEV_BEARER_TOKEN}"
-      Auth__JwtSigningKey: "${AUTH_JWT_SIGNING_KEY:-dev-jwt-signing-key-min-32-bytes!!}"
+      Auth__JwtSigningKey: "${AUTH_JWT_SIGNING_KEY}"
       Auth__Audience: "${AUTH_AUDIENCE:-platform-i2p}"
       Auth__RequireHttpsMetadata: "false"
+      Auth__AllowLocalPasswordAuth: "true"
+      Auth__DevTenantId: "${AUTH_DEV_TENANT_ID:-tenant-dev-001}"
+      Auth__DefaultTenantId: "${AUTH_DEFAULT_TENANT_ID:-tenant-dev-001}"
       Platform__FirstAdmin__Username: "${PLATFORM_FIRST_ADMIN_USERNAME:-admin}"
-      Platform__FirstAdmin__Password: "${PLATFORM_FIRST_ADMIN_PASSWORD:-ChangeMe!DevOnly}"
+      Platform__FirstAdmin__Password: "${PLATFORM_FIRST_ADMIN_PASSWORD}"
       # I2P-79/80 — apply EF migrations + seed system roles on first start
       Database__ApplyMigrationsOnStartup: "true"
       # Optional: connector base addresses (leave commented until connectors are live)

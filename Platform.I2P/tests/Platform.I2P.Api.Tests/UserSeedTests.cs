@@ -17,17 +17,23 @@ public sealed class UserSeedTests
         await RoleSeed.EnsureSystemRolesAsync(db);
 
         var env = new FakeHostEnvironment { EnvironmentName = Environments.Development };
-        var config = new ConfigurationBuilder().Build();
+        var config = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["Auth:DevTenantId"] = "tenant-test",
+                ["Auth:DefaultTenantId"] = "tenant-test",
+            })
+            .Build();
         var logger = NullLogger.Instance;
 
         await UserSeed.EnsureFirstAdminAsync(db, config, env, logger);
-        await UserSeed.EnsureDevelopmentUsersAsync(db, env, logger);
+        await UserSeed.EnsureDevelopmentUsersAsync(db, config, env, logger);
 
         var firstCount = await db.Users.CountAsync();
         firstCount.Should().Be(4);
 
         await UserSeed.EnsureFirstAdminAsync(db, config, env, logger);
-        await UserSeed.EnsureDevelopmentUsersAsync(db, env, logger);
+        await UserSeed.EnsureDevelopmentUsersAsync(db, config, env, logger);
 
         (await db.Users.CountAsync()).Should().Be(firstCount);
         (await db.Users.CountAsync(u => u.UserName == UserSeed.DevelopmentUserNames.Admin)).Should().Be(1);
@@ -46,9 +52,15 @@ public sealed class UserSeedTests
         await RoleSeed.EnsureSystemRolesAsync(db);
 
         var env = new FakeHostEnvironment { EnvironmentName = Environments.Production };
+        var config = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string?>
+            {
+                ["Auth:DefaultTenantId"] = "tenant-prod",
+            })
+            .Build();
         var logger = NullLogger.Instance;
 
-        await UserSeed.EnsureDevelopmentUsersAsync(db, env, logger);
+        await UserSeed.EnsureDevelopmentUsersAsync(db, config, env, logger);
 
         (await db.Users.CountAsync()).Should().Be(0);
     }

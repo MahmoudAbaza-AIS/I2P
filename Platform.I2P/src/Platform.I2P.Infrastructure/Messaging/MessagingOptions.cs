@@ -11,10 +11,14 @@ public sealed class MessagingOptions
     public string Username { get; set; } = string.Empty;
     public string Password { get; set; } = string.Empty;
 
-    public bool IsConfigured =>
-        !string.IsNullOrWhiteSpace(Host) &&
-        !string.IsNullOrWhiteSpace(Username) &&
-        !string.IsNullOrWhiteSpace(Password);
+    /// <summary>Resolved via <c>ISecretsProvider</c> (env <c>RABBITMQ_USER</c> / <c>I2P_SECRET_RABBITMQ_USER</c>).</summary>
+    public string UsernameSecretReference { get; set; } = "rabbitmq:user";
+
+    /// <summary>Resolved via <c>ISecretsProvider</c> (env <c>RABBITMQ_PASSWORD</c> / <c>I2P_SECRET_RABBITMQ_PASSWORD</c>).</summary>
+    public string PasswordSecretReference { get; set; } = "rabbitmq:password";
+
+    /// <summary>True when a broker host is configured; credentials resolve via <c>ISecretsProvider</c>.</summary>
+    public bool IsConfigured => !string.IsNullOrWhiteSpace(Host);
 }
 
 /// <summary>Outbox delivery / dead-letter knobs (WP1).</summary>
@@ -40,12 +44,14 @@ public sealed class MessagingOptionsValidator : IValidateOptions<MessagingOption
             return ValidateOptionsResult.Success;
         }
 
-        if (!options.IsConfigured)
+        if (string.IsNullOrWhiteSpace(options.Host))
         {
             return ValidateOptionsResult.Fail(
-                "Messaging:RabbitMq Host/Username/Password are required outside Development (WP1 D-02).");
+                "Messaging:RabbitMq Host is required outside Development (WP1 D-02).");
         }
 
+        // Username/password may be supplied via ISecretsProvider at host wiring time;
+        // options.Password from appsettings is refused outside Development separately.
         return ValidateOptionsResult.Success;
     }
 }

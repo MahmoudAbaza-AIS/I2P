@@ -98,12 +98,37 @@ public partial class Program
 
         builder.Services.AddRateLimiter(options =>
         {
-            options.AddFixedWindowLimiter("i2p", limiter =>
+            var permitLimit = builder.Configuration.GetValue("RateLimiting:PermitLimit", 120);
+            var authPermitLimit = builder.Configuration.GetValue("RateLimiting:AuthPermitLimit", 30);
+
+            options.AddPolicy("i2p", httpContext =>
             {
-                limiter.Window = TimeSpan.FromMinutes(1);
-                limiter.PermitLimit = builder.Configuration.GetValue("RateLimiting:PermitLimit", 120);
-                limiter.QueueLimit = 0;
+                var partitionKey = ResolveRateLimitPartition(httpContext);
+                return RateLimitPartition.GetFixedWindowLimiter(
+                    partitionKey,
+                    _ => new FixedWindowRateLimiterOptions
+                    {
+                        Window = TimeSpan.FromMinutes(1),
+                        PermitLimit = permitLimit,
+                        QueueLimit = 0,
+                        AutoReplenishment = true
+                    });
             });
+
+            options.AddPolicy("i2p-auth", httpContext =>
+            {
+                var partitionKey = httpContext.Connection.RemoteIpAddress?.ToString() ?? "anon";
+                return RateLimitPartition.GetFixedWindowLimiter(
+                    partitionKey,
+                    _ => new FixedWindowRateLimiterOptions
+                    {
+                        Window = TimeSpan.FromMinutes(1),
+                        PermitLimit = authPermitLimit,
+                        QueueLimit = 0,
+                        AutoReplenishment = true
+                    });
+            });
+
             options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
         });
 
@@ -131,8 +156,11 @@ public partial class Program
 
         app.UseHttpsRedirection();
 
-        // Map Scalar UI and OpenAPI BEFORE authentication middleware so they can bypass auth
-        app.UseI2POpenApi();
+        // OpenAPI/Scalar are Development-only (no anonymous API map in Production/QA).
+        if (app.Environment.IsDevelopment())
+        {
+            app.UseI2POpenApi();
+        }
 
         app.UseRateLimiter();
         app.UseAuthentication();
@@ -163,7 +191,7 @@ public partial class Program
             var env = scope.ServiceProvider.GetRequiredService<Microsoft.Extensions.Hosting.IHostEnvironment>();
             var seedLogger = scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("UserSeed");
             await UserSeed.EnsureFirstAdminAsync(db, config, env, seedLogger);
-            await UserSeed.EnsureDevelopmentUsersAsync(db, env, seedLogger);
+            await UserSeed.EnsureDevelopmentUsersAsync(db, config, env, seedLogger);
 
             // Seed Executive Dashboard module (I2P-166)
             var moduleLogger = scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("ModuleSeed");
@@ -224,10 +252,10 @@ public partial class Program
             return;
         }
 
-        // No Authority — local JWT mode or DevBearer for Development
-        if (!string.IsNullOrWhiteSpace(signingKey) && !isDevelopment)
+        // No Authority — transitional local JWT only when explicitly opted in outside Development.
+        var allowLocalPasswordAuth = builder.Configuration.GetValue("Auth:AllowLocalPasswordAuth", false);
+        if (!string.IsNullOrWhiteSpace(signingKey) && !isDevelopment && allowLocalPasswordAuth)
         {
-            // Production/Staging with local JWT only (no external IdP)
             builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                 .AddJwtBearer(options =>
                 {
@@ -251,7 +279,7 @@ public partial class Program
         if (!isDevelopment)
         {
             throw new InvalidOperationException(
-                "Auth:Authority or Auth:JwtSigningKey is required outside Development. Configure Entra ID, Duende IdentityServer, or a symmetric signing key before starting.");
+                "Auth:Authority is required outside Development. For transitional local JWT only, set Auth:AllowLocalPasswordAuth=true and Auth:JwtSigningKey.");
         }
 
         // Development: accept DevBearer shared secret OR locally issued platform JWTs (UI login).
@@ -347,8 +375,10 @@ public partial class Program
     {
         services.AddAuthorization(options =>
         {
-            // Do NOT set FallbackPolicy or DefaultPolicy
-            // Instead rely on explicit [AllowAnonymous] and [Authorize] attributes
+            // Deny by default: every endpoint must AllowAnonymous or RequireAuthorization.
+            options.FallbackPolicy = new AuthorizationPolicyBuilder()
+                .RequireAuthenticatedUser()
+                .Build();
 
             options.AddPolicy(I2PAuthPolicies.Reader, policy =>
                 policy.RequireRole(
@@ -399,6 +429,19 @@ public partial class Program
                 ctx.User.IsInRole(I2PAuthPolicies.Roles.Admin) ||
                 ctx.User.IsInRole(I2PAuthPolicies.Roles.Administrator) ||
                 ctx.User.HasClaim(I2PAuthPolicies.ClaimTypes.Permission, permissionValue)));
+    }
+
+    private static string ResolveRateLimitPartition(HttpContext httpContext)
+    {
+        if (httpContext.User.Identity?.IsAuthenticated == true)
+        {
+            return httpContext.User.FindFirst(I2PAuthPolicies.ClaimTypes.Subject)?.Value
+                ?? httpContext.User.FindFirst(I2PAuthPolicies.ClaimTypes.ClientId)?.Value
+                ?? httpContext.User.Identity.Name
+                ?? "authenticated";
+        }
+
+        return httpContext.Connection.RemoteIpAddress?.ToString() ?? "anon";
     }
 
     /// <summary>

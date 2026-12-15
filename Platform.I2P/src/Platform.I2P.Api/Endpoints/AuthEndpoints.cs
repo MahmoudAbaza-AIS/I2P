@@ -3,7 +3,9 @@ using System.Security.Claims;
 using System.Text;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Hosting;
 using Microsoft.IdentityModel.Tokens;
 using Platform.I2P.Application.Ports;
 using Platform.I2P.Application.Security;
@@ -22,9 +24,11 @@ public static class AuthEndpoints
 
         // Explicit Accepts/Produces so Scalar shows a JSON Body editor (not query params).
         group.MapPost("/login", LoginAsync)
+            .RequireRateLimiting("i2p-auth")
             .Accepts<LoginRequest>("application/json")
             .Produces<LoginResponse>(StatusCodes.Status200OK)
             .Produces(StatusCodes.Status401Unauthorized)
+            .Produces(StatusCodes.Status403Forbidden)
             .WithName("Login")
             .WithSummary("Issue a local platform JWT for username/password login");
 
@@ -33,9 +37,11 @@ public static class AuthEndpoints
             .WithName("Logout");
 
         group.MapPost("/token", TokenAsync)
+            .RequireRateLimiting("i2p-auth")
             .Accepts<ModuleTokenRequest>("application/json")
             .Produces<ModuleTokenResponse>(StatusCodes.Status200OK)
             .Produces(StatusCodes.Status401Unauthorized)
+            .Produces(StatusCodes.Status403Forbidden)
             .WithName("ModuleToken")
             .WithSummary("Issue a module client-credentials JWT");
 
@@ -46,12 +52,20 @@ public static class AuthEndpoints
         [FromBody] LoginRequest request,
         I2PDbContext db,
         IConfiguration configuration,
+        IHostEnvironment environment,
         IAuditWriter audit,
         ILoggerFactory loggerFactory,
         HttpContext httpContext,
         CancellationToken cancellationToken)
     {
         var logger = loggerFactory.CreateLogger("AuthEndpoints");
+
+        if (!IsLocalPasswordAuthAllowed(configuration, environment))
+        {
+            return Results.Json(
+                new { error = "Local password login is disabled. Authenticate via the configured identity provider." },
+                statusCode: StatusCodes.Status403Forbidden);
+        }
 
         if (string.IsNullOrWhiteSpace(request.Username) || string.IsNullOrWhiteSpace(request.Password))
         {
@@ -131,11 +145,19 @@ public static class AuthEndpoints
         [FromBody] ModuleTokenRequest request,
         I2PDbContext db,
         IConfiguration configuration,
+        IHostEnvironment environment,
         IAuditWriter audit,
         ILoggerFactory loggerFactory,
         CancellationToken cancellationToken)
     {
         var logger = loggerFactory.CreateLogger("AuthEndpoints");
+
+        if (!IsLocalPasswordAuthAllowed(configuration, environment))
+        {
+            return Results.Json(
+                new { error = "Local module token issuance is disabled. Authenticate via the configured identity provider." },
+                statusCode: StatusCodes.Status403Forbidden);
+        }
 
         if (string.IsNullOrWhiteSpace(request.ClientId) || string.IsNullOrWhiteSpace(request.ClientSecret))
         {
@@ -195,19 +217,30 @@ public static class AuthEndpoints
         return Results.Ok(token);
     }
 
+    private static bool IsLocalPasswordAuthAllowed(IConfiguration configuration, IHostEnvironment environment) =>
+        environment.IsDevelopment() ||
+        configuration.GetValue("Auth:AllowLocalPasswordAuth", false);
+
     private static LoginResponse GenerateUserToken(PlatformUser user, string signingKey, IConfiguration configuration)
     {
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(signingKey));
         var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
-        var tenantId = configuration["Auth:DevTenantId"];
+        var tenantId = !string.IsNullOrWhiteSpace(user.TenantId)
+            ? user.TenantId.Trim()
+            : null;
+        if (string.IsNullOrWhiteSpace(tenantId))
+        {
+            tenantId = configuration["Auth:DevTenantId"];
+        }
         if (string.IsNullOrWhiteSpace(tenantId))
         {
             tenantId = configuration["Auth:DefaultTenantId"];
         }
         if (string.IsNullOrWhiteSpace(tenantId))
         {
-            tenantId = "tenant-local";
+            throw new InvalidOperationException(
+                "Cannot issue a user JWT without a tenant. Set PlatformUser.TenantId or Auth:DefaultTenantId / Auth:DevTenantId.");
         }
 
         var claims = new List<Claim>
@@ -252,10 +285,22 @@ public static class AuthEndpoints
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(signingKey));
         var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
+        var tenantId = configuration["Auth:DefaultTenantId"];
+        if (string.IsNullOrWhiteSpace(tenantId))
+        {
+            tenantId = configuration["Auth:DevTenantId"];
+        }
+        if (string.IsNullOrWhiteSpace(tenantId))
+        {
+            throw new InvalidOperationException(
+                "Cannot issue a module JWT without Auth:DefaultTenantId (or Auth:DevTenantId).");
+        }
+
         var claims = new List<Claim>
         {
             new(I2PAuthPolicies.ClaimTypes.ClientId, module.ClientId),
             new(I2PAuthPolicies.ClaimTypes.ModuleId, module.Id.ToString()),
+            new(I2PAuthPolicies.ClaimTypes.TenantId, tenantId),
         };
 
         foreach (var scope in module.Scopes.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))

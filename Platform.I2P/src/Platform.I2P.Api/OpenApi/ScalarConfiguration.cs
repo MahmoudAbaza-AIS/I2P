@@ -24,10 +24,10 @@ public static class ScalarConfiguration
     };
 
     private const string LoginExampleJson =
-        """{"username":"admin","password":"ChangeMe!DevOnly"}""";
+        """{"username":"admin","password":"<set-via-Platform__FirstAdmin__Password>"}""";
 
     private const string ModuleTokenExampleJson =
-        """{"clientId":"executive-dashboard","clientSecret":"dev-exec-dashboard-secret-change-me"}""";
+        """{"clientId":"executive-dashboard","clientSecret":"<set-via-Modules__ExecutiveDashboard__ClientSecret>"}""";
 
     public static IServiceCollection AddI2POpenApi(this IServiceCollection services)
     {
@@ -190,7 +190,7 @@ public static class ScalarConfiguration
             properties: new Dictionary<string, OpenApiSchema>(StringComparer.Ordinal)
             {
                 ["username"] = new OpenApiSchema { Type = JsonSchemaType.String, Examples = ["admin"] },
-                ["password"] = new OpenApiSchema { Type = JsonSchemaType.String, Format = "password", Examples = ["ChangeMe!DevOnly"] },
+                ["password"] = new OpenApiSchema { Type = JsonSchemaType.String, Format = "password", Examples = ["<local-dev-password>"] },
             },
             exampleName: "dev-admin",
             exampleJson: LoginExampleJson);
@@ -203,7 +203,7 @@ public static class ScalarConfiguration
             properties: new Dictionary<string, OpenApiSchema>(StringComparer.Ordinal)
             {
                 ["clientId"] = new OpenApiSchema { Type = JsonSchemaType.String, Examples = ["executive-dashboard"] },
-                ["clientSecret"] = new OpenApiSchema { Type = JsonSchemaType.String, Format = "password", Examples = ["dev-exec-dashboard-secret-change-me"] },
+                ["clientSecret"] = new OpenApiSchema { Type = JsonSchemaType.String, Format = "password", Examples = ["<module-client-secret>"] },
             },
             exampleName: "dev-module",
             exampleJson: ModuleTokenExampleJson);

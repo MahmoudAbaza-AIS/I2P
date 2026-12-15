@@ -137,6 +137,7 @@ public class DevBearerApiFactory : WebApplicationFactory<Program>
                 ["Auth:DevBearerToken"] = DevToken,
                 ["Auth:DevTenantId"] = "tenant-test",
                 ["Auth:DefaultTenantId"] = "tenant-test",
+                ["Auth:AllowLocalPasswordAuth"] = "true",
                 ["Auth:JwtSigningKey"] = TestJwtSigningKey,
                 // Overwrite all Development array slots so role-restricted factories cannot inherit Admin/Operator.
                 ["Auth:DevRoles:0"] = "",

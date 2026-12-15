@@ -13,12 +13,20 @@ public sealed class AuthOptions
     public string? Authority { get; set; }
     public string Audience { get; set; } = "platform-i2p";
     public string? DevBearerToken { get; set; }
+    public string? DevTenantId { get; set; }
+    public string? DefaultTenantId { get; set; }
     public string[]? DevRoles { get; set; }
 
     /// <summary>Symmetric key for local JWT issuance when Authority is empty.</summary>
     public string? JwtSigningKey { get; set; }
 
     public bool RequireHttpsMetadata { get; set; } = true;
+
+    /// <summary>
+    /// When true, username/password and module client-secret login issue local JWTs.
+    /// Defaults to false outside Development (IdP delegation). Opt-in for transitional QA only.
+    /// </summary>
+    public bool AllowLocalPasswordAuth { get; set; }
 
     /// <summary>First admin username. Override via <c>Platform__FirstAdmin__Username</c>.</summary>
     public string FirstAdminUsername { get; set; } = "admin";
@@ -31,7 +39,8 @@ public sealed class AuthOptions
 }
 
 /// <summary>
-/// Validates <see cref="AuthOptions"/> at startup. Outside Development, Authority or JwtSigningKey is required.
+/// Validates <see cref="AuthOptions"/> at startup.
+/// Outside Development: require Auth:Authority, or an explicit local-auth opt-in with JwtSigningKey.
 /// </summary>
 public sealed class AuthOptionsValidator : IValidateOptions<AuthOptions>
 {
@@ -44,16 +53,23 @@ public sealed class AuthOptionsValidator : IValidateOptions<AuthOptions>
 
     public ValidateOptionsResult Validate(string? name, AuthOptions options)
     {
-        if (!string.Equals(_environment, "Development", StringComparison.OrdinalIgnoreCase))
+        if (string.Equals(_environment, "Development", StringComparison.OrdinalIgnoreCase))
         {
-            if (string.IsNullOrWhiteSpace(options.Authority) && string.IsNullOrWhiteSpace(options.JwtSigningKey))
-            {
-                return ValidateOptionsResult.Fail(
-                    "Auth:Authority or Auth:JwtSigningKey is required outside Development. " +
-                    "Configure an OIDC provider or a symmetric signing key.");
-            }
+            return ValidateOptionsResult.Success;
         }
 
-        return ValidateOptionsResult.Success;
+        if (!string.IsNullOrWhiteSpace(options.Authority))
+        {
+            return ValidateOptionsResult.Success;
+        }
+
+        if (options.AllowLocalPasswordAuth && !string.IsNullOrWhiteSpace(options.JwtSigningKey))
+        {
+            return ValidateOptionsResult.Success;
+        }
+
+        return ValidateOptionsResult.Fail(
+            "Auth:Authority is required outside Development (IdP delegation). " +
+            "For transitional local JWT only, set Auth:AllowLocalPasswordAuth=true and Auth:JwtSigningKey.");
     }
 }
