@@ -16,7 +16,12 @@
       "launchUrl": "scalar/v1",
       "applicationUrl": "http://localhost:5044",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Auth__AllowLocalPasswordAuth": "true",
+        "Auth__DevTenantId": "tenant-dev-001",
+        "Auth__DefaultTenantId": "tenant-dev-001",
+        "Auth__DevBearerToken": "local-dev-bearer-do-not-deploy",
+        "Auth__JwtSigningKey": "local-dev-jwt-signing-key-min-32b!"
       }
     },
     "https": {
@@ -26,7 +31,12 @@
       "launchUrl": "scalar/v1",
       "applicationUrl": "https://localhost:7174;http://localhost:5044",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Auth__AllowLocalPasswordAuth": "true",
+        "Auth__DevTenantId": "tenant-dev-001",
+        "Auth__DefaultTenantId": "tenant-dev-001",
+        "Auth__DevBearerToken": "local-dev-bearer-do-not-deploy",
+        "Auth__JwtSigningKey": "local-dev-jwt-signing-key-min-32b!"
       }
     },
     "IIS Express": {
@@ -34,7 +44,12 @@
       "launchBrowser": true,
       "launchUrl": "scalar/v1",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development"
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Auth__AllowLocalPasswordAuth": "true",
+        "Auth__DevTenantId": "tenant-dev-001",
+        "Auth__DefaultTenantId": "tenant-dev-001",
+        "Auth__DevBearerToken": "local-dev-bearer-do-not-deploy",
+        "Auth__JwtSigningKey": "local-dev-jwt-signing-key-min-32b!"
       }
     }
   }

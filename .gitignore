@@ -17,6 +17,12 @@ appsettings.*.local.json
 .env.*
 !.env.example
 
+# Local Docker / publish artifacts
+.docker-up.log
+.tmp-api-run/
+**/.publish/
+Platform.UI/dist/
+
 # Local documentation (never push)
 Platform.Docs/
 docs/

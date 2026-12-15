@@ -51,9 +51,10 @@ public sealed class GetIntegrationHealthHandler
                 var health = await probe(cancellationToken);
                 results.Add(new IntegrationHealthDto(name, health.IsHealthy, health.Status, checkedAt, health.Detail));
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                results.Add(new IntegrationHealthDto(name, false, "Error", checkedAt, ex.Message));
+                // Do not return exception text to clients (FR-SEC-066); log at connector/API layers.
+                results.Add(new IntegrationHealthDto(name, false, "Error", checkedAt, "Connector probe failed."));
             }
         }
 
