@@ -55,3 +55,30 @@ export interface ExchangesQuery {
   page: number;
   pageSize: number;
 }
+
+// ── Platform health ──────────────────────────────────────────────────────────
+
+/** GET /api/v1/platform/health — individual component entry */
+export interface PlatformHealthComponentDto {
+  /** Component name as returned by the backend (e.g. "Database", "KpiService"). */
+  name: string;
+  /** Health status string: "Healthy" | "Degraded" | "Unhealthy" | "NotAvailable". */
+  status: string;
+  /** Optional human-readable detail (may be null). */
+  detail?: string | null;
+}
+
+/** GET /api/v1/platform/health — top-level response */
+export interface PlatformHealthDto {
+  /** Overall platform health: "Healthy" | "Degraded" | "Unhealthy". */
+  status: string;
+  /** UTC timestamp when the check was performed (ISO-8601). */
+  checkedAtUtc: string;
+  /** Per-component breakdown. */
+  components: PlatformHealthComponentDto[];
+}
+
+/** GET /health/live — anonymous liveness probe response */
+export interface LivenessDto {
+  status: string;
+}

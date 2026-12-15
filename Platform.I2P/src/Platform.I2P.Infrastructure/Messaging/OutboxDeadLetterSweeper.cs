@@ -84,7 +84,10 @@ public sealed class OutboxDeadLetterSweeper : BackgroundService
         {
             var sw = Stopwatch.StartNew();
 
+            var tenantId = await ResolveTenantIdAsync(db, message.Body, cancellationToken);
+
             deadLetters.Stage(
+                tenantId,
                 message.MessageType,
                 message.Body,
                 $"Delivery not confirmed within {_options.Value.DeadLetterAgeSeconds}s (MaxAttempts={maxAttempts}).",
@@ -114,5 +117,48 @@ public sealed class OutboxDeadLetterSweeper : BackgroundService
                 "Outbox message {MessageId} dead-lettered after delivery timeout",
                 message.MessageId);
         }
+    }
+
+    /// <summary>
+    /// Resolves tenant from the outbox payload via endpoint ownership (FR-SEC-002).
+    /// Falls back to a platform sentinel so rows remain queryable by operators that share that tenant.
+    /// </summary>
+    private static async Task<string> ResolveTenantIdAsync(
+        I2PDbContext db,
+        string payloadJson,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            using var doc = System.Text.Json.JsonDocument.Parse(payloadJson);
+            var root = doc.RootElement;
+            if (root.ValueKind == System.Text.Json.JsonValueKind.Object &&
+                root.TryGetProperty("message", out var message))
+            {
+                root = message;
+            }
+
+            if (root.TryGetProperty("EndpointId", out var endpointIdProp) &&
+                endpointIdProp.TryGetGuid(out var endpointId) &&
+                endpointId != Guid.Empty)
+            {
+                var tenantId = await db.IntegrationEndpoints
+                    .AsNoTracking()
+                    .Where(x => x.Id == endpointId)
+                    .Select(x => x.TenantId)
+                    .FirstOrDefaultAsync(cancellationToken);
+
+                if (!string.IsNullOrWhiteSpace(tenantId))
+                {
+                    return tenantId;
+                }
+            }
+        }
+        catch (Exception)
+        {
+            // Fall through to sentinel — staging must not fail the sweeper.
+        }
+
+        return "tenant-unscoped";
     }
 }

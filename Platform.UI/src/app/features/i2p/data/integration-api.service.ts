@@ -1,39 +1,34 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable, catchError, throwError } from 'rxjs';
-import { RUNTIME_CONFIG } from '../../../core/config/runtime-config.loader';
+import { PlatformApiClient } from '../../../core/http/platform-api-client';
 import { parseApiError } from '../../../core/http/api-error';
 import {
   ExchangeHistoryItemDto,
   ExchangesQuery,
   IntegrationHealthDto,
+  LivenessDto,
   PagedResultDto,
+  PlatformHealthDto,
 } from './integration.models';
 
 /**
  * IntegrationApiService
  *
  * Hand-written HTTP facade for the Integration (I2P) backend slice.
- * Uses HttpClient directly against the routes documented in the backend contract.
+ * Versioned Platform API calls go through PlatformApiClient (I2P-14):
+ * timeout, retry (5xx/network only), Problem Details parsing, correlation ID,
+ * and 401 → /login.
  *
- * ── Migration path ─────────────────────────────────────────────────────────
- * Once `npm run api:generate` produces src/app/generated/api:
- *  1. Replace the HttpClient calls below with the generated service methods.
- *  2. Keep the method signatures and return types identical so consumers
- *     need zero changes.
- *  3. Remove this comment block.
- * ───────────────────────────────────────────────────────────────────────────
+ * Anonymous probes (/health/live, /health/ready) stay on HttpClient with absolute
+ * paths so they are not prefixed with /api/v1.
  *
  * Required role: Integration.Reader (or Operator / Admin)
  */
 @Injectable({ providedIn: 'root' })
 export class IntegrationApiService {
+  private readonly api = inject(PlatformApiClient);
   private readonly http = inject(HttpClient);
-  private readonly config = inject(RUNTIME_CONFIG);
-
-  private get baseUrl(): string {
-    return this.config.apiBaseUrl;
-  }
 
   /**
    * GET /api/v1/integration/health
@@ -41,9 +36,7 @@ export class IntegrationApiService {
    * Returns the health status of all registered integration connectors.
    */
   getHealth(): Observable<IntegrationHealthDto[]> {
-    return this.http
-      .get<IntegrationHealthDto[]>(`${this.baseUrl}/integration/health`)
-      .pipe(catchError(this.handleError));
+    return this.api.get<IntegrationHealthDto[]>('/integration/health');
   }
 
   /**
@@ -52,19 +45,53 @@ export class IntegrationApiService {
    * Returns a paginated list of exchange history records.
    */
   getExchanges(query: ExchangesQuery): Observable<PagedResultDto<ExchangeHistoryItemDto>> {
-    const params = new HttpParams()
-      .set('page', String(query.page))
-      .set('pageSize', String(query.pageSize));
-
-    return this.http
-      .get<PagedResultDto<ExchangeHistoryItemDto>>(
-        `${this.baseUrl}/integration/sync/exchanges`,
-        { params }
-      )
-      .pipe(catchError(this.handleError));
+    return this.api.get<PagedResultDto<ExchangeHistoryItemDto>>(
+      '/integration/sync/exchanges',
+      {
+        params: {
+          page: query.page,
+          pageSize: query.pageSize,
+        },
+      }
+    );
   }
 
-  private handleError(err: unknown): Observable<never> {
+  /**
+   * GET /api/v1/platform/health
+   *
+   * Returns the overall platform health plus per-component status.
+   * Requires Platform.Health.Read (Integration.Reader+).
+   * Returns 403 when the caller lacks this permission.
+   */
+  getPlatformHealth(): Observable<PlatformHealthDto> {
+    return this.api.get<PlatformHealthDto>('/platform/health');
+  }
+
+  /**
+   * GET /health/live
+   *
+   * Anonymous liveness probe — available without authentication.
+   * Uses an absolute path so it is NOT prefixed with apiBaseUrl (/api/v1).
+   */
+  getOverallLiveness(): Observable<LivenessDto> {
+    return this.http
+      .get<LivenessDto>('/health/live')
+      .pipe(catchError(this.handleProbeError));
+  }
+
+  /**
+   * GET /health/ready
+   *
+   * Anonymous readiness probe — available without authentication.
+   * Uses an absolute path so it is NOT prefixed with apiBaseUrl (/api/v1).
+   */
+  getReadiness(): Observable<unknown> {
+    return this.http
+      .get<unknown>('/health/ready')
+      .pipe(catchError(this.handleProbeError));
+  }
+
+  private handleProbeError(err: unknown): Observable<never> {
     if (err instanceof HttpErrorResponse) {
       const correlationId =
         err.headers.get('X-Correlation-ID') ?? undefined;

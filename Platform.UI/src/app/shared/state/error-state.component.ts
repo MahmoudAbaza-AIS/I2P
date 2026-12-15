@@ -3,6 +3,9 @@ import { Component, input, output } from '@angular/core';
 /**
  * Displayed when a data fetch fails.
  * Emits a `retry` event when the user clicks the retry button.
+ *
+ * When an ApiError carries a correlationId (I2P-105) the ID is shown below
+ * the message so the user can include it in a support request.
  */
 @Component({
   selector: 'app-error-state',
@@ -12,6 +15,12 @@ import { Component, input, output } from '@angular/core';
       <div class="state-icon" aria-hidden="true">⚠️</div>
       <h3 class="state-heading">{{ heading() }}</h3>
       <p class="state-message">{{ message() }}</p>
+      @if (correlationId()) {
+        <p class="state-correlation-id">
+          <span class="corr-label">Correlation ID:</span>
+          <code class="corr-value">{{ correlationId() }}</code>
+        </p>
+      }
       @if (showRetry()) {
         <button type="button" class="retry-btn" (click)="retry.emit()">
           Retry
@@ -43,10 +52,33 @@ import { Component, input, output } from '@angular/core';
     }
 
     .state-message {
-      margin: 0 0 1rem;
+      margin: 0 0 0.5rem;
       color: var(--text-color-secondary);
       font-size: 0.9375rem;
       max-width: 40ch;
+    }
+
+    .state-correlation-id {
+      margin: 0 0 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--text-color-secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    .corr-label {
+      font-weight: 500;
+    }
+
+    .corr-value {
+      font-family: monospace;
+      background: var(--surface-section);
+      padding: 0.125rem 0.375rem;
+      border-radius: 4px;
+      font-size: 0.8125rem;
+      color: var(--text-color);
+      word-break: break-all;
     }
 
     .retry-btn {
@@ -69,6 +101,8 @@ import { Component, input, output } from '@angular/core';
 export class ErrorStateComponent {
   readonly heading = input('Something went wrong');
   readonly message = input('An unexpected error occurred. Please try again.');
+  /** Correlation ID from ApiError — shown when non-null/non-empty. */
+  readonly correlationId = input<string | null>(null);
   readonly showRetry = input(true);
   readonly retry = output<void>();
 }

@@ -1,0 +1,99 @@
+# Full local stack — UI + API + SQL Server + RabbitMQ
+# Secrets: copy .env.example → .env (never commit .env). See Platform.Docs/Configuration/TEST_ENVIRONMENT.md
+#
+# Usage (repo root):
+#   docker compose up --build -d
+#   docker compose ps
+#   curl http://localhost:8080/health/ready
+#   open http://localhost:4200
+
+services:
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${MSSQL_SA_PASSWORD}"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"${MSSQL_SA_PASSWORD}\" -Q 'SELECT 1' -C -b -o /dev/null"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    environment:
+      RABBITMQ_DEFAULT_USER: "${RABBITMQ_USER:-guest}"
+      RABBITMQ_DEFAULT_PASS: "${RABBITMQ_PASSWORD:-guest}"
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  platform-i2p:
+    build:
+      context: ./Platform.I2P
+      dockerfile: Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      AllowedHosts: "*"
+      ConnectionStrings__I2P: "Server=sqlserver,1433;Database=PlatformI2P;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;"
+      Messaging__RabbitMq__Host: "rabbitmq://rabbitmq"
+      Messaging__RabbitMq__Username: "${RABBITMQ_USER:-guest}"
+      Messaging__RabbitMq__Password: "${RABBITMQ_PASSWORD:-guest}"
+      Auth__DevBearerToken: "${AUTH_DEV_BEARER_TOKEN}"
+      Auth__JwtSigningKey: "${AUTH_JWT_SIGNING_KEY}"
+      Auth__Audience: "${AUTH_AUDIENCE:-platform-i2p}"
+      Auth__RequireHttpsMetadata: "false"
+      Database__ApplyMigrationsOnStartup: "true"
+      Platform__FirstAdmin__Username: "${PLATFORM_FIRST_ADMIN_USERNAME:-admin}"
+      Platform__FirstAdmin__Password: "${PLATFORM_FIRST_ADMIN_PASSWORD}"
+      Platform__Modules__ExecutiveDashboard__ClientSecret: "${PLATFORM_EXEC_DASHBOARD_CLIENT_SECRET:-}"
+    ports:
+      - "8080:8080"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      # aspnet runtime image has no curl; probe via HttpClient-less TCP check on the app port.
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080' || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 45s
+
+  platform-ui:
+    build:
+      context: ./Platform.UI
+      dockerfile: Dockerfile
+    ports:
+      - "4200:80"
+    depends_on:
+      platform-i2p:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/ >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 10s
+
+volumes:
+  sqlserver_data:

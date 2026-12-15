@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { OAuthService } from 'angular-oauth2-oidc';
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { AuthService } from './auth.service';
 import { RUNTIME_CONFIG } from '../config/runtime-config.loader';
 import { DEFAULT_RUNTIME_CONFIG, RuntimeConfig } from '../config/runtime-config';
@@ -116,8 +116,8 @@ describe('AuthService — configured', () => {
     expect(oauthStub.initCodeFlow).toHaveBeenCalled();
   });
 
-  it('should call logOut and set state to unauthenticated on logout()', () => {
-    service.logout();
+  it('should call logOut and set state to unauthenticated on logout()', async () => {
+    await service.logout();
     expect(oauthStub.logOut).toHaveBeenCalled();
     expect(service.authState()).toBe('unauthenticated');
   });
@@ -143,5 +143,45 @@ describe('AuthService — configured', () => {
       roles: ['Integration.Reader', 'Operator'],
     });
     expect(service.hasRole('Operator')).toBe(true);
+  });
+});
+
+describe('AuthService — platform JWT roles', () => {
+  let service: AuthService;
+
+  beforeEach(() => {
+    sessionStorage.clear();
+
+    TestBed.configureTestingModule({
+      providers: [
+        AuthService,
+        { provide: OAuthService, useValue: createOAuthServiceStub() },
+        { provide: RUNTIME_CONFIG, useValue: DEFAULT_RUNTIME_CONFIG },
+      ],
+    });
+
+    service = TestBed.inject(AuthService);
+  });
+
+  afterEach(() => {
+    sessionStorage.clear();
+  });
+
+  it('should read role claims from a platform access token', () => {
+    const payload = btoa(
+      JSON.stringify({
+        sub: 'viewer',
+        role: ['Integration.Reader', 'Viewer'],
+      })
+    )
+      .replace(/\+/g, '-')
+      .replace(/\//g, '_')
+      .replace(/=+$/, '');
+
+    sessionStorage.setItem('auth.platformToken', `hdr.${payload}.sig`);
+    sessionStorage.setItem('auth.platformUser', 'viewer');
+
+    expect(service.hasRole('Integration.Reader')).toBe(true);
+    expect(service.hasRole('Integration.Operator')).toBe(false);
   });
 });
