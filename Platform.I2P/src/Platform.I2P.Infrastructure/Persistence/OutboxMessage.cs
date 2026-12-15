@@ -10,6 +10,13 @@ public sealed class AuditRecord
     public string Actor { get; set; } = string.Empty;
     public string Details { get; set; } = string.Empty;
     public DateTimeOffset CreatedAtUtc { get; set; }
+
+    // Sprint-1 enrichments (I2P-93)
+    public string? Target { get; set; }
+    public string Result { get; set; } = "Success";
+    public string? CorrelationId { get; set; }
+    public string? OldValue { get; set; }
+    public string? NewValue { get; set; }
 }
 
 public sealed class ExchangeRecordEntity

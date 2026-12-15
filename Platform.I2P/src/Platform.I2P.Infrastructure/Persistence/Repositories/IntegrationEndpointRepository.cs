@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Platform.I2P.Application.Ports;
 using Platform.I2P.Domain.Entities;
@@ -97,17 +98,48 @@ public sealed class ExchangeRecordRepository : IExchangeRecordRepository
 public sealed class EfAuditWriter : IAuditWriter
 {
     private readonly I2PDbContext _db;
+    private readonly IHttpContextAccessor? _httpContextAccessor;
 
-    public EfAuditWriter(I2PDbContext db) => _db = db;
+    public EfAuditWriter(I2PDbContext db, IHttpContextAccessor? httpContextAccessor = null)
+    {
+        _db = db;
+        _httpContextAccessor = httpContextAccessor;
+    }
 
     public Task WriteAsync(string action, string actor, string details, CancellationToken cancellationToken = default)
     {
+        var correlationId = _httpContextAccessor?.HttpContext?.Response.Headers
+            .TryGetValue("X-Correlation-ID", out var cid) == true ? cid.ToString() : null;
+
         _db.AuditRecords.Add(new AuditRecord
         {
             Id = Guid.NewGuid(),
             Action = action,
             Actor = actor,
             Details = details,
+            CorrelationId = correlationId,
+            CreatedAtUtc = DateTimeOffset.UtcNow
+        });
+        return Task.CompletedTask;
+    }
+
+    public Task WriteAsync(AuditEvent auditEvent, CancellationToken cancellationToken = default)
+    {
+        var correlationId = auditEvent.CorrelationId
+            ?? (_httpContextAccessor?.HttpContext?.Response.Headers
+                .TryGetValue("X-Correlation-ID", out var cid) == true ? cid.ToString() : null);
+
+        _db.AuditRecords.Add(new AuditRecord
+        {
+            Id = Guid.NewGuid(),
+            Action = auditEvent.Action,
+            Actor = auditEvent.Actor,
+            Details = auditEvent.Details,
+            Target = auditEvent.Target,
+            Result = auditEvent.Result,
+            CorrelationId = correlationId,
+            OldValue = auditEvent.OldValue,
+            NewValue = auditEvent.NewValue,
             CreatedAtUtc = DateTimeOffset.UtcNow
         });
         return Task.CompletedTask;

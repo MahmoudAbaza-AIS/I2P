@@ -104,6 +104,7 @@ public sealed class JwtSecurityNegativePathTests : IClassFixture<JwtApiFactory>
 public class DevBearerApiFactory : WebApplicationFactory<Program>
 {
     public const string DevToken = "api-test-dev-bearer-secret";
+    public const string TestJwtSigningKey = "test-jwt-signing-key-min-32-bytes!!";
     private readonly string[] _roles;
 
     public DevBearerApiFactory()
@@ -111,7 +112,8 @@ public class DevBearerApiFactory : WebApplicationFactory<Program>
         [
             I2PAuthPolicies.Roles.Admin,
             I2PAuthPolicies.Roles.Operator,
-            I2PAuthPolicies.Roles.Reader
+            I2PAuthPolicies.Roles.Reader,
+            I2PAuthPolicies.Roles.Administrator
         ])
     {
     }
@@ -134,11 +136,14 @@ public class DevBearerApiFactory : WebApplicationFactory<Program>
                 ["Auth:Authority"] = "",
                 ["Auth:DevBearerToken"] = DevToken,
                 ["Auth:DevTenantId"] = "tenant-test",
+                ["Auth:DefaultTenantId"] = "tenant-test",
+                ["Auth:JwtSigningKey"] = TestJwtSigningKey,
                 // Overwrite all Development array slots so role-restricted factories cannot inherit Admin/Operator.
                 ["Auth:DevRoles:0"] = "",
                 ["Auth:DevRoles:1"] = "",
                 ["Auth:DevRoles:2"] = "",
                 ["Auth:DevRoles:3"] = "",
+                ["Auth:DevRoles:4"] = "",
                 ["Database:ApplyMigrationsOnStartup"] = "false",
                 ["Messaging:RabbitMq:Host"] = ""
             };
@@ -159,9 +164,24 @@ public class DevBearerApiFactory : WebApplicationFactory<Program>
 
     internal static void ReplaceDbContext(IServiceCollection services)
     {
-        services.RemoveAll(typeof(DbContextOptions<I2PDbContext>));
-        services.RemoveAll(typeof(I2PDbContext));
-        services.AddDbContext<I2PDbContext>(o => o.UseInMemoryDatabase("i2p-api-tests-" + Guid.NewGuid()));
+        // EF 10 stores per-context option builders as IDbContextOptionsConfiguration<TContext>.
+        // MassTransit's AddEntityFrameworkOutbox also registers SqlServer-specific configs.
+        // Remove ALL DbContext option registrations so only InMemory is active (I2P-163 / I2P-79).
+        var optionsConfigType = typeof(Microsoft.EntityFrameworkCore.Infrastructure.IDbContextOptionsConfiguration<I2PDbContext>);
+        var toRemove = services
+            .Where(d =>
+                d.ServiceType == typeof(DbContextOptions<I2PDbContext>) ||
+                d.ServiceType == typeof(DbContextOptions) ||
+                d.ServiceType == typeof(I2PDbContext) ||
+                d.ServiceType == optionsConfigType)
+            .ToList();
+        foreach (var d in toRemove)
+            services.Remove(d);
+
+        // Capture root once per factory to ensure all scopes within the same test host
+        // share the same InMemory database (EF 10 evaluates options builders per-scope otherwise).
+        var root = new Microsoft.EntityFrameworkCore.Storage.InMemoryDatabaseRoot();
+        services.AddDbContext<I2PDbContext>(o => o.UseInMemoryDatabase("i2p-api-tests", root));
     }
 
     /// <summary>

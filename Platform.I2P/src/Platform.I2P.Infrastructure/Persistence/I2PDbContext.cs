@@ -17,6 +17,18 @@ public sealed class I2PDbContext : DbContext
     public DbSet<AuditRecord> AuditRecords => Set<AuditRecord>();
     public DbSet<DeadLetterOutboxEntry> DeadLetterOutboxEntries => Set<DeadLetterOutboxEntry>();
 
+    // Role management (I2P-163)
+    public DbSet<PlatformRole> Roles => Set<PlatformRole>();
+    public DbSet<PlatformPermission> Permissions => Set<PlatformPermission>();
+    public DbSet<RolePermission> RolePermissions => Set<RolePermission>();
+
+    // User administration (I2P-175)
+    public DbSet<PlatformUser> Users => Set<PlatformUser>();
+    public DbSet<UserRole> UserRoles => Set<UserRole>();
+
+    // Module registration (I2P-166)
+    public DbSet<PlatformModule> Modules => Set<PlatformModule>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<IntegrationEndpoint>(entity =>
@@ -74,6 +86,12 @@ public sealed class I2PDbContext : DbContext
             entity.HasKey(x => x.Id);
             entity.Property(x => x.Action).HasMaxLength(200).IsRequired();
             entity.Property(x => x.Actor).HasMaxLength(200).IsRequired();
+            entity.Property(x => x.Target).HasMaxLength(500);
+            entity.Property(x => x.Result).HasMaxLength(50).HasDefaultValue("Success");
+            entity.Property(x => x.CorrelationId).HasMaxLength(128);
+            entity.Property(x => x.OldValue).HasMaxLength(4000);
+            entity.Property(x => x.NewValue).HasMaxLength(4000);
+            entity.HasIndex(x => x.CreatedAtUtc);
         });
 
         modelBuilder.Entity<DeadLetterOutboxEntry>(entity =>
@@ -85,6 +103,76 @@ public sealed class I2PDbContext : DbContext
             entity.Property(x => x.LastError).HasMaxLength(4000);
             entity.Property(x => x.Status).HasMaxLength(50).IsRequired();
             entity.HasIndex(x => new { x.Status, x.FailedAtUtc });
+        });
+
+        // Role management (I2P-163)
+        modelBuilder.Entity<PlatformRole>(entity =>
+        {
+            entity.ToTable("Roles");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Name).HasMaxLength(100).IsRequired();
+            entity.Property(x => x.Description).HasMaxLength(500);
+            entity.HasIndex(x => x.Name).IsUnique();
+        });
+
+        modelBuilder.Entity<PlatformPermission>(entity =>
+        {
+            entity.ToTable("Permissions");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Name).HasMaxLength(200).IsRequired();
+            entity.Property(x => x.Description).HasMaxLength(500);
+            entity.HasIndex(x => x.Name).IsUnique();
+        });
+
+        modelBuilder.Entity<RolePermission>(entity =>
+        {
+            entity.ToTable("RolePermissions");
+            entity.HasKey(x => new { x.RoleId, x.PermissionId });
+            entity.HasOne(x => x.Role)
+                .WithMany(x => x.RolePermissions)
+                .HasForeignKey(x => x.RoleId)
+                .OnDelete(DeleteBehavior.Cascade);
+            entity.HasOne(x => x.Permission)
+                .WithMany(x => x.RolePermissions)
+                .HasForeignKey(x => x.PermissionId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // User administration (I2P-175)
+        modelBuilder.Entity<PlatformUser>(entity =>
+        {
+            entity.ToTable("Users");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.UserName).HasMaxLength(200).IsRequired();
+            entity.Property(x => x.PasswordHash).HasMaxLength(500).IsRequired();
+            entity.Property(x => x.DisplayName).HasMaxLength(200);
+            entity.HasIndex(x => x.UserName).IsUnique();
+        });
+
+        modelBuilder.Entity<UserRole>(entity =>
+        {
+            entity.ToTable("UserRoles");
+            entity.HasKey(x => new { x.UserId, x.RoleId });
+            entity.HasOne(x => x.User)
+                .WithMany(x => x.UserRoles)
+                .HasForeignKey(x => x.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+            entity.HasOne(x => x.Role)
+                .WithMany()
+                .HasForeignKey(x => x.RoleId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // Module registration (I2P-166)
+        modelBuilder.Entity<PlatformModule>(entity =>
+        {
+            entity.ToTable("Modules");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.ClientId).HasMaxLength(200).IsRequired();
+            entity.Property(x => x.ClientSecretHash).HasMaxLength(500).IsRequired();
+            entity.Property(x => x.Name).HasMaxLength(200).IsRequired();
+            entity.Property(x => x.Scopes).HasMaxLength(2000);
+            entity.HasIndex(x => x.ClientId).IsUnique();
         });
 
         // MassTransit EF transactional outbox + inbox (D1 option a)

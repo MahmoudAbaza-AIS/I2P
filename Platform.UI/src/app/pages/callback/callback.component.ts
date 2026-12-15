@@ -8,7 +8,10 @@ import { AuthService } from '../../core/auth/auth.service';
  * angular-oauth2-oidc processes the authorization code and exchanges it for
  * tokens inside loadDiscoveryDocumentAndTryLogin() which runs during app init.
  * By the time this component activates, the tokens are already stored.
- * We just update auth state and redirect to the default route.
+ *
+ * We update auth state and navigate to the return URL that was saved in
+ * sessionStorage by authGuard / LoginComponent before the IdP redirect.
+ * Falls back to the default landing page if no return URL is stored.
  */
 @Component({
   selector: 'app-callback',
@@ -34,6 +37,11 @@ export class CallbackComponent implements OnInit {
 
   ngOnInit(): void {
     this.auth.completeLogin();
-    this.router.navigate(['/i2p/health'], { replaceUrl: true });
+
+    // Retrieve and clear the saved return URL
+    const returnUrl = sessionStorage.getItem('auth.returnUrl') ?? '/i2p/health';
+    sessionStorage.removeItem('auth.returnUrl');
+
+    void this.router.navigateByUrl(returnUrl, { replaceUrl: true });
   }
 }

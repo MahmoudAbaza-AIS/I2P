@@ -126,7 +126,21 @@ public interface IExchangeRecordRepository
 public interface IAuditWriter
 {
     Task WriteAsync(string action, string actor, string details, CancellationToken cancellationToken = default);
+
+    /// <summary>Enriched audit write with optional target, result, correlation, and change tracking (I2P-93).</summary>
+    Task WriteAsync(AuditEvent auditEvent, CancellationToken cancellationToken = default);
 }
+
+/// <summary>Enriched audit event record (I2P-93).</summary>
+public sealed record AuditEvent(
+    string Action,
+    string Actor,
+    string Details,
+    string? Target = null,
+    string Result = "Success",
+    string? CorrelationId = null,
+    string? OldValue = null,
+    string? NewValue = null);
 
 public sealed record ConnectorHealth(bool IsHealthy, string Status, string? Detail = null);
 

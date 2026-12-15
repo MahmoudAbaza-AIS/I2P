@@ -20,6 +20,20 @@ Node: **24.13.x** supported. Angular 22 requires Node ≥ 24.15 and is deferred.
 
 ## Quick start
 
+### Docker (full platform stack)
+
+From the **repository root** (UI + API + SQL Server + RabbitMQ):
+
+```bash
+cp .env.example .env
+docker compose up --build -d
+# → http://localhost:4200
+```
+
+See `Platform.Docs/Configuration/TEST_ENVIRONMENT.md`.
+
+### Local npm
+
 ```bash
 cd Platform.UI
 npm ci
@@ -28,7 +42,7 @@ npm start
 
 Dev server proxies `/api`, `/health`, `/openapi` to `http://localhost:5044` (see `proxy.conf.json`).
 
-Runtime config: `public/config.json` (no secrets). Set `oidc.authority` and `oidc.clientId` after D8.
+Runtime config: `public/config.json` (no secrets). Set `oidc.authority` and `oidc.clientId` after D8. When OIDC is empty, login uses `POST /api/v1/platform/auth/login` and stores the JWT.
 
 ## Scripts
 

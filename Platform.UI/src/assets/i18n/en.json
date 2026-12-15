@@ -9,8 +9,9 @@
     "theme": "Theme",
     "login": "Sign in",
     "logout": "Sign out",
-    "authUnconfiguredBanner": "Identity provider is not configured (D8 pending). Shell and UI foundation are available; protected API calls will return unauthorized until OIDC authority and client ID are set in config.json.",
+    "authUnconfiguredBanner": "Local platform login is active (OIDC not configured). Use seeded Development accounts. Do not use these credentials outside local environments.",
     "sections": {
+      "executive": "Executive",
       "i2p": "Integration (I2P)",
       "design": "Design tools"
     }
@@ -45,6 +46,20 @@
         "message": "No integration connectors have been registered yet."
       }
     },
+    "platformHealth": {
+      "title": "Platform Connection Health",
+      "subtitle": "Overall platform status and per-service health breakdown.",
+      "loading": "Loading platform health…",
+      "overallStatus": "Overall Status:",
+      "checkedAt": "Checked at",
+      "permissionRequired": "Detailed per-service status requires the Platform.Health.Read permission. Contact your administrator to request access.",
+      "tableAriaLabel": "Platform service health status",
+      "col": {
+        "component": "Service",
+        "status": "Status",
+        "detail": "Detail"
+      }
+    },
     "exchanges": {
       "title": "Exchange History",
       "subtitle": "Paginated history of data exchanges received by the integration layer.",
@@ -69,7 +84,42 @@
       "heading": "Authentication not configured",
       "message": "The application has not been configured with an identity provider. Update /config.json with the OIDC authority and client ID.",
       "docsLink": "View deployment documentation"
+    },
+    "login": {
+      "heading": "Sign In",
+      "username": "Username",
+      "password": "Password",
+      "loginBtn": "Sign In",
+      "continueBtn": "Continue to Sign In",
+      "oidcNote": "Sign-in is managed by your organisation's identity provider.",
+      "oidcHint": "Your username and password are collected securely by the identity provider.",
+      "oidcUsernamePlaceholder": "Provided by identity provider",
+      "oidcPasswordPlaceholder": "Provided by identity provider",
+      "usernamePlaceholder": "Enter username",
+      "passwordPlaceholder": "Enter password",
+      "devModeBanner": "Local platform login (OIDC not configured). Use Development seed accounts only — not for production."
+    },
+    "unauthorized": {
+      "heading": "Access Denied",
+      "message": "You do not have permission to access this page. Contact your administrator if you believe this is an error.",
+      "goBack": "Go Back",
+      "goHome": "Go to Home"
     }
+  },
+  "executive": {
+    "title": "Executive Overview",
+    "subtitle": "High-level operational summary (Sprint 1 — platform services not yet deployed).",
+    "widgets": {
+      "production": "Production",
+      "availability": "Availability",
+      "oee": "OEE",
+      "energy": "Energy",
+      "activeAlarms": "Active Alarms",
+      "equipmentStatus": "Equipment Status",
+      "plantStatus": "Plant Status"
+    },
+    "notAvailable": "Not available",
+    "notAvailableNote": "Platform services are not yet deployed. This widget will show live data in a future sprint."
   },
   "symbolDesigner": {
     "title": "Symbol Designer",

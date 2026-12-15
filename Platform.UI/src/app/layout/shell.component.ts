@@ -2,8 +2,8 @@ import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TranslocoModule } from '@jsverse/transloco';
 import { AuthService } from '../core/auth/auth.service';
-import { LocaleService, SupportedLang } from '../core/i18n/locale.service';
-import { ThemeService, Theme } from '../core/theme/theme.service';
+import { LocaleService } from '../core/i18n/locale.service';
+import { ThemeService } from '../core/theme/theme.service';
 
 @Component({
   selector: 'app-shell',
@@ -61,20 +61,21 @@ import { ThemeService, Theme } from '../core/theme/theme.service';
           </div>
 
           <!-- Auth -->
-          @if (auth.isConfigured()) {
-            @if (auth.isAuthenticated()) {
-              <button
-                type="button"
-                class="topbar-btn topbar-btn--auth"
-                (click)="auth.logout()"
-              >{{ 'shell.logout' | transloco }}</button>
-            } @else {
-              <button
-                type="button"
-                class="topbar-btn topbar-btn--auth topbar-btn--primary"
-                (click)="auth.login()"
-              >{{ 'shell.login' | transloco }}</button>
+          @if (auth.isAuthenticated()) {
+            @if (auth.currentUserName(); as userName) {
+              <span class="topbar-user" [attr.title]="userName">{{ userName }}</span>
             }
+            <button
+              type="button"
+              class="topbar-btn topbar-btn--auth"
+              (click)="auth.logout()"
+            >{{ 'shell.logout' | transloco }}</button>
+          } @else if (auth.isConfigured()) {
+            <button
+              type="button"
+              class="topbar-btn topbar-btn--auth topbar-btn--primary"
+              (click)="auth.login()"
+            >{{ 'shell.login' | transloco }}</button>
           }
         </nav>
       </header>
@@ -86,31 +87,68 @@ import { ThemeService, Theme } from '../core/theme/theme.service';
         aria-label="{{ 'shell.mainNav' | transloco }}"
       >
         <ul class="sidebar-nav-list" role="list">
+
+          <!-- ── Executive section ─────────────────────────────────── -->
           <li class="sidebar-section-label" aria-hidden="true">
-            {{ 'shell.sections.i2p' | transloco }}
+            {{ 'shell.sections.executive' | transloco }}
           </li>
           <li>
             <a
-              routerLink="/i2p/health"
+              routerLink="/executive"
               routerLinkActive="active"
               class="sidebar-nav-link"
-              [attr.aria-label]="'i2p.health.title' | transloco"
+              [attr.aria-label]="'executive.title' | transloco"
             >
-              <span class="nav-icon" aria-hidden="true">🔗</span>
-              <span class="nav-label">{{ 'i2p.health.title' | transloco }}</span>
+              <span class="nav-icon" aria-hidden="true">📊</span>
+              <span class="nav-label">{{ 'executive.title' | transloco }}</span>
             </a>
           </li>
-          <li>
-            <a
-              routerLink="/i2p/exchanges"
-              routerLinkActive="active"
-              class="sidebar-nav-link"
-              [attr.aria-label]="'i2p.exchanges.title' | transloco"
-            >
-              <span class="nav-icon" aria-hidden="true">🔄</span>
-              <span class="nav-label">{{ 'i2p.exchanges.title' | transloco }}</span>
-            </a>
-          </li>
+
+          <!-- ── I2P section ───────────────────────────────────────── -->
+          <!-- Links hidden when user lacks the minimum required role.    -->
+          <!-- When OIDC is not configured, canShowI2p() is true.         -->
+          @if (canShowI2p()) {
+            <li class="sidebar-section-label" aria-hidden="true">
+              {{ 'shell.sections.i2p' | transloco }}
+            </li>
+            <li>
+              <a
+                routerLink="/i2p/health"
+                routerLinkActive="active"
+                class="sidebar-nav-link"
+                [attr.aria-label]="'i2p.health.title' | transloco"
+              >
+                <span class="nav-icon" aria-hidden="true">🔗</span>
+                <span class="nav-label">{{ 'i2p.health.title' | transloco }}</span>
+              </a>
+            </li>
+            <li>
+              <a
+                routerLink="/i2p/platform-health"
+                routerLinkActive="active"
+                class="sidebar-nav-link"
+                [attr.aria-label]="'i2p.platformHealth.title' | transloco"
+              >
+                <span class="nav-icon" aria-hidden="true">🩺</span>
+                <span class="nav-label">{{ 'i2p.platformHealth.title' | transloco }}</span>
+              </a>
+            </li>
+            @if (canShowExchanges()) {
+              <li>
+                <a
+                  routerLink="/i2p/exchanges"
+                  routerLinkActive="active"
+                  class="sidebar-nav-link"
+                  [attr.aria-label]="'i2p.exchanges.title' | transloco"
+                >
+                  <span class="nav-icon" aria-hidden="true">🔄</span>
+                  <span class="nav-label">{{ 'i2p.exchanges.title' | transloco }}</span>
+                </a>
+              </li>
+            }
+          }
+
+          <!-- ── Design tools section ──────────────────────────────── -->
           <li class="sidebar-section-label" aria-hidden="true">
             {{ 'shell.sections.design' | transloco }}
           </li>
@@ -130,7 +168,7 @@ import { ThemeService, Theme } from '../core/theme/theme.service';
 
       <!-- ── Main content ──────────────────────────────────────────── -->
       <main id="main-content" class="shell-main" role="main">
-        @if (!auth.isConfigured()) {
+        @if (!auth.isConfigured() && auth.isAuthenticated()) {
           <div class="shell-banner" role="status">
             {{ 'shell.authUnconfiguredBanner' | transloco }}
           </div>
@@ -202,6 +240,15 @@ import { ThemeService, Theme } from '../core/theme/theme.service';
     .topbar-btn--primary {
       background: var(--primary-color);
       color: var(--primary-color-text);
+    }
+
+    .topbar-user {
+      max-width: 10rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 0.8125rem;
+      color: var(--text-color-secondary);
     }
 
     .topbar-menu-toggle {
@@ -322,5 +369,20 @@ export class ShellComponent {
 
   protected toggleSidebar(): void {
     this.sidebarOpen = !this.sidebarOpen;
+  }
+
+  /**
+   * Whether to show Integration (I2P) section links.
+   * Requires at least one Integration.* role from OIDC or platform JWT claims.
+   */
+  protected canShowI2p(): boolean {
+    return this.auth.hasRole('Integration.Reader', 'Integration.Operator', 'Integration.Admin');
+  }
+
+  /**
+   * Whether to show the Exchanges link (requires Operator or Admin).
+   */
+  protected canShowExchanges(): boolean {
+    return this.auth.hasRole('Integration.Operator', 'Integration.Admin');
   }
 }

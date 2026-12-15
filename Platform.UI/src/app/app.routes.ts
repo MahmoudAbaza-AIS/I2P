@@ -1,16 +1,34 @@
 import { Routes } from '@angular/router';
-import { authGuard } from './core/auth/auth.guard';
+import { authGuard, roleGuard } from './core/auth/auth.guard';
 
 export const routes: Routes = [
   // ── OIDC callback ───────────────────────────────────────────────────
   {
     path: 'callback',
-    // Minimal component: angular-oauth2-oidc handles the code exchange on
-    // loadDiscoveryDocumentAndTryLogin(); redirect home after completion.
+    // angular-oauth2-oidc handles the code exchange on
+    // loadDiscoveryDocumentAndTryLogin(); redirect to returnUrl after completion.
     loadComponent: () =>
       import('./pages/callback/callback.component').then(
         (m) => m.CallbackComponent
       ),
+  },
+
+  // ── Login page (accessible without auth) ────────────────────────────
+  {
+    path: 'login',
+    loadComponent: () =>
+      import('./pages/login/login.component').then((m) => m.LoginComponent),
+    title: 'Sign In — Platform UI',
+  },
+
+  // ── Unauthorized page (accessible without auth) ──────────────────────
+  {
+    path: 'unauthorized',
+    loadComponent: () =>
+      import('./pages/unauthorized/unauthorized.component').then(
+        (m) => m.UnauthorizedComponent
+      ),
+    title: 'Access Denied — Platform UI',
   },
 
   // ── Config-required page (no auth) ──────────────────────────────────
@@ -38,6 +56,26 @@ export const routes: Routes = [
         path: 'i2p',
         loadChildren: () =>
           import('./features/i2p/i2p.routes').then((m) => m.I2P_ROUTES),
+      },
+      {
+        path: 'executive',
+        canActivate: [
+          roleGuard(
+            'Integration.Reader',
+            'Integration.Operator',
+            'Integration.Admin',
+            'Executive',
+            'Administrator',
+            'Manager',
+            'Viewer',
+            'Operator'
+          ),
+        ],
+        loadComponent: () =>
+          import('./features/executive/executive-overview.page').then(
+            (m) => m.ExecutiveOverviewPage
+          ),
+        title: 'Executive Overview — Platform UI',
       },
       {
         path: 'symbol-designer',

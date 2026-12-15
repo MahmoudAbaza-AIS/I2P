@@ -50,6 +50,7 @@ const DEFAULT_PAGE_SIZE = 20;
         <app-error-state
           [heading]="'common.error.heading' | transloco"
           [message]="errorMessage()"
+          [correlationId]="errorCorrelationId()"
           (retry)="loadPage(currentPage(), currentPageSize())"
         />
       }
@@ -166,6 +167,7 @@ export class ExchangesPageComponent implements OnInit {
   protected readonly currentPageSize = signal(DEFAULT_PAGE_SIZE);
   protected readonly pageState = signal<PageState>('loading');
   protected readonly errorMessage = signal('');
+  protected readonly errorCorrelationId = signal<string | null>(null);
 
   ngOnInit(): void {
     this.loadPage(1, DEFAULT_PAGE_SIZE);
@@ -189,6 +191,7 @@ export class ExchangesPageComponent implements OnInit {
           this.errorMessage.set(
             err instanceof ApiError ? err.message : 'An unexpected error occurred.'
           );
+          this.errorCorrelationId.set(err instanceof ApiError ? (err.correlationId ?? null) : null);
           this.pageState.set('error');
         }
       },

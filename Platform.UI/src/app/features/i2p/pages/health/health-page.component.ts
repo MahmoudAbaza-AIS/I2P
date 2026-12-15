@@ -45,6 +45,7 @@ type PageState = 'loading' | 'loaded' | 'empty' | 'error' | 'unauthorized';
         <app-error-state
           [heading]="'common.error.heading' | transloco"
           [message]="errorMessage()"
+          [correlationId]="errorCorrelationId()"
           (retry)="load()"
         />
       }
@@ -117,6 +118,7 @@ export class HealthPageComponent implements OnInit {
   protected readonly connectors = signal<IntegrationHealthDto[]>([]);
   protected readonly pageState = signal<PageState>('loading');
   protected readonly errorMessage = signal<string>('');
+  protected readonly errorCorrelationId = signal<string | null>(null);
 
   ngOnInit(): void {
     this.load();
@@ -136,6 +138,7 @@ export class HealthPageComponent implements OnInit {
           this.errorMessage.set(
             err instanceof ApiError ? err.message : 'An unexpected error occurred.'
           );
+          this.errorCorrelationId.set(err instanceof ApiError ? (err.correlationId ?? null) : null);
           this.pageState.set('error');
         }
       },

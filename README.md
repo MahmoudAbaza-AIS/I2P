@@ -187,7 +187,8 @@ Default launch profile: `http://localhost:5044` (HTTPS profile also binds `https
 | GET | `/scalar` (or launch `scalar/v1`) | Anonymous | Interactive docs |
 | GET | `/openapi/v1.json` | Anonymous | OpenAPI document |
 | GET | `/health/live` | Anonymous | Process up |
-| GET | `/health/ready` | Anonymous | SQL (+ messaging) readiness |
+| GET | `/health/ready` | Anonymous | SQL (+ messaging) readiness (JSON, no secrets) |
+| GET | `/api/v1/platform/health` | Platform.Health.Read | Detailed platform + NotAvailable for unbuilt services |
 | GET | `/api/v1/integration/health` | Reader | Live connector health fan-out |
 | POST | `/api/v1/integration/sync/erp/purchase-orders` | Operator | SAP PO sync |
 | GET | `/api/v1/integration/sync/exchanges` | Reader | Exchange history |
@@ -254,8 +255,27 @@ Full checklist: `Platform.Docs/Security/Cursor_Security_Audit_Prompt.md`.
 
 ## Getting started
 
+### Docker (recommended — UI + API + SQL Server + RabbitMQ)
+
 ```bash
 git clone <repo>
+cd I2P   # repository root
+cp .env.example .env   # set MSSQL_SA_PASSWORD, AUTH_*, PLATFORM_FIRST_ADMIN_*
+docker compose up --build -d
+```
+
+| URL | Service |
+|---|---|
+| http://localhost:4200 | Platform.UI |
+| http://localhost:8080 | Platform.I2P API / Scalar |
+| http://localhost:15672 | RabbitMQ management |
+| localhost:1433 | SQL Server |
+
+Details: `Platform.Docs/Configuration/TEST_ENVIRONMENT.md`. Code standards map: `Platform.Docs/Implementation and Release/CODE_STANDARDS_COMPLIANCE.md`.
+
+### Local .NET only
+
+```bash
 cd Platform.I2P
 dotnet restore Platform.I2P.sln
 dotnet build Platform.I2P.sln -c Release
@@ -269,7 +289,7 @@ Set `ConnectionStrings__I2P` via environment or user-secrets. Do not commit cred
 
 Docker is required for `Platform.I2P.Integration.Tests`.
 
-UI (optional): see `Platform.UI/README.md` (`npm ci` / `npm start`; proxies to `http://localhost:5044`).
+UI without Docker: see `Platform.UI/README.md` (`npm ci` / `npm start`; proxies to `http://localhost:5044`).
 
 ---
 
@@ -297,3 +317,7 @@ Remediation work follows `Platform.Docs/Implementation and Release/Cursor_I2P_Re
 | Remediation prompt | `Platform.Docs/Implementation and Release/Cursor_I2P_Remediation_Prompt.md` |
 | Junior onboarding | `Platform.Docs/Business Overview/JUNIOR_ENGINEER_START_TO_FINISH.md` |
 | Quick API card | `Platform.Docs/Business Overview/QUICK_REFERENCE.md` |
+| **Sprint 1 ADRs** | [`Platform.Docs/Architecture/SPRINT1_TECHNICAL_DECISIONS.md`](Platform.Docs/Architecture/SPRINT1_TECHNICAL_DECISIONS.md) — six key architectural decisions (I2P-174) |
+| **Endpoint inventory** | [`Platform.Docs/API and Scalar/SPRINT1_ENDPOINT_INVENTORY.md`](Platform.Docs/API%20and%20Scalar/SPRINT1_ENDPOINT_INVENTORY.md) — all v1 endpoints + permissions (I2P-101, I2P-165) |
+| **Error contract** | [`Platform.Docs/API and Scalar/ERROR_CONTRACT.md`](Platform.Docs/API%20and%20Scalar/ERROR_CONTRACT.md) — RFC 9457 examples with correlationId (I2P-171) |
+| **Test environment** | [`Platform.Docs/Configuration/TEST_ENVIRONMENT.md`](Platform.Docs/Configuration/TEST_ENVIRONMENT.md) — Docker Compose test stack setup (I2P-177) |
