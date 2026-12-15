@@ -1,33 +1,59 @@
 import { inject } from '@angular/core';
-import { CanActivateFn, Router } from '@angular/router';
+import { ActivatedRouteSnapshot, CanActivateFn, Router, RouterStateSnapshot } from '@angular/router';
 import { AuthService } from './auth.service';
 
 /**
  * Route guard for authenticated areas.
  *
- * - OIDC not configured (D8 pending): allow shell/feature navigation so
- *   independent foundation work is usable; API calls surface 401/unauthorized.
- * - OIDC configured but user unauthenticated: start Authorization Code + PKCE.
+ * - Unauthenticated (OIDC or platform JWT): redirect to /login?returnUrl=…
  * - Authenticated: allow.
  */
-export const authGuard: CanActivateFn = () => {
+export const authGuard: CanActivateFn = (
+  _route: ActivatedRouteSnapshot,
+  state: RouterStateSnapshot,
+) => {
   const auth = inject(AuthService);
   const router = inject(Router);
 
-  if (!auth.isConfigured()) {
-    return true;
-  }
-
   if (!auth.isAuthenticated()) {
-    auth.login();
-    return false;
+    sessionStorage.setItem('auth.returnUrl', state.url);
+    return router.createUrlTree(['/login'], { queryParams: { returnUrl: state.url } });
   }
 
   return true;
 };
 
+/**
+ * Role-based access guard factory (I2P-12).
+ *
+ * Usage:  canActivate: [roleGuard('Integration.Reader', 'Integration.Operator')]
+ *
+ * Requires authentication, then allows when the user holds at least one of the
+ * given roles (from OIDC ID-token claims or the platform JWT `role` claims).
+ */
+export function roleGuard(...roles: string[]): CanActivateFn {
+  return (_route: ActivatedRouteSnapshot, state: RouterStateSnapshot) => {
+    const auth = inject(AuthService);
+    const router = inject(Router);
+
+    if (!auth.isAuthenticated()) {
+      sessionStorage.setItem('auth.returnUrl', state.url);
+      return router.createUrlTree(['/login'], { queryParams: { returnUrl: state.url } });
+    }
+
+    if (auth.hasRole(...roles)) {
+      return true;
+    }
+
+    return router.createUrlTree(['/unauthorized']);
+  };
+}
+
 /** Forces login when OIDC is configured; otherwise redirects to config-required. */
-export const requireConfiguredAuthGuard: CanActivateFn = () => {
+export const requireConfiguredAuthGuard: CanActivateFn = (
+  _route: ActivatedRouteSnapshot,
+  state: RouterStateSnapshot,
+) => {
   const auth = inject(AuthService);
   const router = inject(Router);
 
@@ -36,8 +62,8 @@ export const requireConfiguredAuthGuard: CanActivateFn = () => {
   }
 
   if (!auth.isAuthenticated()) {
-    auth.login();
-    return false;
+    sessionStorage.setItem('auth.returnUrl', state.url);
+    return router.createUrlTree(['/login'], { queryParams: { returnUrl: state.url } });
   }
 
   return true;

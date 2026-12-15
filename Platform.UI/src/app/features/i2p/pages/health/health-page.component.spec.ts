@@ -6,12 +6,16 @@ import {
 } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
 import { provideTransloco } from '@jsverse/transloco';
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { HealthPageComponent } from './health-page.component';
 import { IntegrationHealthDto } from '../../data/integration.models';
 import { RUNTIME_CONFIG } from '../../../../core/config/runtime-config.loader';
 import { DEFAULT_RUNTIME_CONFIG } from '../../../../core/config/runtime-config';
 import { TranslocoHttpLoader } from '../../../../core/i18n/transloco-loader';
+import {
+  DEFAULT_RETRY_COUNT,
+  DEFAULT_RETRY_DELAY_MS,
+} from '../../../../core/http/platform-api-client';
 
 const MOCK_HEALTH: IntegrationHealthDto[] = [
   {
@@ -34,11 +38,12 @@ describe('HealthPageComponent', () => {
   let httpMock: HttpTestingController;
 
   beforeEach(async () => {
+    vi.useFakeTimers();
     TestBed.resetTestingModule();
     await TestBed.configureTestingModule({
       imports: [HealthPageComponent],
       providers: [
-        provideRouter([]),
+        provideRouter([{ path: 'login', children: [] }]),
         provideHttpClient(),
         provideHttpClientTesting(),
         provideTransloco({
@@ -65,78 +70,97 @@ describe('HealthPageComponent', () => {
   afterEach(() => {
     httpMock.match(() => true).forEach((r) => r.flush({}));
     httpMock.verify();
+    vi.useRealTimers();
   });
 
-  function createAndFlush(
+  const HEALTH_URL = '/api/v1/integration/health';
+
+  /** Flush success/4xx once, or exhaust PlatformApiClient 5xx retries. */
+  async function flushHealth(
     body: object | object[] | null,
     opts?: { status: number; statusText: string }
-  ): HealthPageComponent {
+  ): Promise<void> {
+    const status = opts?.status ?? 200;
+    const attempts = status >= 500 ? DEFAULT_RETRY_COUNT + 1 : 1;
+    for (let i = 0; i < attempts; i++) {
+      const req = httpMock.expectOne(HEALTH_URL);
+      if (opts) {
+        req.flush(body, opts);
+      } else {
+        req.flush(body);
+      }
+      if (i < attempts - 1) {
+        await vi.advanceTimersByTimeAsync(DEFAULT_RETRY_DELAY_MS);
+      }
+    }
+  }
+
+  async function createAndFlush(
+    body: object | object[] | null,
+    opts?: { status: number; statusText: string }
+  ): Promise<HealthPageComponent> {
     const fixture = TestBed.createComponent(HealthPageComponent);
     fixture.detectChanges();
-    const req = httpMock.expectOne('/api/v1/integration/health');
-    if (opts) {
-      req.flush(body, opts);
-    } else {
-      req.flush(body);
-    }
+    await flushHealth(body, opts);
     fixture.detectChanges();
     return fixture.componentInstance;
   }
 
-  it('should create the component', () => {
-    const component = createAndFlush([]);
+  it('should create the component', async () => {
+    const component = await createAndFlush([]);
     expect(component).toBeTruthy();
   });
 
-  it('should set pageState to "loaded" when API returns data', () => {
-    const component = createAndFlush(MOCK_HEALTH);
+  it('should set pageState to "loaded" when API returns data', async () => {
+    const component = await createAndFlush(MOCK_HEALTH);
     expect(component['pageState']()).toBe('loaded');
     expect(component['connectors']()).toHaveLength(2);
   });
 
-  it('should set pageState to "empty" when API returns empty array', () => {
-    const component = createAndFlush([]);
+  it('should set pageState to "empty" when API returns empty array', async () => {
+    const component = await createAndFlush([]);
     expect(component['pageState']()).toBe('empty');
   });
 
-  it('should set pageState to "error" on 500 response', () => {
-    const component = createAndFlush(
+  it('should set pageState to "error" on 500 response', async () => {
+    const component = await createAndFlush(
       { error: 'Server error' },
       { status: 500, statusText: 'Internal Server Error' }
     );
     expect(component['pageState']()).toBe('error');
   });
 
-  it('should set pageState to "unauthorized" on 401 response', () => {
-    const component = createAndFlush({}, { status: 401, statusText: 'Unauthorized' });
+  it('should set pageState to "unauthorized" on 401 response', async () => {
+    const component = await createAndFlush({}, { status: 401, statusText: 'Unauthorized' });
     expect(component['pageState']()).toBe('unauthorized');
   });
 
-  it('should set pageState to "unauthorized" on 403 response', () => {
-    const component = createAndFlush({}, { status: 403, statusText: 'Forbidden' });
+  it('should set pageState to "unauthorized" on 403 response', async () => {
+    const component = await createAndFlush({}, { status: 403, statusText: 'Forbidden' });
     expect(component['pageState']()).toBe('unauthorized');
   });
 
-  it('should reload data when load() is called again', () => {
+  it('should reload data when load() is called again', async () => {
     const fixture = TestBed.createComponent(HealthPageComponent);
     fixture.detectChanges();
 
-    httpMock
-      .expectOne('/api/v1/integration/health')
-      .flush({ error: 'Timeout' }, { status: 504, statusText: 'Gateway Timeout' });
+    await flushHealth(
+      { error: 'Timeout' },
+      { status: 504, statusText: 'Gateway Timeout' }
+    );
     fixture.detectChanges();
     expect(fixture.componentInstance['pageState']()).toBe('error');
 
     fixture.componentInstance['load']();
     fixture.detectChanges();
 
-    httpMock.expectOne('/api/v1/integration/health').flush(MOCK_HEALTH);
+    httpMock.expectOne(HEALTH_URL).flush(MOCK_HEALTH);
     fixture.detectChanges();
     expect(fixture.componentInstance['pageState']()).toBe('loaded');
   });
 
-  it('should map healthy connector to "success" severity', () => {
-    const component = createAndFlush([]);
+  it('should map healthy connector to "success" severity', async () => {
+    const component = await createAndFlush([]);
     const healthy: IntegrationHealthDto = {
       connector: 'A',
       isHealthy: true,
@@ -146,8 +170,8 @@ describe('HealthPageComponent', () => {
     expect(component['getSeverity'](healthy)).toBe('success');
   });
 
-  it('should map unhealthy connector to "danger" severity', () => {
-    const component = createAndFlush([]);
+  it('should map unhealthy connector to "danger" severity', async () => {
+    const component = await createAndFlush([]);
     const unhealthy: IntegrationHealthDto = {
       connector: 'B',
       isHealthy: false,
@@ -157,8 +181,8 @@ describe('HealthPageComponent', () => {
     expect(component['getSeverity'](unhealthy)).toBe('danger');
   });
 
-  it('should map degraded connector to "warn" severity', () => {
-    const component = createAndFlush([]);
+  it('should map degraded connector to "warn" severity', async () => {
+    const component = await createAndFlush([]);
     const degraded: IntegrationHealthDto = {
       connector: 'C',
       isHealthy: false,

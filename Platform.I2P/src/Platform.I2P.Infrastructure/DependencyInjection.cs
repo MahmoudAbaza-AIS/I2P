@@ -88,10 +88,14 @@ public static class DependencyInjection
             {
                 x.UsingRabbitMq((context, cfg) =>
                 {
-                    cfg.Host(messaging.Host, h =>
+                    var secrets = context.GetRequiredService<ISecretsProvider>();
+                    var opts = context.GetRequiredService<IOptions<MessagingOptions>>().Value;
+                    var (username, password) = ResolveRabbitMqCredentials(secrets, opts, environment);
+
+                    cfg.Host(opts.Host, h =>
                     {
-                        h.Username(messaging.Username);
-                        h.Password(messaging.Password);
+                        h.Username(username);
+                        h.Password(password);
                         h.PublisherConfirmation = true;
                     });
                     cfg.ConfigureEndpoints(context);
@@ -109,6 +113,41 @@ public static class DependencyInjection
         ValidateConnectorAddresses(configuration, environment);
 
         return services;
+    }
+
+    /// <summary>
+    /// Resolves RabbitMQ credentials through <see cref="ISecretsProvider"/> (FR-SEC-031/034).
+    /// Development may fall back to bound Messaging:RabbitMq:Username/Password for local compose.
+    /// </summary>
+    private static (string Username, string Password) ResolveRabbitMqCredentials(
+        ISecretsProvider secrets,
+        MessagingOptions options,
+        IHostEnvironment environment)
+    {
+        var username = secrets.GetSecretAsync(options.UsernameSecretReference).GetAwaiter().GetResult()
+            ?? secrets.GetSecretAsync("rabbitmq:username").GetAwaiter().GetResult();
+        var password = secrets.GetSecretAsync(options.PasswordSecretReference).GetAwaiter().GetResult();
+
+        if (environment.IsDevelopment())
+        {
+            username ??= string.IsNullOrWhiteSpace(options.Username) ? null : options.Username;
+            password ??= string.IsNullOrWhiteSpace(options.Password) ? null : options.Password;
+        }
+        else if (!string.IsNullOrWhiteSpace(options.Password))
+        {
+            throw new InvalidOperationException(
+                "Messaging:RabbitMq:Password must not be loaded from configuration outside Development. " +
+                "Provide the secret via ISecretsProvider (env RABBITMQ_PASSWORD / I2P_SECRET_RABBITMQ_PASSWORD).");
+        }
+
+        if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
+        {
+            throw new InvalidOperationException(
+                "RabbitMQ credentials could not be resolved via ISecretsProvider " +
+                $"('{options.UsernameSecretReference}' / '{options.PasswordSecretReference}').");
+        }
+
+        return (username, password);
     }
 
     private static string ResolveConnectionString(IConfiguration configuration, IHostEnvironment environment)
