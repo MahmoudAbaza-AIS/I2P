@@ -100,7 +100,7 @@ import { DesignerIconComponent } from '../designer-icon/designer-icon.component'
       </div>
 
       <div
-        class="sd-toolbar__group"
+        class="sd-toolbar__group sd-toolbar__group--arrange"
         role="group"
         [attr.aria-label]="'symbolDesigner.toolbar.arrange' | transloco"
       >
@@ -120,6 +120,7 @@ import { DesignerIconComponent } from '../designer-icon/designer-icon.component'
           class="sd-btn"
           [disabled]="!store.canUngroup()"
           (click)="store.ungroup()"
+          [title]="'symbolDesigner.toolbar.ungroup' | transloco"
         >
           <app-designer-icon name="ungroup" /><span>{{
             'symbolDesigner.toolbar.ungroup' | transloco

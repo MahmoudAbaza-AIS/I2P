@@ -101,7 +101,7 @@ You are a senior full-stack developer working mainly on the Angular frontend of 
 
 > **FINDINGS: symbols**
 >
-> 131 SVGs in 9 folders (+ `_preview.png`; a 20 MB `Symbols.zip` sits beside the folder). All are **Figma exports**: every file has `viewBox`, `width`, `height` and `fill="none"` on the root; ids follow `clip0_827_10592` / `paint0_linear_…` / `filter0_d_…`.
+> 131 SVGs in 9 folders (+ `_preview.png`). All are **Figma exports**: every file has `viewBox`, `width`, `height` and `fill="none"` on the root; ids follow `clip0_827_10592` / `paint0_linear_…` / `filter0_d_…`.
 >
 > | Folder | Files | Size | Character |
 > |---|---|---|---|
@@ -374,7 +374,7 @@ Build the panels from the architecture, using the standalone's structure and int
   - Open `illustrations/iso-virus.svg` (performance).
   - Select, drag, recolour, rotate, group/ungroup, undo/redo, then export, and check the exported SVG in a browser.
 - Fix the 15 pre-existing test failures by running on Node 24.13 (the README pin) or by mocking `localStorage` in those specs.
-- Consider excluding `Symbols.zip` (20 MB) and `_preview.png` from `public/`, since both ship in `dist`. Outside the scope of this work.
+- Consider excluding `_preview.png` from `public/`, since it ships in `dist`. (`Symbols.zip`, 20 MB and unused, was removed on 2026-12-16.) Outside the scope of this work.
 - Re-run `npm run symbols:manifest` whenever the Symbols folder changes.
 
 ## Fillable shapes (replaces "gauge progress")
