@@ -375,6 +375,50 @@ const EDITABLE = new Set(['INPUT', 'TEXTAREA', 'SELECT']);
         border-inline-start-color: var(--color-warning);
         color: var(--text-color);
       }
+
+      /*
+       * Wide layout: the page fits the window and only the panels scroll. The
+       * shell rules match only while this page is shown. Narrower layouts stack
+       * the panels, so the page scrolls there.
+       */
+      @media (min-width: 1201px) {
+        .shell-layout:has(app-symbol-designer-page) {
+          height: 100dvh;
+          grid-template-rows: 56px minmax(0, 1fr);
+        }
+        .shell-main:has(> app-symbol-designer-page) {
+          display: flex;
+          flex-direction: column;
+          padding-block: 1rem;
+        }
+        app-symbol-designer-page,
+        .sd {
+          display: flex;
+          flex-direction: column;
+          flex: 1;
+          min-height: 0;
+        }
+        .sd .page-header {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: baseline;
+          column-gap: 0.75rem;
+        }
+        /* The floor keeps the panels usable in very short windows, which then scroll. */
+        .sd .sd-workspace {
+          flex: 1;
+          height: auto;
+          min-height: 18rem;
+          grid-template-rows: minmax(0, 1fr);
+        }
+        .sd .sd-canvas {
+          min-height: 0;
+        }
+        .sd .sd-workspace__side {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+        }
+      }
     `,
   ],
 })
