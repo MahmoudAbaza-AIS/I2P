@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoService } from '@jsverse/transloco';
 import { filter, map, merge } from 'rxjs';
 import { StatusMessage, SymbolCommand } from '../models/symbol-command.model';
+import { FILL_DIRECTIONS, FillSegment } from '../models/symbol-fill.model';
 import {
   EditTransform,
   SymbolElementRole,
@@ -11,7 +12,16 @@ import {
 } from '../models/symbol-part.model';
 import { SymbolDocument, SymbolLibraryEntry } from '../models/symbol.model';
 import { ImportErrorCode, SvgImportService } from '../services/svg-import.service';
-import { SymbolBreakdownService } from '../services/symbol-breakdown.service';
+import { SymbolBreakdownService, allocatePartId } from '../services/symbol-breakdown.service';
+import {
+  FillPatch,
+  autoFill,
+  editableColor,
+  isFillGroup,
+  modesOf,
+  readFill,
+  totalPercent,
+} from '../services/symbol-fill.service';
 import {
   NO_GEOMETRY,
   StylePatch,
@@ -29,6 +39,13 @@ export type LoadState = 'idle' | 'loading' | 'ready' | 'error';
 export type LoadError = ImportErrorCode | 'loadFailed';
 export type Backdrop = 'theme' | 'inverse' | 'checker';
 export type StatusTone = 'info' | 'warn';
+
+/** Library folders whose bars and charts open ready to fill; other folders are left as drawn. */
+const FILL_CATEGORIES: Readonly<Record<string, 'chart' | 'bars'>> = {
+  'chart-parts': 'chart',
+  charts: 'chart',
+  'kpi-cards': 'bars',
+};
 
 export interface ImportedSymbol {
   readonly id: string;
@@ -131,7 +148,32 @@ export class SymbolDesignerStore {
     return doc && el ? this.edits.readProperties(doc, el) : null;
   });
 
+  /** Level settings of the selected fillable part, else null. */
+  readonly fill = computed(() => {
+    this.revision();
+    const doc = this.doc();
+    const el = this.primaryElement();
+    if (!doc || !el || !isFillGroup(el)) return null;
+    const spec = readFill(el);
+    return {
+      ...spec,
+      segments: spec.segments.map((s) => ({ ...s, swatch: editableColor(doc, s.color) })),
+      valueSwatch: editableColor(doc, spec.valueColor),
+      total: totalPercent(spec),
+      modes: modesOf(doc, el),
+      directions: FILL_DIRECTIONS[spec.mode],
+    };
+  });
+
   // ── Capabilities ───────────────────────────────────────────────────────
+  /** Icons, illustrations and other non-data folders never offer fill. */
+  private readonly fillOffered = signal(true);
+  /** The selected shapes read as a gauge and can be turned into a fillable part. */
+  readonly canFill = computed(() => {
+    this.revision();
+    const doc = this.doc();
+    return !!doc && this.fillOffered() && this.edits.suggestsFill(doc, this.selectedElements());
+  });
   readonly canUndo = this.history.canUndo;
   readonly canRedo = this.history.canRedo;
   readonly isDirty = computed(() => this.history.size() > 0);
@@ -173,7 +215,8 @@ export class SymbolDesignerStore {
     this.activeSource.set(entry.url);
     this.library.load(entry).subscribe({
       next: (source) => {
-        if (this.activeSource() === entry.url) this.loadSource(source, entry.name, entry.url);
+        if (this.activeSource() === entry.url)
+          this.loadSource(source, entry.name, entry.url, FILL_CATEGORIES[entry.category] ?? 'none');
       },
       error: () => {
         if (this.activeSource() !== entry.url) return;
@@ -202,14 +245,26 @@ export class SymbolDesignerStore {
     this.loadSource(item.source, item.name, item.id);
   }
 
-  private loadSource(source: string, name: string, sourceId: string): boolean {
+  private loadSource(
+    source: string,
+    name: string,
+    sourceId: string,
+    fill: 'chart' | 'bars' | 'none' = 'bars',
+  ): boolean {
     const result = this.importer.parse(source);
     if (!result.ok) {
       this.activeSource.set(sourceId);
       this.fail(result.error);
       return false;
     }
-    this.doc.set(this.breakdownService.createDocument(result.root));
+    const doc = this.breakdownService.createDocument(result.root);
+    // Part of opening, not an edit: it is not on the undo stack.
+    if (fill !== 'none') {
+      this.breakdownService.build(doc);
+      autoFill(doc, fill === 'chart', () => allocatePartId(doc, 'fill'));
+    }
+    this.fillOffered.set(fill !== 'none');
+    this.doc.set(doc);
     this.history.clear();
     this.selection.set([]);
     this.hoveredId.set(null);
@@ -359,12 +414,32 @@ export class SymbolDesignerStore {
     this.withPrimary((doc, el) => this.edits.setTransform(doc, el, patch, this.geometry));
   }
 
-  applyGauge(percent: number, color: string): void {
-    this.withPrimary((doc, el) => this.edits.applyGauge(doc, el, percent, color));
+  makeFillable(): void {
+    const doc = this.doc();
+    if (!doc || !this.canFill()) return;
+    this.run(this.edits.makeFillable(doc, this.selectedElements(), allocatePartId(doc, 'fill')));
+    const id = this.primaryId();
+    if (id) this.revealInTree(id);
   }
 
-  clearGauge(): void {
-    this.withPrimary((doc, el) => this.edits.clearGauge(doc, el));
+  setFillOptions(patch: FillPatch): void {
+    this.withPrimary((doc, el) => this.edits.setFillOptions(doc, el, patch));
+  }
+
+  setFillSegment(index: number, patch: Partial<FillSegment>): void {
+    this.withPrimary((doc, el) => this.edits.setFillSegment(doc, el, index, patch));
+  }
+
+  addFillSegment(): void {
+    this.withPrimary((doc, el) => this.edits.addFillSegment(doc, el));
+  }
+
+  removeFillSegment(index: number): void {
+    this.withPrimary((doc, el) => this.edits.removeFillSegment(doc, el, index));
+  }
+
+  removeFill(): void {
+    this.withPrimary((doc, el) => this.edits.removeFill(doc, el));
   }
 
   toggleVisibility(id: string): void {
@@ -466,22 +541,22 @@ export class SymbolDesignerStore {
   // ── Export ─────────────────────────────────────────────────────────────
 
   /**
-   * Save the edited SVG and its JSON definition as one ZIP archive. One save
-   * dialog: the user picks the location and name once (log D28).
+   * Save the edited symbol as one SVG with its JSON definition embedded. One
+   * save dialog: the user picks the location and name once (log D30).
    */
-  async exportPackage(): Promise<void> {
+  async exportFile(): Promise<void> {
     const doc = this.doc();
     if (!doc || this.exporting()) return;
-    const pkg = this.exporter.exportPackage(doc, this.symbolName().trim() || 'symbol');
+    const out = this.exporter.export(doc, this.symbolName().trim() || 'symbol');
 
     this.exporting.set(true);
     try {
       const result = await saveFile(this.document, {
-        suggestedName: pkg.fileName,
-        content: new Blob([pkg.zip], { type: 'application/zip' }),
-        mime: 'application/zip',
-        extension: '.zip',
-        description: this.transloco.translate('symbolDesigner.export.zipType'),
+        suggestedName: out.fileName,
+        content: new Blob([out.svg], { type: 'image/svg+xml' }),
+        mime: 'image/svg+xml',
+        extension: '.svg',
+        description: this.transloco.translate('symbolDesigner.export.svgType'),
       });
       if (result.outcome === 'cancelled') {
         this.setStatus({ key: 'symbolDesigner.status.exportCancelled' });

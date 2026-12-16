@@ -14,6 +14,7 @@ import {
 import { TranslocoModule } from '@jsverse/transloco';
 import { closestPart, hasLockedAncestor } from '../../services/symbol-breakdown.service';
 import { SymbolGeometry } from '../../services/symbol-edit.service';
+import { isFillGroup, trackShapes } from '../../services/symbol-fill.service';
 import { SymbolDesignerStore } from '../../state/symbol-designer.store';
 import { viewportCss } from '../../utils/viewport';
 import { EmptyStateComponent } from '../../../../shared/state/empty-state.component';
@@ -56,6 +57,24 @@ const liveGeometry: SymbolGeometry = {
     }
   },
 };
+
+/**
+ * Screen bounds of a part. A fillable part is measured by its container shapes,
+ * because clipped-away level geometry would otherwise inflate the outline.
+ */
+function visibleRect(el: Element): { left: number; top: number; width: number; height: number } {
+  const rects = isFillGroup(el) ? trackShapes(el).map((s) => s.getBoundingClientRect()) : [];
+  const shown = rects.filter((r) => r.width || r.height);
+  if (!shown.length) return el.getBoundingClientRect();
+  const left = Math.min(...shown.map((r) => r.left));
+  const top = Math.min(...shown.map((r) => r.top));
+  return {
+    left,
+    top,
+    width: Math.max(...shown.map((r) => r.right)) - left,
+    height: Math.max(...shown.map((r) => r.bottom)) - top,
+  };
+}
 
 @Component({
   selector: 'app-symbol-canvas',
@@ -192,7 +211,7 @@ export class SymbolCanvasComponent {
     const box = (id: string, kind: Box['kind']): Box | null => {
       const el = b.byId.get(id);
       if (!el) return null;
-      const r = el.getBoundingClientRect();
+      const r = visibleRect(el);
       if (r.width === 0 && r.height === 0) return null;
       const pad = kind === 'hover' ? 1 : 3;
       return {

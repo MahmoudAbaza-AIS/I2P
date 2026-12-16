@@ -155,7 +155,7 @@ You are a senior full-stack developer working mainly on the Angular frontend of 
 | `addText(role)` / `createText` | `commands/add-text.command.ts` | Reuse | Same roles and defaults; default strings translated in the UI. Default fill uses the POC value (symbol content, not UI). |
 | `setElementType` (convert to text/rect) | `commands/convert-element.command.ts` | Adapt or **defer** | Lossy and bbox-dependent. Proposed as v1 deferral (Q3). |
 | Gauge progress | `commands/gauge-progress.command.ts` | Reuse | Only dynamic-state feature in the POC. |
-| `exportFiles` / `serialize` / `buildDefinition` | `services/symbol-export.service.ts` | Adapt | Same `SymbolDefinition` schema v1 (compatible with POC output). Writes `data-name/role/hidden/locked` and deterministic ids at export. Pure string/Blob output; the download helper lives in `utils/file.ts`. |
+| `exportFiles` / `serialize` / `buildDefinition` | `services/symbol-export.service.ts` | Adapt | `SymbolDefinition` schema v2, embedded in the SVG (D30). Writes `data-name/role/hidden/locked` and deterministic ids at export. Pure string/Blob output; the download helper lives in `utils/file.ts`. |
 | `colorValue`, `safeFileName`, `number`, `toSvgPoint` | `utils/color.ts`, `utils/file.ts`, `utils/geometry.ts` | Reuse | `colorValue` extended to `rgba`, 3-digit hex and named colours. |
 | `message` status line | toolbar status region (`aria-live="polite"`) | Adapt | Translated keys with params. |
 | *(none)* undo/redo | `services/symbol-history.service.ts` | **New** | Command stack (inverse ops, not full-document snapshots, because files reach 5 MB). Cap of 100 entries. Coalesces drags and typing. |
@@ -182,7 +182,7 @@ src/app/features/symbol-designer/
 │  ├─ symbol-breakdown.service.ts            # doc → SymbolPart tree (deterministic ids)
 │  ├─ symbol-edit.service.ts                 # builds commands from UI intents
 │  ├─ symbol-history.service.ts              # undo/redo stack, coalescing
-│  └─ symbol-export.service.ts               # SVG string + SymbolDefinition JSON
+│  └─ symbol-export.service.ts               # one SVG with the SymbolDefinition JSON embedded
 ├─ commands/                                 # SymbolCommand implementations (do/undo)
 ├─ models/
 │  ├─ symbol.model.ts                        # SymbolDocument, SymbolDefinition (schema v1)
@@ -195,7 +195,7 @@ scripts/build-symbol-library.mjs             # `npm run symbols:manifest`
 
 **Component tree:** `SymbolDesignerPageComponent` → `DesignerToolbar`, `SymbolLibraryPanel`, `SymbolCanvas`, `PartsTreePanel`, `PropertiesPanel`. Children read and write only through the store.
 
-**Data flow:** file or library URL → `SvgImportService.parse()` (sanitized detached `SVGSVGElement`) → `SymbolBreakdownService.build()` (`SymbolPart` tree + `Map<partId, Element>`) → store signals (`document`, `parts`, `selection`, `revision`). A UI intent → `SymbolEditService` creates a `SymbolCommand` → `SymbolHistoryService.execute()` mutates the doc and bumps `revision` → breakdown is recomputed and the canvas re-renders. `SymbolExportService.export(doc, parts)` → `{ svg, definition }` → download.
+**Data flow:** file or library URL → `SvgImportService.parse()` (sanitized detached `SVGSVGElement`) → `SymbolBreakdownService.build()` (`SymbolPart` tree + `Map<partId, Element>`) → store signals (`document`, `parts`, `selection`, `revision`). A UI intent → `SymbolEditService` creates a `SymbolCommand` → `SymbolHistoryService.execute()` mutates the doc and bumps `revision` → breakdown is recomputed and the canvas re-renders. `SymbolExportService.export(doc, name)` → `{ fileName, svg, definition }` → save dialog.
 
 **Rendering:** the editable document itself is mounted into the canvas host (no clone per change, unlike the POC). Selection and hover are drawn in a sibling overlay SVG. The host sets `direction: ltr` and is excluded from theme-driven colours, so the symbol is never mirrored or re-themed (rule 3c). Library thumbnails use `<img src>`, which avoids id collisions between inline SVGs and needs no sanitizing.
 
@@ -355,8 +355,9 @@ Build the panels from the architecture, using the standalone's structure and int
 | D26 | 2026-11-23 | Renaming keeps the raw value while typing; the exporter trims. | Trimming live removed spaces from the input. |
 | D27 | 2026-11-29 | Export uses the native "Save as" dialog (`showSaveFilePicker`, `utils/file.ts` `saveFile`) so the user picks the location and name. Browsers without the API (Firefox, Safari) or a blocked dialog fall back to a regular download. Cancel → status message, write failure → translated warning, partial writes are aborted. | The old export fired two automatic downloads from one click (the second is blocked or prompted by browsers), revoked the blob URL immediately (can cancel the download) and always wrote `svgFile: "symbol.svg"`. |
 | D28 | 2026-11-29 | Export is **one ZIP** (`<name>.zip` containing `<name>.svg` + `<name>.json`, whose `svgFile` names the SVG entry), saved through one dialog. Built by a small in-repo writer (`utils/zip.ts`, stored entries, UTF-8 names, CRC-32), not a library. Verified with .NET `Expand-Archive`; Windows `tar.exe` cannot read non-ASCII entry names from any ZIP (also .NET-made ones), a tool limitation. | User request: choose the location once. Separate SVG/JSON saves needed two dialogs, and a direct `.svg` save through the File System Access API did not land in Chrome (likely Safe Browsing's gesture rule for `.svg`, which shares HTML's file-type policy; unconfirmed). Rule 4: a stored-only ZIP is ~120 lines, so no dependency is justified. |
-
 | D29 | 2026-11-29 | **Automatic part names from geometry** (`utils/part-naming.ts`, `utils/path-geometry.ts`), replacing the POC's tag/id names ("Path"). The breakdown attaches a language-neutral `PartLabel` (shape, paint, effect, contents, ordinal) to every part. Shapes come from real geometry via a full path parser: circle/ellipse/ring/arc/arc band/pie slice/segment (shared-centre circle fit), square/rectangle/rounded/pill/bar (also rotated), lines by direction, triangle/diamond/parallelogram/trapezoid/n-gon/star, teardrop/leaf/rounded shape (corner count), shapes with holes, outlined text (glyph rows), compounds. Paint: basic colour + light/dark tone, outline, gradient (most saturated stop). Groups: clip/mask/shadow/blur + contents ("Group · circle ×3"). Look-alike siblings are numbered top to bottom. A meaningful `<title>`, `aria-label`, `inkscape:label` or non-generated `id` wins. The UI translates labels (`symbolDesigner.partNames`, en + ar, phrased to avoid Arabic gender agreement); **export always uses English** (`EN_PART_NAMES`, spec-checked against en.json). User-given names still win; the name field shows the automatic name as its placeholder. | Most sample parts are `<path>` (6,236 of 7,226) with Figma auto-ids only, so the old names were "Path" almost everywhere. Survey over all 131 samples: 72% get a specific name; the rest are freeform isometric illustration outlines ("curved shape" + colour + number). Rule 3c: exported names must not depend on the UI language. |
+| D30 | 2026-12-16 | Export is **one `<name>.svg`** with the definition as JSON in `<metadata id="symbol-definition">` (schema v2: `svgFile` removed). Replaces the ZIP of D28; `utils/zip.ts` is deleted. Re-export replaces the block. Consumers read `JSON.parse(svg.querySelector('#symbol-definition').textContent)`. **To verify by hand:** D28 recorded that a direct `.svg` save through the save dialog did not land in Chrome. | User request: a single file rather than an archive to unpack. The image still opens and renders as before. |
+
 
 **Deferred / out of scope for v1:**
 - Align/distribute, state-colour tables and tag bindings (not in the POC; D15).
@@ -375,3 +376,24 @@ Build the panels from the architecture, using the standalone's structure and int
 - Fix the 15 pre-existing test failures by running on Node 24.13 (the README pin) or by mocking `localStorage` in those specs.
 - Consider excluding `Symbols.zip` (20 MB) and `_preview.png` from `public/`, since both ship in `dist`. Outside the scope of this work.
 - Re-run `npm run symbols:manifest` whenever the Symbols folder changes.
+
+## Fillable shapes (replaces "gauge progress")
+
+The POC gauge stroked a path's outline, which does not work for the filled shapes in the library. It is replaced by fillable parts (`services/symbol-fill.service.ts`, geometry in `utils/fill-geometry.ts`).
+
+- A fillable part is one `<g data-sd-fill>`: the original shapes, a `clipPath` of their outline, and the level drawn inside that clip. It is a single part in the tree.
+- Modes: `linear`, `radial` (donuts, arcs), `slant` (isometric 3D bars), `stroke` (stroke-only arcs and rings).
+- A level already drawn in the artwork is read for its percentage and colour, kept hidden, and restored by "Remove fill".
+- Export: the embedded JSON definition carries `level` (mode, direction, segments, value label) on each fillable element. A runtime that changes the data must redraw the level; the SVG itself is static.
+
+### Bars and charts open already fillable
+
+`autoFill` runs when a symbol is opened (it is not an undo step), so drawn levels are not listed as
+separate parts. `chart-parts` and `charts` convert bars, gauges, rings, cylinders and stacked
+columns. `kpi-cards` and imported files convert only clear bars and gauges. Other library folders
+are left as drawn. Exports omit the replaced pieces. Number labels drawn in the artwork do not
+follow the fill value.
+
+"Make fillable" is offered only in `chart-parts`, `charts`, `kpi-cards` and imported files, and there
+only on shapes that read as a gauge (`suggestsFill`): bars, capsules, rings, progress circles,
+cylinders and 3D bars. Line art, labels, dots and squat shapes do not offer it.

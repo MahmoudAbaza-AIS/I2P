@@ -43,7 +43,7 @@ import { DesignerIconComponent } from '../designer-icon/designer-icon.component'
           class="sd-btn"
           [disabled]="!store.hasDocument() || store.exporting()"
           [title]="'symbolDesigner.toolbar.exportHint' | transloco"
-          (click)="store.exportPackage()"
+          (click)="store.exportFile()"
         >
           <app-designer-icon name="export" />
           <span>{{ 'symbolDesigner.toolbar.export' | transloco }}</span>
