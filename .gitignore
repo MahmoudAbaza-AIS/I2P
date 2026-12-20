@@ -20,10 +20,24 @@ appsettings.*.local.json
 # Local Docker / publish artifacts
 .docker-up.log
 .tmp-api-run/
+.tmp-test-out/
+.tmp-*/
 **/.publish/
 Platform.UI/dist/
+Platform.UI/.angular/
+
+# Logs, test output, temporary files, and OS files
+*.log
+*.tmp
+*.trx
+coverage/
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db
 
 # Local documentation (never push)
+.pdf-text/
 Platform.Docs/
 docs/
-
+SCADA-Platform-v0.3.1-ControlPlane-ToAbaza/

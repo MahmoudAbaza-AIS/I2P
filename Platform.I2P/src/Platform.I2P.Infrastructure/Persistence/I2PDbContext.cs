@@ -29,6 +29,9 @@ public sealed class I2PDbContext : DbContext
     // Module registration (I2P-166)
     public DbSet<PlatformModule> Modules => Set<PlatformModule>();
 
+    // Runnable HTTP API connector instances (catalog stays in Mongo)
+    public DbSet<HttpApiConnectorInstance> HttpApiConnectorInstances => Set<HttpApiConnectorInstance>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<IntegrationEndpoint>(entity =>
@@ -176,6 +179,34 @@ public sealed class I2PDbContext : DbContext
             entity.Property(x => x.Name).HasMaxLength(200).IsRequired();
             entity.Property(x => x.Scopes).HasMaxLength(2000);
             entity.HasIndex(x => x.ClientId).IsUnique();
+        });
+
+        modelBuilder.Entity<HttpApiConnectorInstance>(entity =>
+        {
+            entity.ToTable("HttpApiConnectorInstances");
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.TenantId).HasMaxLength(100).IsRequired();
+            entity.Property(x => x.Name).HasMaxLength(200).IsRequired();
+            entity.Property(x => x.Status).HasConversion<string>().HasMaxLength(50).IsRequired();
+            entity.Property(x => x.SourceKind).HasConversion<string>().HasMaxLength(50).IsRequired();
+            entity.Property(x => x.OperationMethod).HasMaxLength(16).IsRequired();
+            entity.Property(x => x.OperationPath).HasMaxLength(2000).IsRequired();
+            entity.Property(x => x.DestinationUrl).HasMaxLength(2000).IsRequired();
+            entity.Property(x => x.HttpMethod).HasMaxLength(16).IsRequired();
+            entity.Property(x => x.QueryParametersJson).IsRequired();
+            entity.Property(x => x.AuthScheme).HasConversion<string>().HasMaxLength(50).IsRequired();
+            entity.Property(x => x.CredentialSecretReference).HasMaxLength(500);
+            entity.Property(x => x.ApiKeyHeaderName).HasMaxLength(200);
+            entity.Property(x => x.TokenEndpointUrl).HasMaxLength(2000);
+            entity.Property(x => x.NetworkPathKind).HasConversion<string>().HasMaxLength(50).IsRequired();
+            entity.Property(x => x.ProvisionedRouteId).HasMaxLength(200);
+            entity.Property(x => x.ApprovalFingerprint).HasMaxLength(128);
+            entity.Property(x => x.ApprovedBy).HasMaxLength(200);
+            entity.Property(x => x.LastTestContentType).HasMaxLength(200);
+            entity.Property(x => x.LastTestMappingOutline).HasMaxLength(4000);
+            entity.Property(x => x.CreatedBy).HasMaxLength(200).IsRequired();
+            entity.HasIndex(x => new { x.TenantId, x.Name });
+            entity.HasIndex(x => new { x.TenantId, x.Status });
         });
 
         // MassTransit EF transactional outbox + inbox (D1 option a)

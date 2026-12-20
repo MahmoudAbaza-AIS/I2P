@@ -14,6 +14,9 @@ public static class EndpointRouteBuilderExtensions
         api.MapAuditEndpoints();
         api.MapModulesEndpoints();
         api.MapPlatformHealthEndpoints();
+        api.MapApiConnectorsEndpoints();
+        api.MapHttpApiConnectorEndpoints();
+        api.MapConfiguredConnectorEndpoints();
         api.MapOutboxDeadLetterEndpoints();
         api.MapSyncEndpoints();
         api.MapIntegrationHealthEndpoints();

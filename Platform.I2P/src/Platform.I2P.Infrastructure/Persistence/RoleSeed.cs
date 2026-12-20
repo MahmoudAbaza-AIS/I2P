@@ -21,6 +21,9 @@ public static class RoleSeed
         public const string ModulesManage         = "Platform.Modules.Manage";
         public const string ConfigurationRead     = "Platform.Configuration.Read";
         public const string AuditRead             = "Platform.Audit.Read";
+        public const string ConnectorsRead        = "Platform.Connectors.Read";
+        public const string ConnectorsManage      = "Platform.Connectors.Manage";
+        public const string ConnectorsApprove     = "Platform.Connectors.Approve";
         public const string IntegrationRead       = "Integration.Read";
         public const string IntegrationOperate    = "Integration.Operate";
         public const string IntegrationAdminister = "Integration.Administer";
@@ -60,6 +63,9 @@ public static class RoleSeed
             (PermissionNames.ModulesManage,         "Register, disable, and manage platform modules"),
             (PermissionNames.ConfigurationRead,     "Read platform configuration (non-secret)"),
             (PermissionNames.AuditRead,             "Read the platform audit trail"),
+            (PermissionNames.ConnectorsRead,        "Browse the platform API connector catalog and HTTP API connector instances"),
+            (PermissionNames.ConnectorsManage,      "Import OpenAPI definitions and manage HTTP API connector drafts"),
+            (PermissionNames.ConnectorsApprove,     "Approve, reject, and activate HTTP API connector instances"),
             (PermissionNames.IntegrationRead,       "Read integration endpoints, exchange history, and mappings"),
             (PermissionNames.IntegrationOperate,    "Trigger integration sync operations"),
             (PermissionNames.IntegrationAdminister, "Manage integration endpoints, mappings, and dead-letter outbox"),
@@ -94,6 +100,9 @@ public static class RoleSeed
             PermissionNames.ModulesManage,
             PermissionNames.ConfigurationRead,
             PermissionNames.AuditRead,
+            PermissionNames.ConnectorsRead,
+            PermissionNames.ConnectorsManage,
+            PermissionNames.ConnectorsApprove,
             PermissionNames.IntegrationRead,
             PermissionNames.IntegrationOperate,
             PermissionNames.IntegrationAdminister,
@@ -103,11 +112,17 @@ public static class RoleSeed
         {
             (RoleNames.IntegrationReader,
              "Read-only access to integration endpoints and exchange history",
-             new[] { PermissionNames.HealthRead, PermissionNames.IntegrationRead }),
+             new[] { PermissionNames.HealthRead, PermissionNames.IntegrationRead, PermissionNames.ConnectorsRead }),
 
             (RoleNames.IntegrationOperator,
              "Trigger integration sync operations (includes Reader permissions)",
-             new[] { PermissionNames.HealthRead, PermissionNames.IntegrationRead, PermissionNames.IntegrationOperate }),
+             new[]
+             {
+                 PermissionNames.HealthRead,
+                 PermissionNames.IntegrationRead,
+                 PermissionNames.IntegrationOperate,
+                 PermissionNames.ConnectorsRead
+             }),
 
             (RoleNames.IntegrationAdmin,
              "Full integration management (includes Operator permissions)",
@@ -119,19 +134,25 @@ public static class RoleSeed
 
             (RoleNames.Executive,
              "Executive dashboard user with read-only integration access",
-             new[] { PermissionNames.HealthRead, PermissionNames.IntegrationRead }),
+             new[] { PermissionNames.HealthRead, PermissionNames.IntegrationRead, PermissionNames.ConnectorsRead }),
 
             (RoleNames.Manager,
              "Manager dashboard user with read-only integration access",
-             new[] { PermissionNames.HealthRead, PermissionNames.IntegrationRead }),
+             new[] { PermissionNames.HealthRead, PermissionNames.IntegrationRead, PermissionNames.ConnectorsRead }),
 
             (RoleNames.Operator,
              "Operations dashboard user with integration operate access",
-             new[] { PermissionNames.HealthRead, PermissionNames.IntegrationRead, PermissionNames.IntegrationOperate }),
+             new[]
+             {
+                 PermissionNames.HealthRead,
+                 PermissionNames.IntegrationRead,
+                 PermissionNames.IntegrationOperate,
+                 PermissionNames.ConnectorsRead
+             }),
 
             (RoleNames.Viewer,
              "View-only dashboard user",
-             new[] { PermissionNames.HealthRead, PermissionNames.IntegrationRead }),
+             new[] { PermissionNames.HealthRead, PermissionNames.IntegrationRead, PermissionNames.ConnectorsRead }),
         };
 
         foreach (var (name, description, permNames) in roleDefs)

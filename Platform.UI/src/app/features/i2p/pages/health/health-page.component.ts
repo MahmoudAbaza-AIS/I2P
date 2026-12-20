@@ -11,6 +11,7 @@ import { IntegrationApiService } from '../../data/integration-api.service';
 import { IntegrationHealthDto } from '../../data/integration.models';
 import { ApiError } from '../../../../core/http/api-error';
 import { DisplayTimePipe } from '../../../../core/time/display-time.pipe';
+import { StatusLabelPipe } from '../../../../core/i18n/status-label.pipe';
 import { LoadingStateComponent } from '../../../../shared/state/loading-state.component';
 import { EmptyStateComponent } from '../../../../shared/state/empty-state.component';
 import { ErrorStateComponent } from '../../../../shared/state/error-state.component';
@@ -26,6 +27,7 @@ type PageState = 'loading' | 'loaded' | 'empty' | 'error' | 'unauthorized';
     TagModule,
     TableModule,
     DisplayTimePipe,
+    StatusLabelPipe,
     LoadingStateComponent,
     EmptyStateComponent,
     ErrorStateComponent,
@@ -61,7 +63,7 @@ type PageState = 'loading' | 'loaded' | 'empty' | 'error' | 'unauthorized';
       @case ('loaded') {
         <p-table
           [value]="connectors()"
-          [tableStyle]="{ 'min-width': '50rem' }"
+          [tableStyle]="{ 'min-width': '100%', 'width': '100%' }"
           styleClass="p-datatable-striped p-datatable-sm"
           [rowHover]="true"
           role="grid"
@@ -77,16 +79,17 @@ type PageState = 'loading' | 'loaded' | 'empty' | 'error' | 'unauthorized';
           </ng-template>
           <ng-template pTemplate="body" let-row>
             <tr>
-              <td>{{ row.connector }}</td>
-              <td>
+              <td [attr.data-label]="'i2p.health.col.connector' | transloco">{{ row.connector }}</td>
+              <td [attr.data-label]="'i2p.health.col.status' | transloco">
                 <p-tag
-                  [value]="row.status"
+                  styleClass="status-tag"
+                  [value]="row.status | statusLabel"
                   [severity]="getSeverity(row)"
                   [rounded]="true"
                 />
               </td>
-              <td>{{ row.checkedAtUtc | displayTime }}</td>
-              <td>{{ row.detail ?? '—' }}</td>
+              <td [attr.data-label]="'i2p.health.col.checkedAt' | transloco">{{ row.checkedAtUtc | displayTime }}</td>
+              <td [attr.data-label]="'i2p.health.col.detail' | transloco">{{ row.detail ?? '—' }}</td>
             </tr>
           </ng-template>
         </p-table>

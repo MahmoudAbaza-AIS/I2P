@@ -30,6 +30,7 @@
     <ProjectReference Include="..\Platform.I2P.Application\Platform.I2P.Application.csproj" />
     <ProjectReference Include="..\Platform.I2P.Connectors.Cmms\Platform.I2P.Connectors.Cmms.csproj" />
     <ProjectReference Include="..\Platform.I2P.Connectors.Gis\Platform.I2P.Connectors.Gis.csproj" />
+    <ProjectReference Include="..\Platform.I2P.Connectors.HttpApi\Platform.I2P.Connectors.HttpApi.csproj" />
     <ProjectReference Include="..\Platform.I2P.Connectors.Lims\Platform.I2P.Connectors.Lims.csproj" />
     <ProjectReference Include="..\Platform.I2P.Connectors.Mes\Platform.I2P.Connectors.Mes.csproj" />
     <ProjectReference Include="..\Platform.I2P.Connectors.Sap\Platform.I2P.Connectors.Sap.csproj" />
