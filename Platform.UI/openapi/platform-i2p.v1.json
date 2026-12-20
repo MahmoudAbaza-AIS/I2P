@@ -2,7 +2,7 @@
   "openapi": "3.1.1",
   "info": {
     "title": "Platform I2P API",
-    "description": "Integration-to-Platform module API v1. Response-time budget for health endpoints: 2000ms; sync endpoints: 5000ms (IMP-PLAN-001 §5).",
+    "description": "Integration-to-Platform module API v1.\r\n\r\n**Scalar auth (local JWT)**\r\n1. Call \u0060POST /api/v1/platform/auth/login\u0060 (example body is pre-filled).\r\n2. Copy \u0060accessToken\u0060 from the response.\r\n3. Open **Authentication** \u2192 select **Bearer** \u2192 paste the token (no \u0060Bearer \u0060 prefix).\r\n4. Other endpoints will send \u0060Authorization: Bearer \u0026lt;token\u0026gt;\u0060.\r\n\r\nResponse-time budget: health 2000ms; sync 5000ms (IMP-PLAN-001 \u00A75).",
     "contact": {
       "name": "Platform I2P Team",
       "email": "support@platform-i2p.local"
@@ -14,7 +14,7 @@
   },
   "servers": [
     {
-      "url": "http://127.0.0.1:5044/"
+      "url": ""
     }
   ],
   "paths": {
@@ -27,48 +27,205 @@
           "200": {
             "description": "OK"
           }
-        }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
       }
     },
-    "/api/v{version}/integration/mappings/{mappingId}": {
-      "put": {
+    "/api/v1/platform/auth/login": {
+      "post": {
         "tags": [
-          "FieldMapping"
+          "AuthEndpoints"
         ],
-        "parameters": [
-          {
-            "name": "mappingId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
+        "summary": "Issue a local platform JWT for username/password login",
+        "operationId": "Login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "examples": [
+                  {
+                    "username": "admin",
+                    "password": "\u003Cset-via-Platform__FirstAdmin__Password\u003E"
+                  }
+                ],
+                "required": [
+                  "username",
+                  "password"
+                ],
+                "type": "object",
+                "properties": {
+                  "username": {
+                    "examples": [
+                      "admin"
+                    ],
+                    "type": "string"
+                  },
+                  "password": {
+                    "examples": [
+                      "\u003Clocal-dev-password\u003E"
+                    ],
+                    "type": "string",
+                    "format": "password"
+                  }
+                }
+              },
+              "example": {
+                "username": "admin",
+                "password": "\u003Cset-via-Platform__FirstAdmin__Password\u003E"
+              },
+              "examples": {
+                "dev-admin": {
+                  "summary": "Development sample",
+                  "value": {
+                    "username": "admin",
+                    "password": "\u003Cset-via-Platform__FirstAdmin__Password\u003E"
+                  }
+                }
+              }
             }
           },
-          {
-            "name": "version",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponse"
+                }
+              }
             }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
           }
+        },
+        "security": []
+      }
+    },
+    "/api/v1/platform/auth/logout": {
+      "post": {
+        "tags": [
+          "AuthEndpoints"
+        ],
+        "operationId": "Logout",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/v1/platform/auth/token": {
+      "post": {
+        "tags": [
+          "AuthEndpoints"
+        ],
+        "summary": "Issue a module client-credentials JWT",
+        "operationId": "ModuleToken",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "examples": [
+                  {
+                    "clientId": "executive-dashboard",
+                    "clientSecret": "\u003Cset-via-Modules__ExecutiveDashboard__ClientSecret\u003E"
+                  }
+                ],
+                "required": [
+                  "clientId",
+                  "clientSecret"
+                ],
+                "type": "object",
+                "properties": {
+                  "clientId": {
+                    "examples": [
+                      "executive-dashboard"
+                    ],
+                    "type": "string"
+                  },
+                  "clientSecret": {
+                    "examples": [
+                      "\u003Cmodule-client-secret\u003E"
+                    ],
+                    "type": "string",
+                    "format": "password"
+                  }
+                }
+              },
+              "example": {
+                "clientId": "executive-dashboard",
+                "clientSecret": "\u003Cset-via-Modules__ExecutiveDashboard__ClientSecret\u003E"
+              },
+              "examples": {
+                "dev-module": {
+                  "summary": "Development sample",
+                  "value": {
+                    "clientId": "executive-dashboard",
+                    "clientSecret": "\u003Cset-via-Modules__ExecutiveDashboard__ClientSecret\u003E"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModuleTokenResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/v1/platform/roles": {
+      "get": {
+        "tags": [
+          "RolesEndpoints"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "RolesEndpoints"
         ],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UpdateFieldMappingRequest"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateFieldMappingRequest"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateFieldMappingRequest"
+                "$ref": "#/components/schemas/CreateRoleRequest"
               }
             }
           },
@@ -77,227 +234,19 @@
         "responses": {
           "200": {
             "description": "OK"
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too Many Requests",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
           }
-        }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
       }
     },
-    "/api/v{version}/integration/health": {
+    "/api/v1/platform/roles/{id}": {
       "get": {
         "tags": [
-          "IntegrationHealth"
-        ],
-        "parameters": [
-          {
-            "name": "version",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too Many Requests",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Service Unavailable"
-          }
-        }
-      }
-    },
-    "/api/v{version}/integration/outbox/dead-letters": {
-      "get": {
-        "tags": [
-          "OutboxDeadLetter"
-        ],
-        "parameters": [
-          {
-            "name": "version",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/DeadLetterOutboxEntry"
-                  }
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/DeadLetterOutboxEntry"
-                  }
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/DeadLetterOutboxEntry"
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v{version}/integration/outbox/dead-letters/{id}/requeue": {
-      "post": {
-        "tags": [
-          "OutboxDeadLetter"
+          "RolesEndpoints"
         ],
         "parameters": [
           {
@@ -308,75 +257,31 @@
               "type": "string",
               "format": "uuid"
             }
-          },
-          {
-            "name": "version",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "responses": {
-          "204": {
-            "description": "No Content"
-          },
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+          "200": {
+            "description": "OK"
           }
-        }
-      }
-    },
-    "/api/v{version}/integration/sync/erp/purchase-orders": {
-      "post": {
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "put": {
         "tags": [
-          "Sync"
+          "RolesEndpoints"
         ],
         "parameters": [
           {
-            "name": "version",
+            "name": "id",
             "in": "path",
             "required": true,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "uuid"
             }
           }
         ],
@@ -384,17 +289,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SyncErpRequest"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SyncErpRequest"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/SyncErpRequest"
+                "$ref": "#/components/schemas/UpdateRoleRequest"
               }
             }
           },
@@ -403,94 +298,264 @@
         "responses": {
           "200": {
             "description": "OK"
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "Too Many Requests",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "RolesEndpoints"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
             }
           }
-        }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
       }
     },
-    "/api/v{version}/integration/sync/exchanges": {
+    "/api/v1/platform/roles/{id}/disable": {
+      "post": {
+        "tags": [
+          "RolesEndpoints"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/platform/roles/{id}/enable": {
+      "post": {
+        "tags": [
+          "RolesEndpoints"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/platform/roles/{id}/permissions": {
+      "put": {
+        "tags": [
+          "RolesEndpoints"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetRolePermissionsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/platform/users": {
       "get": {
         "tags": [
-          "Sync"
+          "UsersEndpoints"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "UsersEndpoints"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/platform/users/{id}/disable": {
+      "post": {
+        "tags": [
+          "UsersEndpoints"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/platform/users/{id}/roles": {
+      "put": {
+        "tags": [
+          "UsersEndpoints"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetUserRolesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/platform/permissions": {
+      "get": {
+        "tags": [
+          "PermissionsEndpoints"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/platform/audit": {
+      "get": {
+        "tags": [
+          "AuditEndpoints"
         ],
         "parameters": [
           {
@@ -518,34 +583,233 @@
               "format": "int32",
               "default": 50
             }
-          },
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
           {
-            "name": "version",
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/platform/modules": {
+      "get": {
+        "tags": [
+          "ModulesEndpoints"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "ModulesEndpoints"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterModuleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/platform/modules/{id}/disable": {
+      "post": {
+        "tags": [
+          "ModulesEndpoints"
+        ],
+        "parameters": [
+          {
+            "name": "id",
             "in": "path",
             "required": true,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "uuid"
             }
           }
         ],
         "responses": {
           "200": {
             "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/platform/health": {
+      "get": {
+        "tags": [
+          "PlatformHealthEndpoints"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/platform/connectors/api": {
+      "get": {
+        "tags": [
+          "ApiConnectorsEndpoints"
+        ],
+        "summary": "List API connector catalog metadata (no raw definitions).",
+        "operationId": "ListApiConnectors",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResultDtoOfApiConnectorListItemDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "ApiConnectorsEndpoints"
+        ],
+        "summary": "Import an OpenAPI 3.0/3.1 JSON or YAML definition into the catalog. Remove credentials before upload.",
+        "operationId": "ImportApiConnector",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "required": [
+                  "label",
+                  "file"
+                ],
+                "type": "object",
+                "allOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "file": {
+                        "$ref": "#/components/schemas/IFormFile"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportApiConnectorResultDto"
+                }
+              }
+            }
           },
           "400": {
             "description": "Bad Request",
             "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "text/json": {
+              "application/problem\u002Bjson": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetails"
                 }
@@ -555,76 +819,761 @@
           "401": {
             "description": "Unauthorized",
             "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "text/json": {
+              "application/problem\u002Bjson": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
           },
-          "429": {
-            "description": "Too Many Requests",
+          "403": {
+            "description": "Forbidden",
             "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "text/json": {
+              "application/problem\u002Bjson": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/platform/connectors/api/{id}": {
+      "get": {
+        "tags": [
+          "ApiConnectorsEndpoints"
+        ],
+        "summary": "Get API connector metadata and operation inventory (no raw definition).",
+        "operationId": "GetApiConnector",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiConnectorDetailDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/platform/connectors/http-api-instances": {
+      "get": {
+        "tags": [
+          "HttpApiConnectorEndpoints"
+        ],
+        "summary": "List HTTP API connector instance metadata (no secrets).",
+        "operationId": "ListHttpApiConnectors",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PagedResultDtoOfHttpApiConnectorListItemDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "HttpApiConnectorEndpoints"
+        ],
+        "summary": "Create a draft HTTP API connector instance (no outbound call).",
+        "operationId": "CreateHttpApiConnectorDraft",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateHttpApiConnectorDraftRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpApiConnectorIdDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/platform/connectors/http-api-instances/{id}": {
+      "get": {
+        "tags": [
+          "HttpApiConnectorEndpoints"
+        ],
+        "summary": "Get HTTP API connector instance detail (secret refs only, no secret values).",
+        "operationId": "GetHttpApiConnector",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpApiConnectorDetailDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "HttpApiConnectorEndpoints"
+        ],
+        "summary": "Update draft fields; destination/credential/network changes invalidate approval.",
+        "operationId": "UpdateHttpApiConnectorDraft",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateHttpApiConnectorDraftRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/platform/connectors/http-api-instances/{id}/request-approval": {
+      "post": {
+        "tags": [
+          "HttpApiConnectorEndpoints"
+        ],
+        "summary": "Move a draft instance to PendingApproval (no outbound call).",
+        "operationId": "RequestHttpApiConnectorApproval",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/platform/connectors/http-api-instances/{id}/approve": {
+      "post": {
+        "tags": [
+          "HttpApiConnectorEndpoints"
+        ],
+        "summary": "Approve a pending instance (records destination fingerprint; no outbound call).",
+        "operationId": "ApproveHttpApiConnector",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/platform/connectors/http-api-instances/{id}/reject": {
+      "post": {
+        "tags": [
+          "HttpApiConnectorEndpoints"
+        ],
+        "summary": "Reject a pending instance back to Draft (no outbound call).",
+        "operationId": "RejectHttpApiConnector",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/platform/connectors/http-api-instances/{id}/test": {
+      "post": {
+        "tags": [
+          "HttpApiConnectorEndpoints"
+        ],
+        "summary": "Server-side GET test against the approved destination (Approved/Active only).",
+        "operationId": "TestHttpApiConnector",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpApiConnectorTestResultDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/platform/connectors/http-api-instances/{id}/mapping-preview": {
+      "get": {
+        "tags": [
+          "HttpApiConnectorEndpoints"
+        ],
+        "summary": "Return the last redacted mapping outline from a successful/failed test.",
+        "operationId": "GetHttpApiConnectorMappingPreview",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HttpApiConnectorMappingPreviewDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/platform/connectors/http-api-instances/{id}/activate": {
+      "post": {
+        "tags": [
+          "HttpApiConnectorEndpoints"
+        ],
+        "summary": "Activate an Approved instance after a successful test (no outbound call; no scheduler in v1).",
+        "operationId": "ActivateHttpApiConnector",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/platform/connectors/http-api-instances/{id}/deactivate": {
+      "post": {
+        "tags": [
+          "HttpApiConnectorEndpoints"
+        ],
+        "summary": "Disable an Approved or Active instance.",
+        "operationId": "DeactivateHttpApiConnector",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/integration/outbox/dead-letters": {
+      "get": {
+        "tags": [
+          "OutboxDeadLetterEndpoints"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/integration/outbox/dead-letters/{id}/requeue": {
+      "post": {
+        "tags": [
+          "OutboxDeadLetterEndpoints"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/integration/sync/erp/purchase-orders": {
+      "post": {
+        "tags": [
+          "SyncEndpoints"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SyncErpRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/integration/sync/exchanges": {
+      "get": {
+        "tags": [
+          "SyncEndpoints"
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/integration/health": {
+      "get": {
+        "tags": [
+          "IntegrationHealthEndpoints"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/integration/mappings/{mappingId}": {
+      "put": {
+        "tags": [
+          "FieldMappingEndpoints"
+        ],
+        "parameters": [
+          {
+            "name": "mappingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateFieldMappingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
       }
     }
   },
   "components": {
     "schemas": {
-      "DeadLetterOutboxEntry": {
+      "ApiConnectorDetailDto": {
+        "required": [
+          "id",
+          "label",
+          "fileName",
+          "format",
+          "openApiVersion",
+          "operationCount",
+          "createdAtUtc",
+          "createdBy",
+          "operations"
+        ],
         "type": "object",
         "properties": {
           "id": {
             "type": "string",
             "format": "uuid"
           },
-          "outboxMessageId": {
-            "type": [
-              "null",
-              "string"
-            ],
-            "format": "uuid"
-          },
-          "messageType": {
+          "label": {
             "type": "string"
           },
-          "payloadJson": {
+          "fileName": {
             "type": "string"
           },
-          "lastError": {
-            "type": [
-              "null",
-              "string"
-            ]
+          "format": {
+            "type": "string"
           },
-          "attemptCount": {
+          "openApiVersion": {
+            "type": "string"
+          },
+          "operationCount": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
             "type": [
               "integer",
@@ -632,19 +1581,790 @@
             ],
             "format": "int32"
           },
-          "failedAtUtc": {
+          "createdAtUtc": {
             "type": "string",
             "format": "date-time"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "operations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApiOperationDto"
+            }
+          }
+        }
+      },
+      "ApiConnectorListItemDto": {
+        "required": [
+          "id",
+          "label",
+          "openApiVersion",
+          "operationCount",
+          "createdAtUtc"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "label": {
+            "type": "string"
+          },
+          "openApiVersion": {
+            "type": "string"
+          },
+          "operationCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "createdAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ApiOperationDto": {
+        "required": [
+          "method",
+          "path",
+          "operationId",
+          "summary",
+          "queryParameters"
+        ],
+        "type": "object",
+        "properties": {
+          "method": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "operationId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "summary": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "queryParameters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApiQueryParameterDto"
+            }
+          }
+        }
+      },
+      "ApiQueryParameterDto": {
+        "required": [
+          "name",
+          "required"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CreateHttpApiConnectorDraftRequest": {
+        "required": [
+          "name",
+          "sourceKind",
+          "apiConnectorId",
+          "operationMethod",
+          "operationPath",
+          "destinationUrl",
+          "queryParameters",
+          "authScheme",
+          "credentialSecretReference",
+          "apiKeyHeaderName",
+          "tokenEndpointUrl",
+          "networkPathKind",
+          "provisionedRouteId"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "sourceKind": {
+            "type": "string"
+          },
+          "apiConnectorId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "operationMethod": {
+            "type": "string"
+          },
+          "operationPath": {
+            "type": "string"
+          },
+          "destinationUrl": {
+            "type": "string"
+          },
+          "queryParameters": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/HttpApiQueryParameterDto"
+            }
+          },
+          "authScheme": {
+            "type": "string"
+          },
+          "credentialSecretReference": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "apiKeyHeaderName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "tokenEndpointUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "networkPathKind": {
+            "type": "string"
+          },
+          "provisionedRouteId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "CreateRoleRequest": {
+        "required": [
+          "name",
+          "description"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "CreateUserRequest": {
+        "required": [
+          "userName",
+          "password",
+          "displayName"
+        ],
+        "type": "object",
+        "properties": {
+          "userName": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "tenantId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "HttpApiConnectorDetailDto": {
+        "required": [
+          "id",
+          "tenantId",
+          "name",
+          "status",
+          "sourceKind",
+          "apiConnectorId",
+          "operationMethod",
+          "operationPath",
+          "destinationUrl",
+          "httpMethod",
+          "queryParameters",
+          "authScheme",
+          "credentialSecretReference",
+          "apiKeyHeaderName",
+          "tokenEndpointUrl",
+          "networkPathKind",
+          "provisionedRouteId",
+          "hasValidApproval",
+          "approvedAtUtc",
+          "approvedBy",
+          "lastTestedAtUtc",
+          "lastTestStatusCode",
+          "lastTestContentType",
+          "lastTestMappingOutline",
+          "lastTestSucceeded",
+          "createdAtUtc",
+          "createdBy",
+          "updatedAtUtc"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tenantId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
           },
           "status": {
             "type": "string"
           },
-          "requeuedAtUtc": {
+          "sourceKind": {
+            "type": "string"
+          },
+          "apiConnectorId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "operationMethod": {
+            "type": "string"
+          },
+          "operationPath": {
+            "type": "string"
+          },
+          "destinationUrl": {
+            "type": "string"
+          },
+          "httpMethod": {
+            "type": "string"
+          },
+          "queryParameters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HttpApiQueryParameterDto"
+            }
+          },
+          "authScheme": {
+            "type": "string"
+          },
+          "credentialSecretReference": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "apiKeyHeaderName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "tokenEndpointUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "networkPathKind": {
+            "type": "string"
+          },
+          "provisionedRouteId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "hasValidApproval": {
+            "type": "boolean"
+          },
+          "approvedAtUtc": {
             "type": [
               "null",
               "string"
             ],
             "format": "date-time"
+          },
+          "approvedBy": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "lastTestedAtUtc": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "lastTestStatusCode": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "lastTestContentType": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "lastTestMappingOutline": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "lastTestSucceeded": {
+            "type": "boolean"
+          },
+          "createdAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "createdBy": {
+            "type": "string"
+          },
+          "updatedAtUtc": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "HttpApiConnectorIdDto": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "HttpApiConnectorListItemDto": {
+        "required": [
+          "id",
+          "name",
+          "status",
+          "sourceKind",
+          "httpMethod",
+          "destinationHost",
+          "networkPathKind",
+          "authScheme",
+          "lastTestSucceeded",
+          "createdAtUtc",
+          "updatedAtUtc"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "sourceKind": {
+            "type": "string"
+          },
+          "httpMethod": {
+            "type": "string"
+          },
+          "destinationHost": {
+            "type": "string"
+          },
+          "networkPathKind": {
+            "type": "string"
+          },
+          "authScheme": {
+            "type": "string"
+          },
+          "lastTestSucceeded": {
+            "type": "boolean"
+          },
+          "createdAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAtUtc": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "HttpApiConnectorMappingPreviewDto": {
+        "required": [
+          "id",
+          "lastTestedAtUtc",
+          "statusCode",
+          "contentType",
+          "mappingOutline",
+          "lastTestSucceeded"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "lastTestedAtUtc": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "statusCode": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "contentType": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "mappingOutline": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "lastTestSucceeded": {
+            "type": "boolean"
+          }
+        }
+      },
+      "HttpApiConnectorTestResultDto": {
+        "required": [
+          "id",
+          "statusCode",
+          "contentType",
+          "responseBytes",
+          "mappingOutline",
+          "succeeded",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "statusCode": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "contentType": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "responseBytes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "mappingOutline": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "succeeded": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "HttpApiQueryParameterDto": {
+        "required": [
+          "name",
+          "valueSource",
+          "valueOrSecretRef",
+          "required"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "valueSource": {
+            "type": "string"
+          },
+          "valueOrSecretRef": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          }
+        }
+      },
+      "IFormFile": {
+        "type": "string",
+        "format": "binary"
+      },
+      "ImportApiConnectorResultDto": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "LoginRequest": {
+        "examples": [
+          {
+            "username": "admin",
+            "password": "\u003Cset-via-Platform__FirstAdmin__Password\u003E"
+          }
+        ],
+        "required": [
+          "username",
+          "password"
+        ],
+        "type": "object",
+        "properties": {
+          "username": {
+            "examples": [
+              "admin"
+            ],
+            "type": "string"
+          },
+          "password": {
+            "examples": [
+              "\u003Clocal-dev-password\u003E"
+            ],
+            "type": "string",
+            "format": "password"
+          }
+        }
+      },
+      "LoginResponse": {
+        "required": [
+          "accessToken",
+          "expiresAtUtc",
+          "tokenType"
+        ],
+        "type": "object",
+        "properties": {
+          "accessToken": {
+            "type": "string"
+          },
+          "expiresAtUtc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tokenType": {
+            "type": "string"
+          }
+        }
+      },
+      "ModuleTokenRequest": {
+        "examples": [
+          {
+            "clientId": "executive-dashboard",
+            "clientSecret": "\u003Cset-via-Modules__ExecutiveDashboard__ClientSecret\u003E"
+          }
+        ],
+        "required": [
+          "clientId",
+          "clientSecret"
+        ],
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "examples": [
+              "executive-dashboard"
+            ],
+            "type": "string"
+          },
+          "clientSecret": {
+            "examples": [
+              "\u003Cmodule-client-secret\u003E"
+            ],
+            "type": "string",
+            "format": "password"
+          }
+        }
+      },
+      "ModuleTokenResponse": {
+        "required": [
+          "accessToken",
+          "expiresIn",
+          "tokenType"
+        ],
+        "type": "object",
+        "properties": {
+          "accessToken": {
+            "type": "string"
+          },
+          "expiresIn": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "tokenType": {
+            "type": "string"
+          }
+        }
+      },
+      "PagedResultDtoOfApiConnectorListItemDto": {
+        "required": [
+          "items",
+          "page",
+          "pageSize",
+          "totalCount"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ApiConnectorListItemDto"
+            }
+          },
+          "page": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "pageSize": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "totalCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "PagedResultDtoOfHttpApiConnectorListItemDto": {
+        "required": [
+          "items",
+          "page",
+          "pageSize",
+          "totalCount"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HttpApiConnectorListItemDto"
+            }
+          },
+          "page": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "pageSize": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "totalCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
           }
         }
       },
@@ -683,6 +2403,68 @@
               "null",
               "string"
             ]
+          }
+        }
+      },
+      "RegisterModuleRequest": {
+        "required": [
+          "clientId",
+          "clientSecret",
+          "name",
+          "scopes"
+        ],
+        "type": "object",
+        "properties": {
+          "clientId": {
+            "type": "string"
+          },
+          "clientSecret": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "scopes": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "SetRolePermissionsRequest": {
+        "required": [
+          "permissionIds"
+        ],
+        "type": "object",
+        "properties": {
+          "permissionIds": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      },
+      "SetUserRolesRequest": {
+        "required": [
+          "roleIds"
+        ],
+        "type": "object",
+        "properties": {
+          "roleIds": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
           }
         }
       },
@@ -729,24 +2511,154 @@
             ]
           }
         }
+      },
+      "UpdateHttpApiConnectorDraftRequest": {
+        "required": [
+          "name",
+          "operationMethod",
+          "operationPath",
+          "destinationUrl",
+          "queryParameters",
+          "authScheme",
+          "credentialSecretReference",
+          "apiKeyHeaderName",
+          "tokenEndpointUrl",
+          "networkPathKind",
+          "provisionedRouteId"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "operationMethod": {
+            "type": "string"
+          },
+          "operationPath": {
+            "type": "string"
+          },
+          "destinationUrl": {
+            "type": "string"
+          },
+          "queryParameters": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/HttpApiQueryParameterDto"
+            }
+          },
+          "authScheme": {
+            "type": "string"
+          },
+          "credentialSecretReference": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "apiKeyHeaderName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "tokenEndpointUrl": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "networkPathKind": {
+            "type": "string"
+          },
+          "provisionedRouteId": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "UpdateRoleRequest": {
+        "required": [
+          "name",
+          "description"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "type": "http",
+        "description": "JWT from POST /api/v1/platform/auth/login (field \u0060accessToken\u0060). Paste the raw token without the \u0060Bearer \u0060 prefix.",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
       }
     }
   },
+  "security": [
+    {
+      "Bearer": []
+    }
+  ],
   "tags": [
     {
       "name": "Platform.I2P.Api"
     },
     {
-      "name": "FieldMapping"
+      "name": "AuthEndpoints"
     },
     {
-      "name": "IntegrationHealth"
+      "name": "RolesEndpoints"
     },
     {
-      "name": "OutboxDeadLetter"
+      "name": "UsersEndpoints"
     },
     {
-      "name": "Sync"
+      "name": "PermissionsEndpoints"
+    },
+    {
+      "name": "AuditEndpoints"
+    },
+    {
+      "name": "ModulesEndpoints"
+    },
+    {
+      "name": "PlatformHealthEndpoints"
+    },
+    {
+      "name": "ApiConnectorsEndpoints"
+    },
+    {
+      "name": "HttpApiConnectorEndpoints"
+    },
+    {
+      "name": "OutboxDeadLetterEndpoints"
+    },
+    {
+      "name": "SyncEndpoints"
+    },
+    {
+      "name": "IntegrationHealthEndpoints"
+    },
+    {
+      "name": "FieldMappingEndpoints"
     }
   ]
 }

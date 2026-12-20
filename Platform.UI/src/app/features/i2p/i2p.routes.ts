@@ -8,6 +8,8 @@ import { roleGuard } from '../../core/auth/auth.guard';
  *  health          → Integration.Reader | Integration.Operator | Integration.Admin
  *  platform-health → Integration.Reader | Integration.Operator | Integration.Admin
  *  exchanges       → Integration.Operator | Integration.Admin
+ *  connectors/api       → Integration.Reader | Integration.Operator | Integration.Admin (import: Admin)
+ *  connectors/http-api  → Integration.Reader | Integration.Operator | Integration.Admin (manage/approve: Admin)
  *
  * Roles are read from OIDC ID-token claims or the platform JWT issued by
  * POST /api/v1/platform/auth/login.
@@ -29,7 +31,7 @@ export const I2P_ROUTES: Routes = [
       import('./pages/health/health-page.component').then(
         (m) => m.HealthPageComponent
       ),
-    title: 'Integration Health — Platform UI',
+    title: 'i2p.health.title',
   },
   {
     path: 'exchanges',
@@ -40,7 +42,7 @@ export const I2P_ROUTES: Routes = [
       import('./pages/exchanges/exchanges-page.component').then(
         (m) => m.ExchangesPageComponent
       ),
-    title: 'Exchange History — Platform UI',
+    title: 'i2p.exchanges.title',
   },
   {
     path: 'platform-health',
@@ -51,6 +53,73 @@ export const I2P_ROUTES: Routes = [
       import('./pages/platform-health/platform-health-page.component').then(
         (m) => m.PlatformHealthPageComponent
       ),
-    title: 'Platform Connection Health — Platform UI',
+    title: 'i2p.platformHealth.title',
+  },
+  {
+    path: 'connectors',
+    pathMatch: 'full',
+    canActivate: [
+      roleGuard('Integration.Reader', 'Integration.Operator', 'Integration.Admin'),
+    ],
+    loadComponent: () =>
+      import('./pages/connectors/connectors-page.component').then(
+        (m) => m.ConnectorsPageComponent
+      ),
+    title: 'i2p.connectors.center.title',
+  },
+  {
+    path: 'connectors/instances/:id',
+    canActivate: [
+      roleGuard('Integration.Reader', 'Integration.Operator', 'Integration.Admin'),
+    ],
+    loadComponent: () =>
+      import('./pages/connectors/configured-connector-detail-page.component').then(
+        (m) => m.ConfiguredConnectorDetailPageComponent
+      ),
+    title: 'i2p.connectors.center.detail.pageTitle',
+  },
+  {
+    path: 'connectors/api',
+    canActivate: [
+      roleGuard('Integration.Reader', 'Integration.Operator', 'Integration.Admin'),
+    ],
+    loadComponent: () =>
+      import('./pages/connectors/api-connectors-page.component').then(
+        (m) => m.ApiConnectorsPageComponent
+      ),
+    title: 'i2p.connectors.api.title',
+  },
+  {
+    path: 'connectors/api/:id',
+    canActivate: [
+      roleGuard('Integration.Reader', 'Integration.Operator', 'Integration.Admin'),
+    ],
+    loadComponent: () =>
+      import('./pages/connectors/api-connector-detail-page.component').then(
+        (m) => m.ApiConnectorDetailPageComponent
+      ),
+    title: 'i2p.connectors.api.detail.title',
+  },
+  {
+    path: 'connectors/http-api',
+    canActivate: [
+      roleGuard('Integration.Reader', 'Integration.Operator', 'Integration.Admin'),
+    ],
+    loadComponent: () =>
+      import('./pages/connectors/http-api-instances-page.component').then(
+        (m) => m.HttpApiInstancesPageComponent
+      ),
+    title: 'i2p.connectors.httpApi.title',
+  },
+  {
+    path: 'connectors/http-api/:id',
+    canActivate: [
+      roleGuard('Integration.Reader', 'Integration.Operator', 'Integration.Admin'),
+    ],
+    loadComponent: () =>
+      import('./pages/connectors/http-api-instance-detail-page.component').then(
+        (m) => m.HttpApiInstanceDetailPageComponent
+      ),
+    title: 'i2p.connectors.httpApi.detail.title',
   },
 ];

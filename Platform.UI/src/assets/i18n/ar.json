@@ -1,8 +1,22 @@
 {
   "shell": {
-    "appName": "منصة UI",
+    "appName": "I2P",
+    "brandHome": "Advansys Intelligent Solutions، I2P — الانتقال إلى النظرة التنفيذية",
+    "toggleTheme": "التبديل بين المظهر الفاتح والداكن",
+    "switchToDark": "التبديل إلى المظهر الداكن",
+    "switchToLight": "التبديل إلى المظهر الفاتح",
+    "switchLanguage": "تغيير اللغة إلى {{language}}",
+    "accountMenu": "قائمة الحساب للمستخدم {{name}}",
+    "account": "الحساب",
+    "settings": "الإعدادات",
+    "appearance": "المظهر",
+    "themeLight": "فاتح",
+    "themeDark": "داكن",
+    "themeHighContrast": "تباين عالٍ",
     "skipToMain": "تخطي إلى المحتوى الرئيسي",
     "toggleNav": "تبديل التنقل",
+    "collapseSidebar": "طي الشريط الجانبي",
+    "expandSidebar": "توسيع الشريط الجانبي",
     "toolbarNav": "شريط الأدوات",
     "mainNav": "التنقل الرئيسي",
     "language": "اللغة",
@@ -13,6 +27,7 @@
     "sections": {
       "executive": "التنفيذي",
       "i2p": "التكامل (I2P)",
+      "connectors": "الموصلات",
       "design": "أدوات التصميم"
     }
   },
@@ -38,7 +53,7 @@
       "col": {
         "connector": "الموصل",
         "status": "الحالة",
-        "checkedAt": "آخر فحص (UTC)",
+        "checkedAt": "آخر فحص",
         "detail": "التفاصيل"
       },
       "empty": {
@@ -60,6 +75,14 @@
         "detail": "التفاصيل"
       }
     },
+    "statusLabels": {
+      "healthy": "سليم",
+      "unhealthy": "غير سليم",
+      "degraded": "متدهور",
+      "error": "خطأ",
+      "notavailable": "غير متاح",
+      "unknown": "غير معروف"
+    },
     "exchanges": {
       "title": "سجل التبادلات",
       "subtitle": "سجل مقسم لتبادلات البيانات التي استقبلتها طبقة التكامل.",
@@ -70,12 +93,228 @@
         "externalId": "المعرف الخارجي",
         "sourceSystem": "النظام المصدر",
         "quality": "الجودة",
-        "sourceTimestamp": "الطابع الزمني المصدر (UTC)",
-        "receivedAt": "تاريخ الاستلام (UTC)"
+        "sourceTimestamp": "الطابع الزمني المصدر",
+        "receivedAt": "تاريخ الاستلام"
       },
       "empty": {
         "heading": "لا توجد تبادلات",
         "message": "لا توجد سجلات تبادل تطابق استعلامك."
+      }
+    },
+    "connectors": {
+      "center": {
+        "title": "مركز التحكم بالموصلات",
+        "subtitle": "قم بإعداد موصلات REST API وSOAP API، وراجع جميع أنواع الموصلات في الكتالوج.",
+        "loading": "جارٍ تحميل الموصلات…",
+        "configure": "إعداد موصل",
+        "typeCount": "{{count}} نوعًا من الموصلات",
+        "instances": "المثيلات المُعدّة",
+        "catalog": "كتالوج الموصلات",
+        "catalogNote": "REST API وSOAP API متاحان للإعداد.",
+        "tabsLabel": "عروض الموصلات",
+        "search": "البحث عن أنواع الموصلات",
+        "filterCategory": "التصفية حسب الفئة",
+        "allCategories": "كل الفئات",
+        "noMatches": "لا توجد أنواع موصلات تطابق بحثك.",
+        "configureType": "إعداد",
+        "view": "عرض",
+        "actions": {
+          "test": "اختبار",
+          "start": "بدء",
+          "stop": "إيقاف",
+          "testTooltip": "اختبار الاتصال للموصل {{name}}",
+          "startTooltip": "بدء الموصل {{name}}",
+          "stopTooltip": "إيقاف الموصل {{name}}",
+          "viewTooltip": "عرض الموصل {{name}}",
+          "dismiss": "إغلاق الإشعار",
+          "successTitle": "اكتمل {{action}} للموصل {{name}}",
+          "failedTitle": "فشل {{action}} للموصل {{name}}",
+          "infoTitle": "{{action}}: {{name}}",
+          "forbidden": "ليس لديك صلاحية لتنفيذ هذا الإجراء.",
+          "requestFailed": "تعذر إكمال الإجراء. يرجى المحاولة مرة أخرى.",
+          "codes": {
+            "test-succeeded": "نجح اختبار الاتصال.",
+            "test-failed": "فشل اختبار الاتصال.",
+            "test-configuration-valid": "نجح التحقق من الإعدادات.",
+            "started": "تم بدء الموصل.",
+            "stopped": "تم إيقاف الموصل.",
+            "already-started": "الموصل قيد التشغيل بالفعل.",
+            "already-stopped": "الموصل متوقف بالفعل.",
+            "configuration-invalid": "الإعدادات غير صالحة.",
+            "test-required": "يلزم نجاح الاختبار قبل البدء.",
+            "approval-required": "تلزم الموافقة قبل البدء.",
+            "lifecycle-rejected": "الإجراء غير مسموح به في الحالة الحالية للموصل."
+          }
+        },
+        "yes": "نعم",
+        "no": "لا",
+        "frameworkAdapter": "محوّل إطار العمل",
+        "available": "متاح",
+        "comingSoon": "قريبًا",
+        "col": {
+          "instance": "المثيل",
+          "label": "التسمية",
+          "type": "النوع",
+          "state": "الحالة",
+          "driver": "المشغّل",
+          "readWrite": "قراءة/كتابة",
+          "created": "تاريخ الإنشاء",
+          "actions": "الإجراءات",
+          "category": "الفئة",
+          "productionDriver": "مشغّل الإنتاج",
+          "read": "قراءة",
+          "write": "كتابة",
+          "availability": "الإعداد"
+        },
+        "empty": {
+          "heading": "لا توجد مثيلات مُعدّة",
+          "message": "استخدم «إعداد موصل» لإضافة موصل REST API أو SOAP API."
+        },
+        "dialog": {
+          "title": "إعداد موصل",
+          "subtitle": "اختر نوع الموصل من الكتالوج. يتوسع النموذج ليعرض إعدادات هذا النوع.",
+          "close": "إغلاق",
+          "type": "نوع الموصل",
+          "chooseType": "اختر نوع الموصل…",
+          "unavailable": "(قريبًا)",
+          "typeHint": "الأنواع الظاهرة باللون الرمادي موجودة في الكتالوج ولا يمكن إعدادها بعد. REST API وSOAP API متاحان.",
+          "configuration": "— الإعداد",
+          "label": "التسمية",
+          "labelPlaceholder": "مثال: واجهة طلبات العملاء",
+          "instanceId": "معرّف المثيل",
+          "instanceHint": "أحرف وأرقام ونقاط وشرطات سفلية وشرطات.",
+          "parameters": "المعاملات",
+          "formatJson": "تنسيق JSON",
+          "upload": "رفع ملف",
+          "loadedFile": "تم تحميل {{name}}. راجع المحتوى أدناه قبل الإرسال.",
+          "restHelp": "الصق JSON، أو ارفع ملف JSON أو OpenAPI بصيغة YAML. يظهر المحتوى المرفوع هنا قبل الإرسال. لا تُضمّن بيانات اعتماد حقيقية.",
+          "soapHelp": "الصق JSON، أو ارفع ملف JSON أو XML أو WSDL. يظهر المحتوى المرفوع هنا قبل الإرسال. لا تُضمّن بيانات اعتماد حقيقية.",
+          "cancel": "إلغاء",
+          "submit": "حفظ الموصل",
+          "submitting": "جارٍ الحفظ…"
+        },
+        "detail": {
+          "loading": "جارٍ تحميل الموصل…",
+          "notFound": "الموصل غير موجود",
+          "notFoundMessage": "لا يوجد موصل مُعدّ لهذا المعرّف.",
+          "format": "الصيغة",
+          "createdBy": "أنشأه",
+          "redaction": "القيم الشبيهة ببيانات الاعتماد مخفية.",
+          "pageTitle": "الموصل المُعدّ"
+        }
+      },
+      "api": {
+        "title": "موصلات API",
+        "subtitle": "كتالوج المنصة لتعريفات OpenAPI المستوردة وجرد العمليات. ليست مثيلات موصل قابلة للتنفيذ.",
+        "loading": "جارٍ تحميل موصلات API…",
+        "tableAriaLabel": "كتالوج موصلات API",
+        "paginatorAriaLabel": "ترقيم صفحات موصلات API",
+        "securityNote": "أزل بيانات الاعتماد الحقيقية والأمثلة الحساسة من ملفات OpenAPI قبل الرفع. تُخزَّن التعريفات للفحص فقط.",
+        "col": {
+          "label": "التسمية",
+          "version": "إصدار OpenAPI",
+          "operations": "العمليات",
+          "createdAt": "تاريخ الإنشاء"
+        },
+        "empty": {
+          "heading": "لا توجد موصلات API",
+          "message": "استورد تعريف OpenAPI 3.0 أو 3.1 بصيغة JSON/YAML لملء الكتالوج."
+        },
+        "import": {
+          "action": "استيراد تعريف API",
+          "heading": "استيراد تعريف API",
+          "help": "أدخل تسمية وملف OpenAPI 3.0/3.1 واحد بصيغة JSON أو YAML (بحد أقصى 1 ميبيبايت).",
+          "label": "التسمية",
+          "file": "ملف OpenAPI",
+          "submit": "استيراد",
+          "submitting": "جارٍ الاستيراد…",
+          "cancel": "إلغاء"
+        },
+        "detail": {
+          "title": "موصل API",
+          "subtitle": "جرد العمليات المشتق. لا تُرجع واجهة البرمجة محتوى الملف الخام.",
+          "loading": "جارٍ تحميل الموصل…",
+          "back": "← الموصلات",
+          "fileName": "اسم الملف",
+          "format": "الصيغة",
+          "createdBy": "أنشئ بواسطة",
+          "filterMethod": "تصفية حسب الطريقة",
+          "allMethods": "كل الطرق",
+          "tableAriaLabel": "عمليات موصل API",
+          "required": "مطلوب",
+          "col": {
+            "method": "الطريقة",
+            "path": "المسار",
+            "operationId": "معرّف العملية",
+            "summary": "الملخص",
+            "query": "معلمات الاستعلام"
+          },
+          "notFound": {
+            "heading": "الموصل غير موجود",
+            "message": "لا يوجد موصل API لهذا المعرّف."
+          }
+        }
+      },
+      "httpApi": {
+        "title": "مثيلات HTTP API",
+        "subtitle": "مثيلات موصل HTTP API قابلة للتشغيل تمر بمراحل المسودة ثم الموافقة ثم الاختبار ثم التفعيل. لا يستدعي المتصفح واجهات العملاء أبدًا.",
+        "loading": "جارٍ تحميل مثيلات HTTP API…",
+        "tableAriaLabel": "مثيلات موصل HTTP API",
+        "paginatorAriaLabel": "ترقيم صفحات مثيلات HTTP API",
+        "securityNote": "التعريفات في الكتالوج غير قابلة للتشغيل. يمكن اختبار المثيلات المعتمدة أو النشطة فقط من جهة الخادم. الأسرار هي مراجع فقط.",
+        "create": "إنشاء مثيل",
+        "col": {
+          "name": "الاسم",
+          "status": "الحالة",
+          "host": "مضيف الوجهة",
+          "auth": "المصادقة",
+          "network": "الشبكة",
+          "createdAt": "تاريخ الإنشاء"
+        },
+        "empty": {
+          "heading": "لا توجد مثيلات HTTP API",
+          "message": "أنشئ مسودة من عملية GET في الكتالوج أو أدخل وجهة يدويًا."
+        },
+        "wizard": {
+          "title": "إنشاء مثيل HTTP API",
+          "help": "ينشئ كلا المسارين نفس شكل المسودة. يدعم الإصدار 1 طلبات GET عبر HTTPS فقط.",
+          "name": "الاسم",
+          "source": "المصدر",
+          "manual": "يدوي",
+          "catalog": "كتالوج OpenAPI",
+          "catalogId": "معرّف موصل الكتالوج",
+          "method": "طريقة HTTP",
+          "path": "مسار العملية",
+          "destinationUrl": "عنوان URL للوجهة (HTTPS)",
+          "authScheme": "نظام المصادقة",
+          "credentialRef": "مرجع سر بيانات الاعتماد",
+          "apiKeyHeader": "اسم ترويسة مفتاح API",
+          "tokenEndpoint": "عنوان URL لنقطة نهاية رمز OAuth2",
+          "networkPath": "مسار الشبكة",
+          "provisionedRouteId": "معرّف المسار المُهيأ",
+          "submit": "إنشاء مسودة",
+          "submitting": "جارٍ الإنشاء…",
+          "cancel": "إلغاء"
+        },
+        "detail": {
+          "title": "مثيل HTTP API",
+          "subtitle": "إدارة دورة الحياة من جهة الخادم. لا يتم الاختبار والتفعيل من المتصفح تجاه العميل أبدًا.",
+          "loading": "جارٍ تحميل المثيل…",
+          "back": "← الموصلات",
+          "requestApproval": "طلب الموافقة",
+          "approve": "موافقة",
+          "reject": "رفض",
+          "test": "اختبار (من جهة الخادم)",
+          "activate": "تفعيل",
+          "deactivate": "إلغاء التفعيل",
+          "save": "حفظ المسودة",
+          "mappingPreview": "معاينة الربط",
+          "lastTest": "آخر اختبار",
+          "notFound": {
+            "heading": "المثيل غير موجود",
+            "message": "لا يوجد مثيل موصل HTTP API لهذا المعرّف."
+          }
+        }
       }
     }
   },
@@ -108,7 +347,7 @@
   },
   "executive": {
     "title": "نظرة تنفيذية",
-    "subtitle": "ملخص تشغيلي عالي المستوى (الإصدار 1 — خدمات المنصة لم تُنشر بعد).",
+    "subtitle": "ملخص تشغيلي عالي المستوى.",
     "widgets": {
       "production": "الإنتاج",
       "availability": "التوافر",

@@ -71,7 +71,7 @@ const WIDGETS: ExecutiveWidget[] = [
 
     .widget-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
       gap: 1.25rem;
     }
 
@@ -115,6 +115,17 @@ const WIDGETS: ExecutiveWidget[] = [
 
     .status-icon {
       font-size: 1rem;
+    }
+
+    @media (min-width: 1920px) {
+      .widget-grid {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+        gap: 1.5rem;
+      }
+
+      .page-title {
+        font-size: 1.875rem;
+      }
     }
 
     .widget-note {

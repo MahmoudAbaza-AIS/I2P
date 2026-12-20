@@ -46,6 +46,30 @@ services:
       retries: 10
       start_period: 20s
 
+  # ── MongoDB (API connector catalog) ──────────────────────────────────────────
+  mongodb:
+    image: mongo:7.0.16
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: "${MONGODB_ROOT_USERNAME:-i2p_root}"
+      MONGO_INITDB_ROOT_PASSWORD: "${MONGODB_ROOT_PASSWORD}"
+      MONGO_INITDB_DATABASE: platform_i2p
+      MONGO_APP_USERNAME: "${MONGODB_USERNAME:-i2p_app}"
+      MONGO_APP_PASSWORD: "${MONGODB_PASSWORD}"
+      MONGO_APP_DATABASE: platform_i2p
+    volumes:
+      - mongodb_data:/data/db
+      - ../mongo/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "mongosh --quiet -u \"$${MONGO_INITDB_ROOT_USERNAME}\" -p \"$${MONGO_INITDB_ROOT_PASSWORD}\" --authenticationDatabase admin --eval \"db.adminCommand('ping').ok\" | grep 1"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 25s
+
   # ── Platform.I2P API ─────────────────────────────────────────────────────────
   platform-i2p:
     build:
@@ -55,6 +79,7 @@ services:
       ASPNETCORE_ENVIRONMENT: Development
       # Connection strings (never commit real values — set in .env)
       ConnectionStrings__I2P: "Server=sqlserver,1433;Database=PlatformI2P_Test;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;"
+      ConnectionStrings__MongoDb: "mongodb://${MONGODB_USERNAME:-i2p_app}:${MONGODB_PASSWORD}@mongodb:27017/platform_i2p?authSource=platform_i2p"
       # Messaging
       Messaging__RabbitMq__Host: "rabbitmq://rabbitmq"
       # Username/password resolved via ISecretsProvider from RABBITMQ_USER / RABBITMQ_PASSWORD
@@ -82,6 +107,8 @@ services:
         condition: service_healthy
       rabbitmq:
         condition: service_healthy
+      mongodb:
+        condition: service_healthy
     healthcheck:
       test: ["CMD-SHELL", "curl -f http://localhost:8080/health/live || exit 1"]
       interval: 15s
@@ -91,3 +118,4 @@ services:
 
 volumes:
   sqlserver_data:
+  mongodb_data:
