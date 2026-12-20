@@ -26,9 +26,12 @@ using Platform.I2P.Connectors.Cmms;
 using Platform.I2P.Connectors.Gis;
 using Platform.I2P.Connectors.Lims;
 using Platform.I2P.Connectors.Mes;
+using Platform.I2P.Connectors.HttpApi;
 using Platform.I2P.Connectors.Sap;
 using Platform.I2P.Infrastructure;
+using Platform.I2P.Infrastructure.HttpApi;
 using Platform.I2P.Infrastructure.Messaging;
+using Platform.I2P.Infrastructure.Mongo;
 using Platform.I2P.Infrastructure.Observability;
 using Platform.I2P.Infrastructure.Persistence;
 using Serilog;
@@ -65,6 +68,8 @@ public partial class Program
         builder.Services.AddCmmsConnector(builder.Configuration);
         builder.Services.AddGisConnector(builder.Configuration);
         builder.Services.AddLimsConnector(builder.Configuration);
+        builder.Services.AddHttpApiConnector(builder.Configuration);
+        builder.Services.AddConfiguredConnectorConnectionTester();
 
         // RFC 9457 Problem Details + global exception handler (I2P-171)
         builder.Services.AddProblemDetails();
@@ -91,7 +96,8 @@ public partial class Program
         builder.Services.AddI2POpenApi();
         builder.Services.AddHealthChecks()
             .AddDbContextCheck<I2PDbContext>("sqlserver", tags: ["ready"])
-            .AddCheck<MessagingHealthCheck>("messaging", tags: ["ready"]);
+            .AddCheck<MessagingHealthCheck>("messaging", tags: ["ready"])
+            .AddCheck<MongoDbHealthCheck>("mongodb", tags: ["ready"]);
 
         ConfigureAuthentication(builder);
         ConfigureAuthorization(builder.Services);
@@ -416,6 +422,53 @@ public partial class Program
             AddPermissionPolicy(options, I2PAuthPolicies.ModulesManage, I2PAuthPolicies.Permissions.ModulesManage);
             AddPermissionPolicy(options, I2PAuthPolicies.ConfigurationRead, I2PAuthPolicies.Permissions.ConfigurationRead);
             AddPermissionPolicy(options, I2PAuthPolicies.AuditRead, I2PAuthPolicies.Permissions.AuditRead);
+
+            // API connector catalog: Reader+ can browse; Admin/Administrator (or Manage claim) can import.
+            // Mirrors HealthRead so DevBearer role claims work without permission claims.
+            options.AddPolicy(I2PAuthPolicies.ConnectorsRead, policy =>
+                policy.RequireAuthenticatedUser().RequireAssertion(ctx =>
+                    ctx.User.IsInRole(I2PAuthPolicies.Roles.Reader) ||
+                    ctx.User.IsInRole(I2PAuthPolicies.Roles.Operator) ||
+                    ctx.User.IsInRole(I2PAuthPolicies.Roles.Admin) ||
+                    ctx.User.IsInRole(I2PAuthPolicies.Roles.Administrator) ||
+                    ctx.User.HasClaim(
+                        I2PAuthPolicies.ClaimTypes.Permission,
+                        I2PAuthPolicies.Permissions.ConnectorsRead)));
+
+            AddPermissionPolicy(
+                options,
+                I2PAuthPolicies.ConnectorsManage,
+                I2PAuthPolicies.Permissions.ConnectorsManage);
+
+            AddPermissionPolicy(
+                options,
+                I2PAuthPolicies.ConnectorsApprove,
+                I2PAuthPolicies.Permissions.ConnectorsApprove);
+
+            // Test/mapping preview: Operator+ or Manage / Integration.Operate claim.
+            options.AddPolicy(I2PAuthPolicies.ConnectorsTest, policy =>
+                policy.RequireAuthenticatedUser().RequireAssertion(ctx =>
+                    ctx.User.IsInRole(I2PAuthPolicies.Roles.Operator) ||
+                    ctx.User.IsInRole(I2PAuthPolicies.Roles.Admin) ||
+                    ctx.User.IsInRole(I2PAuthPolicies.Roles.Administrator) ||
+                    ctx.User.HasClaim(
+                        I2PAuthPolicies.ClaimTypes.Permission,
+                        I2PAuthPolicies.Permissions.ConnectorsManage) ||
+                    ctx.User.HasClaim(
+                        I2PAuthPolicies.ClaimTypes.Permission,
+                        I2PAuthPolicies.Permissions.IntegrationOperate)));
+
+            // Activate: Approve or Manage (Admin roles included via those permission policies' roles).
+            options.AddPolicy(I2PAuthPolicies.ConnectorsActivate, policy =>
+                policy.RequireAuthenticatedUser().RequireAssertion(ctx =>
+                    ctx.User.IsInRole(I2PAuthPolicies.Roles.Admin) ||
+                    ctx.User.IsInRole(I2PAuthPolicies.Roles.Administrator) ||
+                    ctx.User.HasClaim(
+                        I2PAuthPolicies.ClaimTypes.Permission,
+                        I2PAuthPolicies.Permissions.ConnectorsApprove) ||
+                    ctx.User.HasClaim(
+                        I2PAuthPolicies.ClaimTypes.Permission,
+                        I2PAuthPolicies.Permissions.ConnectorsManage)));
         });
     }
 

@@ -1,8 +1,22 @@
 {
   "shell": {
-    "appName": "Platform UI",
+    "appName": "I2P",
+    "brandHome": "Advansys Intelligent Solutions, I2P — go to Executive Overview",
+    "toggleTheme": "Switch between light and dark theme",
+    "switchToDark": "Switch to dark theme",
+    "switchToLight": "Switch to light theme",
+    "switchLanguage": "Switch language to {{language}}",
+    "accountMenu": "Account menu for {{name}}",
+    "account": "Account",
+    "settings": "Settings",
+    "appearance": "Appearance",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeHighContrast": "High contrast",
     "skipToMain": "Skip to main content",
     "toggleNav": "Toggle navigation",
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar",
     "toolbarNav": "Toolbar",
     "mainNav": "Main navigation",
     "language": "Language",
@@ -13,6 +27,7 @@
     "sections": {
       "executive": "Executive",
       "i2p": "Integration (I2P)",
+      "connectors": "Connectors",
       "design": "Design tools"
     }
   },
@@ -38,7 +53,7 @@
       "col": {
         "connector": "Connector",
         "status": "Status",
-        "checkedAt": "Last Checked (UTC)",
+        "checkedAt": "Last Checked",
         "detail": "Detail"
       },
       "empty": {
@@ -60,6 +75,14 @@
         "detail": "Detail"
       }
     },
+    "statusLabels": {
+      "healthy": "Healthy",
+      "unhealthy": "Unhealthy",
+      "degraded": "Degraded",
+      "error": "Error",
+      "notavailable": "Not Available",
+      "unknown": "Unknown"
+    },
     "exchanges": {
       "title": "Exchange History",
       "subtitle": "Paginated history of data exchanges received by the integration layer.",
@@ -70,12 +93,228 @@
         "externalId": "External ID",
         "sourceSystem": "Source System",
         "quality": "Quality",
-        "sourceTimestamp": "Source Timestamp (UTC)",
-        "receivedAt": "Received At (UTC)"
+        "sourceTimestamp": "Source Timestamp",
+        "receivedAt": "Received At"
       },
       "empty": {
         "heading": "No exchanges found",
         "message": "There are no exchange records matching your query."
+      }
+    },
+    "connectors": {
+      "center": {
+        "title": "Connector Control Center",
+        "subtitle": "Configure REST API and SOAP API connectors, and review every connector type in the catalog.",
+        "loading": "Loading connectors…",
+        "configure": "Configure Connector",
+        "typeCount": "{{count}} connector types",
+        "instances": "Configured Instances",
+        "catalog": "Connector Catalog",
+        "catalogNote": "REST API and SOAP API are available to configure.",
+        "tabsLabel": "Connector views",
+        "search": "Search connector types",
+        "filterCategory": "Filter by category",
+        "allCategories": "All categories",
+        "noMatches": "No connector types match your search.",
+        "configureType": "Configure",
+        "view": "View",
+        "actions": {
+          "test": "Test",
+          "start": "Start",
+          "stop": "Stop",
+          "testTooltip": "Test the connection for {{name}}",
+          "startTooltip": "Start {{name}}",
+          "stopTooltip": "Stop {{name}}",
+          "viewTooltip": "View {{name}}",
+          "dismiss": "Dismiss notification",
+          "successTitle": "{{action}} completed for {{name}}",
+          "failedTitle": "{{action}} failed for {{name}}",
+          "infoTitle": "{{action}}: {{name}}",
+          "forbidden": "You do not have permission to perform this action.",
+          "requestFailed": "The action could not be completed. Please try again.",
+          "codes": {
+            "test-succeeded": "Connection test succeeded.",
+            "test-failed": "Connection test failed.",
+            "test-configuration-valid": "Configuration check succeeded.",
+            "started": "The connector was started.",
+            "stopped": "The connector was stopped.",
+            "already-started": "The connector is already started.",
+            "already-stopped": "The connector is already stopped.",
+            "configuration-invalid": "The configuration is not valid.",
+            "test-required": "A successful test is required before starting.",
+            "approval-required": "Approval is required before starting.",
+            "lifecycle-rejected": "The action is not allowed in the connector's current state."
+          }
+        },
+        "yes": "Yes",
+        "no": "No",
+        "frameworkAdapter": "Framework adapter",
+        "available": "Available",
+        "comingSoon": "Coming Soon",
+        "col": {
+          "instance": "Instance",
+          "label": "Label",
+          "type": "Type",
+          "state": "State",
+          "driver": "Driver",
+          "readWrite": "Read/Write",
+          "created": "Created",
+          "actions": "Actions",
+          "category": "Category",
+          "productionDriver": "Production Driver",
+          "read": "Read",
+          "write": "Write",
+          "availability": "Configuration"
+        },
+        "empty": {
+          "heading": "No configured instances",
+          "message": "Use Configure Connector to add a REST API or SOAP API connector."
+        },
+        "dialog": {
+          "title": "Configure Connector",
+          "subtitle": "Choose a connector type from the catalog. The form expands with the settings for that type.",
+          "close": "Close",
+          "type": "Connector type",
+          "chooseType": "Select a connector type…",
+          "unavailable": "(Coming Soon)",
+          "typeHint": "Types shown in grey are listed in the catalog and cannot be configured yet. REST API and SOAP API are available.",
+          "configuration": "configuration",
+          "label": "Label",
+          "labelPlaceholder": "e.g. Customer orders API",
+          "instanceId": "Instance ID",
+          "instanceHint": "Letters, digits, dots, underscores, and hyphens.",
+          "parameters": "Parameters",
+          "formatJson": "Format JSON",
+          "upload": "Upload file",
+          "loadedFile": "Loaded {{name}}. Review the contents below before submitting.",
+          "restHelp": "Paste JSON, or upload a JSON or OpenAPI YAML file. Uploaded content appears here before you submit. Do not include real credentials.",
+          "soapHelp": "Paste JSON, or upload a JSON, XML, or WSDL file. Uploaded content appears here before you submit. Do not include real credentials.",
+          "cancel": "Cancel",
+          "submit": "Save connector",
+          "submitting": "Saving…"
+        },
+        "detail": {
+          "loading": "Loading connector…",
+          "notFound": "Connector not found",
+          "notFoundMessage": "No configured connector exists for this identifier.",
+          "format": "Format",
+          "createdBy": "Created by",
+          "redaction": "Credential-like values are masked.",
+          "pageTitle": "Configured Connector"
+        }
+      },
+      "api": {
+        "title": "API Connectors",
+        "subtitle": "Platform catalog of imported OpenAPI definitions and their operation inventory. Not executable connector instances.",
+        "loading": "Loading API connectors…",
+        "tableAriaLabel": "API connector catalog",
+        "paginatorAriaLabel": "API connector pagination",
+        "securityNote": "Remove real credentials and sensitive examples from OpenAPI files before uploading. Definitions are stored for inspection only.",
+        "col": {
+          "label": "Label",
+          "version": "OpenAPI version",
+          "operations": "Operations",
+          "createdAt": "Created"
+        },
+        "empty": {
+          "heading": "No API connectors",
+          "message": "Import an OpenAPI 3.0 or 3.1 JSON/YAML definition to populate the catalog."
+        },
+        "import": {
+          "action": "Import API definition",
+          "heading": "Import API definition",
+          "help": "Provide a label and one OpenAPI 3.0/3.1 JSON or YAML file (max 1 MiB).",
+          "label": "Label",
+          "file": "OpenAPI file",
+          "submit": "Import",
+          "submitting": "Importing…",
+          "cancel": "Cancel"
+        },
+        "detail": {
+          "title": "API connector",
+          "subtitle": "Derived operation inventory. Raw file content is not returned by the API.",
+          "loading": "Loading connector…",
+          "back": "← Connectors",
+          "fileName": "File name",
+          "format": "Format",
+          "createdBy": "Created by",
+          "filterMethod": "Filter by method",
+          "allMethods": "All methods",
+          "tableAriaLabel": "API connector operations",
+          "required": "required",
+          "col": {
+            "method": "Method",
+            "path": "Path",
+            "operationId": "Operation ID",
+            "summary": "Summary",
+            "query": "Query parameters"
+          },
+          "notFound": {
+            "heading": "Connector not found",
+            "message": "No API connector exists for this identifier."
+          }
+        }
+      },
+      "httpApi": {
+        "title": "HTTP API Instances",
+        "subtitle": "Runnable HTTP API connector instances with draft → approval → test → activate. The browser never calls customer APIs.",
+        "loading": "Loading HTTP API instances…",
+        "tableAriaLabel": "HTTP API connector instances",
+        "paginatorAriaLabel": "HTTP API instance pagination",
+        "securityNote": "Definitions in the catalog are not runnable. Only Approved or Active instances can be tested server-side. Secrets are references only.",
+        "create": "Create instance",
+        "col": {
+          "name": "Name",
+          "status": "Status",
+          "host": "Destination host",
+          "auth": "Auth",
+          "network": "Network",
+          "createdAt": "Created"
+        },
+        "empty": {
+          "heading": "No HTTP API instances",
+          "message": "Create a draft from a catalog GET operation or enter a destination manually."
+        },
+        "wizard": {
+          "title": "Create HTTP API instance",
+          "help": "Both paths create the same draft shape. v1 supports GET over HTTPS only.",
+          "name": "Name",
+          "source": "Source",
+          "manual": "Manual",
+          "catalog": "OpenAPI catalog",
+          "catalogId": "Catalog connector ID",
+          "method": "HTTP method",
+          "path": "Operation path",
+          "destinationUrl": "Destination URL (HTTPS)",
+          "authScheme": "Auth scheme",
+          "credentialRef": "Credential secret reference",
+          "apiKeyHeader": "API key header name",
+          "tokenEndpoint": "OAuth2 token endpoint URL",
+          "networkPath": "Network path",
+          "provisionedRouteId": "Provisioned route ID",
+          "submit": "Create draft",
+          "submitting": "Creating…",
+          "cancel": "Cancel"
+        },
+        "detail": {
+          "title": "HTTP API instance",
+          "subtitle": "Manage lifecycle server-side. Test and activate never run from the browser against the customer.",
+          "loading": "Loading instance…",
+          "back": "← Connectors",
+          "requestApproval": "Request approval",
+          "approve": "Approve",
+          "reject": "Reject",
+          "test": "Test (server-side)",
+          "activate": "Activate",
+          "deactivate": "Deactivate",
+          "save": "Save draft",
+          "mappingPreview": "Mapping preview",
+          "lastTest": "Last test",
+          "notFound": {
+            "heading": "Instance not found",
+            "message": "No HTTP API connector instance exists for this identifier."
+          }
+        }
       }
     }
   },
@@ -108,7 +347,7 @@
   },
   "executive": {
     "title": "Executive Overview",
-    "subtitle": "High-level operational summary (Sprint 1 — platform services not yet deployed).",
+    "subtitle": "High-level operational summary.",
     "widgets": {
       "production": "Production",
       "availability": "Availability",

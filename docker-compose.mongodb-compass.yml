@@ -1,0 +1,13 @@
+# Opt-in MongoDB host access for MongoDB Compass (development only).
+# Binds to loopback only — never publish MongoDB on 0.0.0.0.
+#
+# Usage (repo root, with the main stack):
+#   docker compose -f docker-compose.yml -f docker-compose.mongodb-compass.yml up -d
+#
+# Compass connection string (placeholders from .env):
+#   mongodb://i2p_app:<MONGODB_PASSWORD>@127.0.0.1:27017/platform_i2p?authSource=platform_i2p
+
+services:
+  mongodb:
+    ports:
+      - "127.0.0.1:27017:27017"

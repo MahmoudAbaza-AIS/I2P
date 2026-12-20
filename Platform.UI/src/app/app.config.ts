@@ -4,7 +4,10 @@ import {
   inject,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { provideRouter, TitleStrategy, withComponentInputBinding } from '@angular/router';
+import { TranslatedTitleStrategy } from './core/i18n/translated-title.strategy';
+import { ThemeService } from './core/theme/theme.service';
+import { LocaleService } from './core/i18n/locale.service';
 import {
   provideHttpClient,
   withFetch,
@@ -13,7 +16,7 @@ import {
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideTransloco } from '@jsverse/transloco';
 import { providePrimeNG } from 'primeng/config';
-import Aura from '@primeng/themes/aura';
+import { AdvansysPreset } from './core/theme/advansys-preset';
 import { provideOAuthClient } from 'angular-oauth2-oidc';
 
 import { routes } from './app.routes';
@@ -32,6 +35,18 @@ export const appConfig: ApplicationConfig = {
       routes,
       withComponentInputBinding()
     ),
+    { provide: TitleStrategy, useClass: TranslatedTitleStrategy },
+
+    // Apply the saved theme and language on every page, including sign-in.
+    {
+      provide: APP_INITIALIZER,
+      useFactory: () => {
+        inject(ThemeService);
+        inject(LocaleService);
+        return () => undefined;
+      },
+      multi: true,
+    },
 
     // ── HTTP ────────────────────────────────────────────────────────────
     provideHttpClient(
@@ -74,10 +89,10 @@ export const appConfig: ApplicationConfig = {
       loader: TranslocoHttpLoader,
     }),
 
-    // ── PrimeNG 21 with Aura theme ───────────────────────────────────────
+    // ── PrimeNG 21 with Aura theme, adjusted to the Advansys IS palette ──
     providePrimeNG({
       theme: {
-        preset: Aura,
+        preset: AdvansysPreset,
         options: {
           // Match the data-theme attribute set by ThemeService
           darkModeSelector: '[data-theme="dark"], [data-theme="high-contrast"]',

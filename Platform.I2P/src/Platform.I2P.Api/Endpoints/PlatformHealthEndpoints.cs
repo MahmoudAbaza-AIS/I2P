@@ -69,6 +69,34 @@ public static class PlatformHealthEndpoints
             components.Add(new ComponentHealthEntry("Messaging", msgStatus, null));
         }
 
+        if (report.Entries.TryGetValue("mongodb", out var mongoEntry))
+        {
+            var mongoConfigured = !string.Equals(
+                mongoEntry.Description,
+                "MongoDB is not configured; API connector catalog uses in-memory storage.",
+                StringComparison.Ordinal);
+
+            if (!mongoConfigured)
+            {
+                components.Add(new ComponentHealthEntry(
+                    "MongoDB",
+                    "NotAvailable",
+                    "MongoDB is not configured; API connector catalog uses in-memory storage."));
+            }
+            else
+            {
+                var mongoStatus = mongoEntry.Status == HealthStatus.Healthy ? "Healthy" : "Unhealthy";
+                var mongoDetail = mongoEntry.Status == HealthStatus.Healthy
+                    ? null
+                    : "MongoDB is unavailable. API connector catalog reads/writes will fail until it recovers.";
+                components.Add(new ComponentHealthEntry("MongoDB", mongoStatus, mongoDetail));
+            }
+        }
+        else
+        {
+            components.Add(new ComponentHealthEntry("MongoDB", "Unknown", null));
+        }
+
         foreach (var service in NotYetBuiltServices)
             components.Add(new ComponentHealthEntry(service, "NotAvailable", null));
 
@@ -76,11 +104,12 @@ public static class PlatformHealthEndpoints
             .FirstOrDefault(c => c.Name == "Database")?.Status == "Healthy";
         var messagingDegrades = messagingOptions.Value.IsConfigured &&
             components.FirstOrDefault(c => c.Name == "Messaging")?.Status == "Unhealthy";
+        var mongoDegrades = components.FirstOrDefault(c => c.Name == "MongoDB")?.Status == "Unhealthy";
 
         var overallStatus = dbHealthy switch
         {
             false => "Unhealthy",
-            true when messagingDegrades => "Degraded",
+            true when messagingDegrades || mongoDegrades => "Degraded",
             _ => "Healthy"
         };
 

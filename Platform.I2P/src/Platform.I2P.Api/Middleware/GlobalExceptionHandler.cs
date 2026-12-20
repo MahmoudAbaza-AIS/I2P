@@ -103,6 +103,12 @@ public sealed class GlobalExceptionHandler : IExceptionHandler
                 exception.Message,
                 new Dictionary<string, object?>()),
 
+            InvalidOpenApiDefinitionException => (
+                StatusCodes.Status400BadRequest,
+                "Invalid OpenAPI Definition",
+                exception.Message,
+                new Dictionary<string, object?>()),
+
             InvalidOperationException ioe
                 when ioe.Message.Contains("was not found", StringComparison.OrdinalIgnoreCase) => (
                 StatusCodes.Status404NotFound,

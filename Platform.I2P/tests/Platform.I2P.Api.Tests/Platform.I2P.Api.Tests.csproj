@@ -24,6 +24,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Platform.I2P.Api\Platform.I2P.Api.csproj" />
+    <ProjectReference Include="..\..\src\Platform.I2P.Connectors.HttpApi\Platform.I2P.Connectors.HttpApi.csproj" />
   </ItemGroup>
 
 </Project>

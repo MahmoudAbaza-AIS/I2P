@@ -53,6 +53,7 @@ It does **not** replace ERP/MES/CMMS/GIS/LIMS products, and it does **not** perf
 | MES / CMMS / GIS / LIMS | **Health probes only** — no production sync HTTP paths yet |
 | Field mappings API | Update endpoint exists; mappings are not yet applied on the sync path |
 | Outbox → RabbitMQ | Implemented; required outside Development |
+| API Connectors catalog (OpenAPI import/inspect) | Implemented under `/api/v1/platform/connectors/api` + Platform Portal UI; MongoDB-backed |
 | Tenants / executive dashboard HTTP APIs | **Not in current source controllers** (historical docs may still mention them) |
 | OPC UA / B2MML / industrial protocol clients | **Not present** — MES connector is REST/HTTP only |
 | CI `deploy-*` jobs | Echo stubs — not real rollout automation |

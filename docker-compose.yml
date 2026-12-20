@@ -1,15 +1,18 @@
-# Full local stack — UI + API + SQL Server + RabbitMQ
-# Secrets: copy .env.example → .env (never commit .env). See Platform.Docs/Configuration/TEST_ENVIRONMENT.md
+# Full local stack — UI + API + SQL Server + RabbitMQ + MongoDB
+# Secrets: copy .env.example to .env (never commit .env).
+# See Platform.Docs/Configuration/TEST_ENVIRONMENT.md
 #
 # Usage (repo root):
 #   docker compose up --build -d
 #   docker compose ps
 #   curl http://localhost:8080/health/ready
-#   open http://localhost:4200
+#   Open http://localhost:4200
+#
+# MongoDB Compass: mongodb://127.0.0.1:27017 (host loopback only)
 
 services:
-
   sqlserver:
+    container_name: I2P-SQL-Server
     image: mcr.microsoft.com/mssql/server:2022-latest
     environment:
       ACCEPT_EULA: "Y"
@@ -20,16 +23,15 @@ services:
       - sqlserver_data:/var/opt/mssql
     healthcheck:
       test:
-        [
-          "CMD-SHELL",
-          "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"${MSSQL_SA_PASSWORD}\" -Q 'SELECT 1' -C -b -o /dev/null"
-        ]
+        - "CMD-SHELL"
+        - "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"${MSSQL_SA_PASSWORD}\" -Q 'SELECT 1' -C -b -o /dev/null"
       interval: 10s
       timeout: 5s
       retries: 12
       start_period: 40s
 
   rabbitmq:
+    container_name: I2P-RabbitMQ
     image: rabbitmq:3-management
     environment:
       RABBITMQ_DEFAULT_USER: "${RABBITMQ_USER:-guest}"
@@ -44,7 +46,33 @@ services:
       retries: 10
       start_period: 20s
 
+  mongodb:
+    container_name: I2P-MongoDB
+    # Version-pinned and authenticated. Published only to host loopback for Compass.
+    image: mongo:7.0.16
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: "${MONGODB_ROOT_USERNAME:-i2p_root}"
+      MONGO_INITDB_ROOT_PASSWORD: "${MONGODB_ROOT_PASSWORD}"
+      MONGO_INITDB_DATABASE: platform_i2p
+      MONGO_APP_USERNAME: "${MONGODB_USERNAME:-i2p_app}"
+      MONGO_APP_PASSWORD: "${MONGODB_PASSWORD}"
+      MONGO_APP_DATABASE: platform_i2p
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+      - ./mongo/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - "mongosh --quiet -u \"$${MONGO_INITDB_ROOT_USERNAME}\" -p \"$${MONGO_INITDB_ROOT_PASSWORD}\" --authenticationDatabase admin --eval \"db.adminCommand('ping').ok\" | grep 1"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 25s
+
   platform-i2p:
+    container_name: The-I2P-API
     build:
       context: ./Platform.I2P
       dockerfile: Dockerfile
@@ -53,6 +81,7 @@ services:
       ASPNETCORE_URLS: http://+:8080
       AllowedHosts: "*"
       ConnectionStrings__I2P: "Server=sqlserver,1433;Database=PlatformI2P;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True;"
+      ConnectionStrings__MongoDb: "mongodb://${MONGODB_USERNAME:-i2p_app}:${MONGODB_PASSWORD}@mongodb:27017/platform_i2p?authSource=platform_i2p"
       Messaging__RabbitMq__Host: "rabbitmq://rabbitmq"
       Messaging__RabbitMq__Username: "${RABBITMQ_USER:-guest}"
       Messaging__RabbitMq__Password: "${RABBITMQ_PASSWORD:-guest}"
@@ -71,8 +100,10 @@ services:
         condition: service_healthy
       rabbitmq:
         condition: service_healthy
+      mongodb:
+        condition: service_healthy
     healthcheck:
-      # aspnet runtime image has no curl; probe via HttpClient-less TCP check on the app port.
+      # The ASP.NET runtime image has no curl; probe the app's TCP port.
       test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8080' || exit 1"]
       interval: 15s
       timeout: 5s
@@ -80,6 +111,7 @@ services:
       start_period: 45s
 
   platform-ui:
+    container_name: I2P-Web-App
     build:
       context: ./Platform.UI
       dockerfile: Dockerfile
@@ -97,3 +129,4 @@ services:
 
 volumes:
   sqlserver_data:
+  mongodb_data:
