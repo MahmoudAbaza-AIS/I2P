@@ -10,6 +10,8 @@ import { TableModule } from 'primeng/table';
 import { IntegrationApiService } from '../../data/integration-api.service';
 import { PlatformHealthComponentDto, PlatformHealthDto } from '../../data/integration.models';
 import { ApiError } from '../../../../core/http/api-error';
+import { StatusLabelPipe } from '../../../../core/i18n/status-label.pipe';
+import { RelativeTimePipe } from '../../../../core/time/relative-time.pipe';
 import { LoadingStateComponent } from '../../../../shared/state/loading-state.component';
 import { ErrorStateComponent } from '../../../../shared/state/error-state.component';
 import { UnauthorizedStateComponent } from '../../../../shared/state/unauthorized-state.component';
@@ -39,6 +41,8 @@ const COMPONENT_LABEL: Record<string, string> = {
     TranslocoModule,
     TagModule,
     TableModule,
+    StatusLabelPipe,
+    RelativeTimePipe,
     LoadingStateComponent,
     ErrorStateComponent,
     UnauthorizedStateComponent,
@@ -71,7 +75,8 @@ const COMPONENT_LABEL: Record<string, string> = {
         <div class="overall-status-card" role="status">
           <span class="overall-label">{{ 'i2p.platformHealth.overallStatus' | transloco }}</span>
           <p-tag
-            [value]="overallStatus()"
+            styleClass="status-tag"
+            [value]="overallStatus() | statusLabel"
             [severity]="getOverallSeverity(overallStatus())"
             [rounded]="true"
           />
@@ -85,18 +90,19 @@ const COMPONENT_LABEL: Record<string, string> = {
         <div class="overall-status-card" role="status">
           <span class="overall-label">{{ 'i2p.platformHealth.overallStatus' | transloco }}</span>
           <p-tag
-            [value]="overallStatus()"
+            styleClass="status-tag"
+            [value]="overallStatus() | statusLabel"
             [severity]="getOverallSeverity(overallStatus())"
             [rounded]="true"
           />
           @if (checkedAt()) {
-            <span class="checked-at">{{ 'i2p.platformHealth.checkedAt' | transloco }} {{ checkedAt() }}</span>
+            <span class="checked-at">{{ 'i2p.platformHealth.checkedAt' | transloco }} {{ checkedAt() | relativeTime }}</span>
           }
         </div>
 
         <p-table
           [value]="components()"
-          [tableStyle]="{ 'min-width': '40rem' }"
+          [tableStyle]="{ 'min-width': '100%', 'width': '100%' }"
           styleClass="p-datatable-striped p-datatable-sm"
           [rowHover]="true"
           role="grid"
@@ -111,15 +117,16 @@ const COMPONENT_LABEL: Record<string, string> = {
           </ng-template>
           <ng-template pTemplate="body" let-row>
             <tr>
-              <td>{{ getLabel(row) }}</td>
-              <td>
+              <td [attr.data-label]="'i2p.platformHealth.col.component' | transloco">{{ getLabel(row) }}</td>
+              <td [attr.data-label]="'i2p.platformHealth.col.status' | transloco">
                 <p-tag
-                  [value]="row.status"
+                  styleClass="status-tag"
+                  [value]="row.status | statusLabel"
                   [severity]="getComponentSeverity(row)"
                   [rounded]="true"
                 />
               </td>
-              <td>{{ row.detail ?? '—' }}</td>
+              <td [attr.data-label]="'i2p.platformHealth.col.detail' | transloco">{{ row.detail ?? '—' }}</td>
             </tr>
           </ng-template>
         </p-table>
@@ -146,6 +153,7 @@ const COMPONENT_LABEL: Record<string, string> = {
 
     .overall-status-card {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 0.75rem;
       padding: 1rem 1.25rem;
@@ -162,7 +170,7 @@ const COMPONENT_LABEL: Record<string, string> = {
     }
 
     .checked-at {
-      margin-left: auto;
+      margin-inline-start: auto;
       font-size: 0.8125rem;
       color: var(--text-color-secondary);
     }

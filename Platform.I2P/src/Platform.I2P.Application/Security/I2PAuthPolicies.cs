@@ -16,6 +16,13 @@ public static class I2PAuthPolicies
     public const string ModulesManage = "Platform.Modules.Manage";
     public const string ConfigurationRead = "Platform.Configuration.Read";
     public const string AuditRead = "Platform.Audit.Read";
+    public const string ConnectorsRead = "Platform.Connectors.Read";
+    public const string ConnectorsManage = "Platform.Connectors.Manage";
+    public const string ConnectorsApprove = "Platform.Connectors.Approve";
+    /// <summary>Server-side test / mapping preview (Operator or Manage).</summary>
+    public const string ConnectorsTest = "Platform.Connectors.Test";
+    /// <summary>Activate requires Approve or Manage.</summary>
+    public const string ConnectorsActivate = "Platform.Connectors.Activate";
 
     public static class Roles
     {
@@ -49,6 +56,9 @@ public static class I2PAuthPolicies
         public const string ModulesManage = "Platform.Modules.Manage";
         public const string ConfigurationRead = "Platform.Configuration.Read";
         public const string AuditRead = "Platform.Audit.Read";
+        public const string ConnectorsRead = "Platform.Connectors.Read";
+        public const string ConnectorsManage = "Platform.Connectors.Manage";
+        public const string ConnectorsApprove = "Platform.Connectors.Approve";
 
         public const string IntegrationRead = "Integration.Read";
         public const string IntegrationOperate = "Integration.Operate";

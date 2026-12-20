@@ -4,10 +4,16 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
+using MongoDB.Driver;
+using Platform.I2P.Application.Options;
 using Platform.I2P.Application.Ports;
 using Platform.I2P.Application.Security;
+using Platform.I2P.Application.Commands.HttpApiConnectors;
+using Platform.I2P.Infrastructure.HttpApi;
 using Platform.I2P.Infrastructure.Messaging;
+using Platform.I2P.Infrastructure.Mongo;
 using Platform.I2P.Infrastructure.Observability;
+using Platform.I2P.Infrastructure.OpenApi;
 using Platform.I2P.Infrastructure.Persistence;
 using Platform.I2P.Infrastructure.Persistence.Repositories;
 using Platform.I2P.Infrastructure.Resilience;
@@ -45,6 +51,7 @@ public static class DependencyInjection
         services.AddScoped<IIntegrationEndpointRepository, IntegrationEndpointRepository>();
         services.AddScoped<IFieldMappingRepository, FieldMappingRepository>();
         services.AddScoped<IExchangeRecordRepository, ExchangeRecordRepository>();
+        services.AddScoped<IHttpApiConnectorInstanceRepository, HttpApiConnectorInstanceRepository>();
         services.AddScoped<IAuditWriter, EfAuditWriter>();
         services.AddScoped<IUnitOfWork, EfUnitOfWork>();
         services.AddScoped<IEventPublisher, MassTransitEventPublisher>();
@@ -56,6 +63,25 @@ public static class DependencyInjection
         services.AddHostedService<OutboxMetricsCollector>();
         services.AddHostedService<OutboxDeadLetterSweeper>();
         services.AddSingleton<MessagingHealthCheck>();
+
+        services.AddOptions<HttpApiConnectorOptions>()
+            .Bind(configuration.GetSection(HttpApiConnectorOptions.SectionName));
+        services.AddSingleton<IProvisionedRouteResolver, ConfigProvisionedRouteResolver>();
+        services.AddSingleton<IDestinationPolicy, DestinationPolicy>();
+        services.AddSingleton<HttpApiConnectorTestRateLimiter>();
+
+        services.AddOptions<ApiConnectorOptions>()
+            .Bind(configuration.GetSection(ApiConnectorOptions.SectionName))
+            .PostConfigure(opts =>
+            {
+                // Prefer ConnectionStrings:MongoDb when ApiConnectors:Mongo:ConnectionString is empty.
+                if (string.IsNullOrWhiteSpace(opts.Mongo.ConnectionString))
+                {
+                    opts.Mongo.ConnectionString = configuration.GetConnectionString("MongoDb") ?? string.Empty;
+                }
+            });
+        services.AddSingleton<IOpenApiDefinitionParser, OpenApiDefinitionParser>();
+        RegisterApiConnectorPersistence(services, configuration, environment);
 
         var messaging = configuration.GetSection(MessagingOptions.SectionName).Get<MessagingOptions>()
             ?? new MessagingOptions();
@@ -175,6 +201,44 @@ public static class DependencyInjection
         }
 
         return configured;
+    }
+
+    private static void RegisterApiConnectorPersistence(
+        IServiceCollection services,
+        IConfiguration configuration,
+        IHostEnvironment environment)
+    {
+        var options = configuration.GetSection(ApiConnectorOptions.SectionName).Get<ApiConnectorOptions>()
+            ?? new ApiConnectorOptions();
+        if (string.IsNullOrWhiteSpace(options.Mongo.ConnectionString))
+        {
+            options.Mongo.ConnectionString = configuration.GetConnectionString("MongoDb") ?? string.Empty;
+        }
+
+        if (!options.Mongo.IsConfigured)
+        {
+            if (!environment.IsDevelopment() &&
+                !string.Equals(environment.EnvironmentName, "Test", StringComparison.OrdinalIgnoreCase))
+            {
+                throw new InvalidOperationException(
+                    "ApiConnectors MongoDB connection string is required outside Development/Test. " +
+                    "Set ConnectionStrings:MongoDb or ApiConnectors:Mongo:ConnectionString.");
+            }
+
+            services.AddSingleton<InMemoryApiConnectorRepository>();
+            services.AddSingleton<IApiConnectorRepository>(sp =>
+                sp.GetRequiredService<InMemoryApiConnectorRepository>());
+            services.AddSingleton<IConfiguredConnectorRepository, InMemoryConfiguredConnectorRepository>();
+            services.AddSingleton<IApiConnectorLifecycleRepository, InMemoryApiConnectorLifecycleRepository>();
+            services.AddSingleton<MongoDbHealthCheck>();
+            return;
+        }
+
+        services.AddSingleton<IMongoClient>(_ => new MongoClient(options.Mongo.ConnectionString));
+        services.AddSingleton<IApiConnectorRepository, MongoApiConnectorRepository>();
+        services.AddSingleton<IConfiguredConnectorRepository, MongoConfiguredConnectorRepository>();
+        services.AddSingleton<IApiConnectorLifecycleRepository, MongoApiConnectorLifecycleRepository>();
+        services.AddSingleton<MongoDbHealthCheck>();
     }
 
     private static void ValidateConnectorAddresses(IConfiguration configuration, IHostEnvironment environment)

@@ -66,7 +66,7 @@ const DEFAULT_PAGE_SIZE = 20;
       @case ('loaded') {
         <p-table
           [value]="items()"
-          [tableStyle]="{ 'min-width': '60rem' }"
+          [tableStyle]="{ 'min-width': '100%', 'width': '100%' }"
           styleClass="p-datatable-striped p-datatable-sm"
           [rowHover]="true"
           role="grid"
@@ -83,17 +83,17 @@ const DEFAULT_PAGE_SIZE = 20;
           </ng-template>
           <ng-template pTemplate="body" let-row>
             <tr>
-              <td>
+              <td [attr.data-label]="'i2p.exchanges.col.externalId' | transloco">
                 <code class="exchange-id" [title]="row.id">{{ row.externalId }}</code>
               </td>
-              <td>{{ row.sourceSystem }}</td>
-              <td>
+              <td [attr.data-label]="'i2p.exchanges.col.sourceSystem' | transloco">{{ row.sourceSystem }}</td>
+              <td [attr.data-label]="'i2p.exchanges.col.quality' | transloco">
                 <span [class]="'quality-badge quality-' + row.quality.toLowerCase()">
                   {{ row.quality }}
                 </span>
               </td>
-              <td>{{ row.sourceTimestampUtc | displayTime }}</td>
-              <td>{{ row.receivedAtUtc | displayTime }}</td>
+              <td [attr.data-label]="'i2p.exchanges.col.sourceTimestamp' | transloco">{{ row.sourceTimestampUtc | displayTime }}</td>
+              <td [attr.data-label]="'i2p.exchanges.col.receivedAt' | transloco">{{ row.receivedAtUtc | displayTime }}</td>
             </tr>
           </ng-template>
         </p-table>

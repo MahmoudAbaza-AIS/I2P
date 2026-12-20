@@ -33,7 +33,10 @@ import { AuthService } from '../../core/auth/auth.service';
   template: `
     <div class="login-page" role="main">
       <div class="login-card">
-        <div class="login-icon" aria-hidden="true">🔐</div>
+        <div class="login-brand" aria-hidden="true">
+          <img class="login-brand__light" src="brand/advansys-logo.svg" alt="" width="210" height="43" />
+          <img class="login-brand__inverse" src="brand/advansys-logo-inverse.png" alt="" width="210" height="53" />
+        </div>
         <h1 class="login-heading">{{ 'auth.login.heading' | transloco }}</h1>
 
         @if (auth.isConfigured()) {
@@ -125,7 +128,7 @@ import { AuthService } from '../../core/auth/auth.service';
       align-items: center;
       justify-content: center;
       min-height: 100dvh;
-      padding: 2rem;
+      padding: clamp(0.75rem, 4vw, 2rem);
       background: var(--surface-ground);
     }
 
@@ -134,23 +137,49 @@ import { AuthService } from '../../core/auth/auth.service';
       flex-direction: column;
       align-items: center;
       gap: 1rem;
-      padding: 2.5rem 2rem;
+      padding: clamp(1.5rem, 5vw, 2.5rem) clamp(1rem, 4vw, 2.25rem);
       background: var(--surface-card);
       border: 1px solid var(--surface-border);
-      border-radius: 12px;
-      max-width: 420px;
+      border-top: 4px solid var(--surface-inverse, #001d51);
+      border-radius: var(--radius-lg, 8px);
+      box-shadow: var(--shadow-raised, 0 4px 14px rgb(0 29 81 / 0.06));
+      max-width: 440px;
       width: 100%;
     }
 
-    .login-icon {
-      font-size: 3rem;
+    .login-brand {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 0.15rem;
+    }
+
+    .login-brand img {
+      display: block;
+      width: 210px;
+      height: auto;
+      max-width: 100%;
+    }
+
+    .login-brand img.login-brand__inverse {
+      display: none;
+    }
+
+    :host-context([data-theme='dark']) .login-brand img.login-brand__light,
+    :host-context([data-theme='high-contrast']) .login-brand img.login-brand__light {
+      display: none;
+    }
+
+    :host-context([data-theme='dark']) .login-brand img.login-brand__inverse,
+    :host-context([data-theme='high-contrast']) .login-brand img.login-brand__inverse {
+      display: block;
     }
 
     .login-heading {
       margin: 0;
       font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--text-color);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--heading-color, var(--text-color));
       text-align: center;
     }
 
@@ -173,8 +202,8 @@ import { AuthService } from '../../core/auth/auth.service';
     .dev-banner {
       width: 100%;
       padding: 0.625rem 1rem;
-      background: color-mix(in srgb, var(--yellow-400, #facc15) 15%, transparent);
-      border: 1px solid var(--yellow-400, #facc15);
+      background: var(--color-warning-surface, color-mix(in srgb, var(--color-warning) 15%, transparent));
+      border: 1px solid var(--color-warning-border, var(--color-warning));
       border-radius: 6px;
       font-size: 0.8125rem;
       color: var(--text-color);
@@ -203,14 +232,15 @@ import { AuthService } from '../../core/auth/auth.service';
     .form-input {
       padding: 0.5rem 0.75rem;
       border: 1px solid var(--surface-border);
-      border-radius: 6px;
+      border-radius: var(--radius-md, 6px);
       background: var(--surface-section);
       color: var(--text-color);
       font-size: 0.9375rem;
       transition: border-color 0.15s;
 
       &:focus {
-        outline: none;
+        outline: var(--focus-ring-width, 2px) solid var(--focus-ring-color, var(--primary-color));
+        outline-offset: 1px;
         border-color: var(--primary-color);
       }
 
@@ -230,16 +260,16 @@ import { AuthService } from '../../core/auth/auth.service';
       width: 100%;
       padding: 0.75rem;
       border: none;
-      border-radius: 6px;
+      border-radius: var(--radius-sm, 4px);
       background: var(--primary-color);
       color: var(--primary-color-text);
       font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
-      transition: opacity 0.15s;
+      transition: background-color 0.15s;
       margin-top: 0.5rem;
 
-      &:hover:not(:disabled) { opacity: 0.85; }
+      &:hover:not(:disabled) { background: var(--primary-hover, var(--primary-color)); }
       &:disabled { opacity: 0.6; cursor: not-allowed; }
     }
   `],

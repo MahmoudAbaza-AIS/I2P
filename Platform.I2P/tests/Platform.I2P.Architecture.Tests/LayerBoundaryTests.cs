@@ -2,6 +2,7 @@ using NetArchTest.Rules;
 using Platform.I2P.Application;
 using Platform.I2P.Connectors.Cmms;
 using Platform.I2P.Connectors.Gis;
+using Platform.I2P.Connectors.HttpApi;
 using Platform.I2P.Connectors.Lims;
 using Platform.I2P.Connectors.Mes;
 using Platform.I2P.Connectors.Sap;
@@ -17,6 +18,8 @@ public class LayerBoundaryTests
         "Microsoft.EntityFrameworkCore",
         "Microsoft.AspNetCore",
         "MassTransit",
+        "MongoDB",
+        "YamlDotNet",
         "System.Data",
         "Dapper",
         "Polly",
@@ -90,6 +93,7 @@ public class LayerBoundaryTests
         Assert.Contains("Platform.I2P.Connectors.Cmms", apiConnectorDeps);
         Assert.Contains("Platform.I2P.Connectors.Gis", apiConnectorDeps);
         Assert.Contains("Platform.I2P.Connectors.Lims", apiConnectorDeps);
+        Assert.Contains("Platform.I2P.Connectors.HttpApi", apiConnectorDeps);
     }
 
     [Fact]
@@ -104,7 +108,8 @@ public class LayerBoundaryTests
                 "Platform.I2P.Connectors.Mes",
                 "Platform.I2P.Connectors.Cmms",
                 "Platform.I2P.Connectors.Gis",
-                "Platform.I2P.Connectors.Lims")
+                "Platform.I2P.Connectors.Lims",
+                "Platform.I2P.Connectors.HttpApi")
             .GetResult();
 
         Assert.True(result.IsSuccessful, string.Join(", ", result.FailingTypeNames ?? Array.Empty<string>()));
@@ -118,5 +123,6 @@ public class LayerBoundaryTests
         Assert.NotNull(typeof(CmmsConnector).Assembly);
         Assert.NotNull(typeof(GisConnector).Assembly);
         Assert.NotNull(typeof(LimsConnector).Assembly);
+        Assert.NotNull(typeof(HttpApiConnector).Assembly);
     }
 }

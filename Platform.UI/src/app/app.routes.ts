@@ -18,7 +18,7 @@ export const routes: Routes = [
     path: 'login',
     loadComponent: () =>
       import('./pages/login/login.component').then((m) => m.LoginComponent),
-    title: 'Sign In — Platform UI',
+    title: 'auth.login.heading',
   },
 
   // ── Unauthorized page (accessible without auth) ──────────────────────
@@ -28,7 +28,7 @@ export const routes: Routes = [
       import('./pages/unauthorized/unauthorized.component').then(
         (m) => m.UnauthorizedComponent
       ),
-    title: 'Access Denied — Platform UI',
+    title: 'auth.unauthorized.heading',
   },
 
   // ── Config-required page (no auth) ──────────────────────────────────
@@ -75,7 +75,7 @@ export const routes: Routes = [
           import('./features/executive/executive-overview.page').then(
             (m) => m.ExecutiveOverviewPage
           ),
-        title: 'Executive Overview — Platform UI',
+        title: 'executive.title',
       },
       {
         path: 'symbol-designer',
