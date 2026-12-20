@@ -1,6 +1,34 @@
-<svg width="671" height="24" viewBox="0 0 671 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M0 12C0 5.37258 5.37258 0 12 0H659C665.627 0 671 5.37258 671 12C671 18.6274 665.627 24 659 24H12C5.3726 24 0 18.6274 0 12Z" fill="#54E9FF" fill-opacity="0.1"/>
-<path d="M519 12C519 5.37258 513.627 0 507 0H12C5.37262 0 0 5.37258 0 12C0 18.6274 5.37256 24 12 24H507C513.627 24 519 18.6274 519 12Z" fill="url(#paint0_linear_827_5298)"/>
+<svg width="671" height="24" viewBox="0 0 671 24" fill="none" xmlns="http://www.w3.org/2000/svg"><metadata id="symbol-definition" data-type="application/json">{
+  "schemaVersion": 2,
+  "symbolType": "composite-svg",
+  "name": "Chart progress bar",
+  "width": 671,
+  "height": 24,
+  "viewBox": "0 0 671 24",
+  "elements": [
+    {
+      "id": "p-0",
+      "name": "Cyan horizontal bar",
+      "role": "graphic",
+      "elementType": "other",
+      "visible": true,
+      "locked": false,
+      "fill": "#54E9FF"
+    },
+    {
+      "id": "p-1",
+      "name": "Cyan gradient horizontal bar",
+      "role": "graphic",
+      "elementType": "other",
+      "visible": true,
+      "locked": false,
+      "fill": "url(#paint0_linear_827_5298)"
+    }
+  ],
+  "createdAt": "2026-12-20T00:00:00.000Z"
+}</metadata>
+<path d="M0 12C0 5.37258 5.37258 0 12 0H659C665.627 0 671 5.37258 671 12C671 18.6274 665.627 24 659 24H12C5.3726 24 0 18.6274 0 12Z" fill="#54E9FF" fill-opacity="0.1" id="p-0" data-symbol-element="true" data-role="graphic"/>
+<path d="M519 12C519 5.37258 513.627 0 507 0H12C5.37262 0 0 5.37258 0 12C0 18.6274 5.37256 24 12 24H507C513.627 24 519 18.6274 519 12Z" fill="url(#paint0_linear_827_5298)" id="p-1" data-symbol-element="true" data-role="graphic"/>
 <defs>
 <linearGradient id="paint0_linear_827_5298" x1="519" y1="12" x2="0" y2="12" gradientUnits="userSpaceOnUse">
 <stop stop-color="#54E9FF"/>

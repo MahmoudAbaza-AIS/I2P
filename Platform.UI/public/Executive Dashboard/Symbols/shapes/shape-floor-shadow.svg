@@ -1,3 +1,22 @@
-<svg width="170" height="95" viewBox="0 0 170 95" fill="none" xmlns="http://www.w3.org/2000/svg">
-<ellipse cx="85" cy="47.5" rx="85" ry="47.5" fill="#537C8D" fill-opacity="0.14"/>
+<svg width="170" height="95" viewBox="0 0 170 95" fill="none" xmlns="http://www.w3.org/2000/svg"><metadata id="symbol-definition" data-type="application/json">{
+  "schemaVersion": 2,
+  "symbolType": "composite-svg",
+  "name": "Shape floor shadow",
+  "width": 170,
+  "height": 95,
+  "viewBox": "0 0 170 95",
+  "elements": [
+    {
+      "id": "p-0",
+      "name": "Cyan ellipse",
+      "role": "graphic",
+      "elementType": "other",
+      "visible": true,
+      "locked": false,
+      "fill": "#537C8D"
+    }
+  ],
+  "createdAt": "2026-12-20T00:00:00.000Z"
+}</metadata>
+<ellipse cx="85" cy="47.5" rx="85" ry="47.5" fill="#537C8D" fill-opacity="0.14" id="p-0" data-symbol-element="true" data-role="graphic"/>
 </svg>

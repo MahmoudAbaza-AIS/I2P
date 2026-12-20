@@ -1,147 +1,1499 @@
-<svg width="1438" height="973" viewBox="0 0 1438 973" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g opacity="0.65">
-<g style="mix-blend-mode:multiply">
-<path d="M1437.59 597.059L1188.86 447.35L948.014 445.679L889.19 479.382L831.555 444.688L173.07 821.879L421.765 971.588L538.196 972.58L989.931 828.506L1112.11 782.794L1437.59 597.059Z" fill="#E2DEDE"/>
+<svg width="1438" height="973" viewBox="0 0 1438 973" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><metadata id="symbol-definition" data-type="application/json">{
+  "schemaVersion": 2,
+  "symbolType": "composite-svg",
+  "name": "Iso ambulance",
+  "width": 1438,
+  "height": 973,
+  "viewBox": "0 0 1438 973",
+  "elements": [
+    {
+      "id": "p-0",
+      "name": "Group (122 parts)",
+      "role": "graphic",
+      "elementType": "group",
+      "visible": true,
+      "locked": false,
+      "opacity": 0.65
+    },
+    {
+      "id": "p-0-0",
+      "name": "Group · light gray polygon (10 sides)",
+      "role": "graphic",
+      "elementType": "group",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false
+    },
+    {
+      "id": "p-0-0-0",
+      "name": "Light gray polygon (10 sides)",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#E2DEDE"
+    },
+    {
+      "id": "p-0-1",
+      "name": "White curved shape 4",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#F2F2F2"
+    },
+    {
+      "id": "p-0-2",
+      "name": "Black curved shape 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#211915"
+    },
+    {
+      "id": "p-0-3",
+      "name": "Black gradient rounded shape 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "url(#paint0_linear_898_1034)"
+    },
+    {
+      "id": "p-0-4",
+      "name": "Dark gray gradient rounded shape 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "url(#paint1_radial_898_1034)"
+    },
+    {
+      "id": "p-0-5",
+      "name": "Light gray rounded shape 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#C2C2C2"
+    },
+    {
+      "id": "p-0-6",
+      "name": "Gray curved shape 9",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#AAAAAA"
+    },
+    {
+      "id": "p-0-7",
+      "name": "Gray square",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#616161"
+    },
+    {
+      "id": "p-0-8",
+      "name": "Dark gray gradient pentagon",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "url(#paint2_linear_898_1034)"
+    },
+    {
+      "id": "p-0-9",
+      "name": "Light gray curved shape",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#BFC8C9"
+    },
+    {
+      "id": "p-0-10",
+      "name": "Black curved shape 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#211915"
+    },
+    {
+      "id": "p-0-11",
+      "name": "Black gradient rounded shape 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "url(#paint3_linear_898_1034)"
+    },
+    {
+      "id": "p-0-12",
+      "name": "Dark gray gradient rounded shape 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "url(#paint4_radial_898_1034)"
+    },
+    {
+      "id": "p-0-13",
+      "name": "Light gray rounded shape 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#C2C2C2"
+    },
+    {
+      "id": "p-0-14",
+      "name": "Light gray parallelogram 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#E2E2E2"
+    },
+    {
+      "id": "p-0-15",
+      "name": "Gray triangle",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#AAAAAA"
+    },
+    {
+      "id": "p-0-16",
+      "name": "Light gray parallelogram 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#E2E2E2"
+    },
+    {
+      "id": "p-0-17",
+      "name": "White parallelogram 7",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#F2F2F2"
+    },
+    {
+      "id": "p-0-18",
+      "name": "White pentagon 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#F2F2F2"
+    },
+    {
+      "id": "p-0-19",
+      "name": "Gray pentagon",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#999999"
+    },
+    {
+      "id": "p-0-20",
+      "name": "Red parallelogram 7",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#E63C3C"
+    },
+    {
+      "id": "p-0-21",
+      "name": "Dark gray gradient curved shape 5",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "url(#paint5_linear_898_1034)"
+    },
+    {
+      "id": "p-0-22",
+      "name": "Blue curved shape",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#63ADDC"
+    },
+    {
+      "id": "p-0-23",
+      "name": "White rectangle",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#FAFAFA"
+    },
+    {
+      "id": "p-0-24",
+      "name": "Gray trapezoid 3",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#616161"
+    },
+    {
+      "id": "p-0-25",
+      "name": "Group · gray parallelogram 3",
+      "role": "graphic",
+      "elementType": "group",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "opacity": 0.2
+    },
+    {
+      "id": "p-0-25-0",
+      "name": "Gray parallelogram",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0-25",
+      "visible": true,
+      "locked": false,
+      "fill": "#A1A1A1"
+    },
+    {
+      "id": "p-0-26",
+      "name": "Group · gray parallelogram 2",
+      "role": "graphic",
+      "elementType": "group",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "opacity": 0.2
+    },
+    {
+      "id": "p-0-26-0",
+      "name": "Gray parallelogram",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0-26",
+      "visible": true,
+      "locked": false,
+      "fill": "#A1A1A1"
+    },
+    {
+      "id": "p-0-27",
+      "name": "White gradient parallelogram 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "url(#paint6_linear_898_1034)"
+    },
+    {
+      "id": "p-0-28",
+      "name": "Gray parallelogram 3",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#AAAAAA"
+    },
+    {
+      "id": "p-0-29",
+      "name": "White parallelogram 6",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#FAFAFA"
+    },
+    {
+      "id": "p-0-30",
+      "name": "Light gray hexagon",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#D4D4D4"
+    },
+    {
+      "id": "p-0-31",
+      "name": "Light gray trapezoid 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#BABABA"
+    },
+    {
+      "id": "p-0-32",
+      "name": "White gradient parallelogram 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "url(#paint7_linear_898_1034)"
+    },
+    {
+      "id": "p-0-33",
+      "name": "Blue gradient parallelogram 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "url(#paint8_linear_898_1034)"
+    },
+    {
+      "id": "p-0-34",
+      "name": "Patterned rectangle",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "x": 581.195,
+      "y": 333.203,
+      "fill": "url(#pattern0_898_1034)"
+    },
+    {
+      "id": "p-0-35",
+      "name": "Blue gradient parallelogram 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "url(#paint9_linear_898_1034)"
+    },
+    {
+      "id": "p-0-36",
+      "name": "White parallelogram 5",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#F2F2F2"
+    },
+    {
+      "id": "p-0-37",
+      "name": "White parallelogram 4",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#FAFAFA"
+    },
+    {
+      "id": "p-0-38",
+      "name": "Red trapezoid 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#AB2D2D"
+    },
+    {
+      "id": "p-0-39",
+      "name": "Red rectangle 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#E63C3C"
+    },
+    {
+      "id": "p-0-40",
+      "name": "White pentagon 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#F2F2F2"
+    },
+    {
+      "id": "p-0-41",
+      "name": "Dark gray curved shape outline",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "#404040",
+      "strokeWidth": 1.86
+    },
+    {
+      "id": "p-0-42",
+      "name": "Dark gray diagonal line 5",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "#404040",
+      "strokeWidth": 0.93
+    },
+    {
+      "id": "p-0-43",
+      "name": "Dark gray diagonal line 4",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "#404040",
+      "strokeWidth": 0.93
+    },
+    {
+      "id": "p-0-44",
+      "name": "Dark gray diagonal line 3",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "#404040",
+      "strokeWidth": 0.93
+    },
+    {
+      "id": "p-0-45",
+      "name": "Dark gray diagonal line 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "#404040",
+      "strokeWidth": 0.93
+    },
+    {
+      "id": "p-0-46",
+      "name": "Dark gray diagonal line 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "#404040",
+      "strokeWidth": 0.93
+    },
+    {
+      "id": "p-0-47",
+      "name": "White polygon (9 sides) 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "white"
+    },
+    {
+      "id": "p-0-48",
+      "name": "White polygon (22 sides)",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "white"
+    },
+    {
+      "id": "p-0-49",
+      "name": "White curved shape with hole",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "white"
+    },
+    {
+      "id": "p-0-50",
+      "name": "White curved shape 3",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "white"
+    },
+    {
+      "id": "p-0-51",
+      "name": "White hexagon",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "white"
+    },
+    {
+      "id": "p-0-52",
+      "name": "White polygon (9 sides) 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "white"
+    },
+    {
+      "id": "p-0-53",
+      "name": "White polygon (17 sides)",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "white"
+    },
+    {
+      "id": "p-0-54",
+      "name": "White curved shape 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "white"
+    },
+    {
+      "id": "p-0-55",
+      "name": "White polygon (12 sides)",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "white"
+    },
+    {
+      "id": "p-0-56",
+      "name": "Gray curved shape 8",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#595959"
+    },
+    {
+      "id": "p-0-57",
+      "name": "Gray curved shape 7",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#595959"
+    },
+    {
+      "id": "p-0-58",
+      "name": "Dark gray gradient curved shape 4",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "url(#paint10_linear_898_1034)"
+    },
+    {
+      "id": "p-0-59",
+      "name": "Dark gray gradient curved shape 3",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "url(#paint11_linear_898_1034)"
+    },
+    {
+      "id": "p-0-60",
+      "name": "Dark gray leaf outline",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "#444748",
+      "strokeWidth": 5.21
+    },
+    {
+      "id": "p-0-61",
+      "name": "Dark gray rounded shape",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#444748"
+    },
+    {
+      "id": "p-0-62",
+      "name": "Gray curved shape 6",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#8D9394"
+    },
+    {
+      "id": "p-0-63",
+      "name": "Gray trapezoid 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#AAAAAA"
+    },
+    {
+      "id": "p-0-64",
+      "name": "Gray curved shape 5",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#AAAAAA"
+    },
+    {
+      "id": "p-0-65",
+      "name": "White octagon",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#FAFAFA"
+    },
+    {
+      "id": "p-0-66",
+      "name": "Dark gray gradient quadrilateral",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "url(#paint12_linear_898_1034)"
+    },
+    {
+      "id": "p-0-67",
+      "name": "Dark gray gradient curved shape 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "url(#paint13_linear_898_1034)"
+    },
+    {
+      "id": "p-0-68",
+      "name": "White polygon (7 sides)",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#FAFAFA"
+    },
+    {
+      "id": "p-0-69",
+      "name": "Gray curved shape outline",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "#808080",
+      "strokeWidth": 0.93
+    },
+    {
+      "id": "p-0-70",
+      "name": "Gray curved shape 4",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#AAAAAA"
+    },
+    {
+      "id": "p-0-71",
+      "name": "Blue diamond 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#63ADDC"
+    },
+    {
+      "id": "p-0-72",
+      "name": "Yellow trapezoid",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#CCAA00"
+    },
+    {
+      "id": "p-0-73",
+      "name": "Red parallelogram 6",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#AB2D2D"
+    },
+    {
+      "id": "p-0-74",
+      "name": "Red trapezoid 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#AB2D2D"
+    },
+    {
+      "id": "p-0-75",
+      "name": "Red parallelogram 5",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#AB2D2D"
+    },
+    {
+      "id": "p-0-76",
+      "name": "Red parallelogram 4",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#AB2D2D"
+    },
+    {
+      "id": "p-0-77",
+      "name": "Blue curved shape with hole",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#3A5E82"
+    },
+    {
+      "id": "p-0-78",
+      "name": "Blue octagon",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#3A5E82"
+    },
+    {
+      "id": "p-0-79",
+      "name": "Blue polygon (9 sides)",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#3A5E82"
+    },
+    {
+      "id": "p-0-80",
+      "name": "Blue polygon (18 sides)",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#3A5E82"
+    },
+    {
+      "id": "p-0-81",
+      "name": "Red parallelogram 3",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#AB2D2D"
+    },
+    {
+      "id": "p-0-82",
+      "name": "Blue trapezoid 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#73C9FF"
+    },
+    {
+      "id": "p-0-83",
+      "name": "Blue trapezoid 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#73C9FF"
+    },
+    {
+      "id": "p-0-84",
+      "name": "Blue diamond 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#63ADDC"
+    },
+    {
+      "id": "p-0-85",
+      "name": "Blue parallelogram",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#73C9FF"
+    },
+    {
+      "id": "p-0-86",
+      "name": "Light blue hexagon",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#E0F3FF"
+    },
+    {
+      "id": "p-0-87",
+      "name": "Light blue curved shape",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#E0F3FF"
+    },
+    {
+      "id": "p-0-88",
+      "name": "Gray curved shape with hole 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#A7AFAF"
+    },
+    {
+      "id": "p-0-89",
+      "name": "White parallelogram 3",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#F2F2F2"
+    },
+    {
+      "id": "p-0-90",
+      "name": "Light gray pentagon",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#D8D8D8"
+    },
+    {
+      "id": "p-0-91",
+      "name": "Group · patterned square 3",
+      "role": "graphic",
+      "elementType": "group",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false
+    },
+    {
+      "id": "p-0-91-0",
+      "name": "Patterned square",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0-91",
+      "visible": true,
+      "locked": false,
+      "x": 386.107,
+      "y": 164.07,
+      "fill": "url(#pattern1_898_1034)"
+    },
+    {
+      "id": "p-0-92",
+      "name": "Group · patterned square 2",
+      "role": "graphic",
+      "elementType": "group",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false
+    },
+    {
+      "id": "p-0-92-0",
+      "name": "Patterned square",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0-92",
+      "visible": true,
+      "locked": false,
+      "x": 219.672,
+      "y": 60.8945,
+      "fill": "url(#pattern2_898_1034)"
+    },
+    {
+      "id": "p-0-93",
+      "name": "Group · patterned rectangle",
+      "role": "graphic",
+      "elementType": "group",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false
+    },
+    {
+      "id": "p-0-93-0",
+      "name": "Patterned rectangle",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0-93",
+      "visible": true,
+      "locked": false,
+      "x": 191.242,
+      "y": 656.699,
+      "fill": "url(#pattern3_898_1034)"
+    },
+    {
+      "id": "p-0-94",
+      "name": "Group · patterned square 1",
+      "role": "graphic",
+      "elementType": "group",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false
+    },
+    {
+      "id": "p-0-94-0",
+      "name": "Patterned square",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0-94",
+      "visible": true,
+      "locked": false,
+      "y": 547.539,
+      "fill": "url(#pattern4_898_1034)"
+    },
+    {
+      "id": "p-0-95",
+      "name": "Gray gradient parallelogram",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "url(#paint14_linear_898_1034)"
+    },
+    {
+      "id": "p-0-96",
+      "name": "White parallelogram 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "white"
+    },
+    {
+      "id": "p-0-97",
+      "name": "Gray polygon (12 sides)",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#A3A3A3"
+    },
+    {
+      "id": "p-0-98",
+      "name": "Gray curved shape 3",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#A3A3A3"
+    },
+    {
+      "id": "p-0-99",
+      "name": "Gray curved shape with hole 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#A3A3A3"
+    },
+    {
+      "id": "p-0-100",
+      "name": "Gray polygon (9 sides)",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#A3A3A3"
+    },
+    {
+      "id": "p-0-101",
+      "name": "Gray curved shape 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#A3A3A3"
+    },
+    {
+      "id": "p-0-102",
+      "name": "Gray polygon (11 sides)",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#A3A3A3"
+    },
+    {
+      "id": "p-0-103",
+      "name": "Group · gray diamond",
+      "role": "graphic",
+      "elementType": "group",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "opacity": 0.2
+    },
+    {
+      "id": "p-0-103-0",
+      "name": "Gray diamond",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0-103",
+      "visible": true,
+      "locked": false,
+      "fill": "#A1A1A1"
+    },
+    {
+      "id": "p-0-104",
+      "name": "Dark gray gradient curved shape 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "url(#paint15_linear_898_1034)"
+    },
+    {
+      "id": "p-0-105",
+      "name": "Dark gray gradient parallelogram",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "url(#paint16_linear_898_1034)"
+    },
+    {
+      "id": "p-0-106",
+      "name": "Group · gray parallelogram 1",
+      "role": "graphic",
+      "elementType": "group",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "opacity": 0.2
+    },
+    {
+      "id": "p-0-106-0",
+      "name": "Gray parallelogram",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0-106",
+      "visible": true,
+      "locked": false,
+      "fill": "#A1A1A1"
+    },
+    {
+      "id": "p-0-107",
+      "name": "Group · gray curved shape",
+      "role": "graphic",
+      "elementType": "group",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "opacity": 0.2
+    },
+    {
+      "id": "p-0-107-0",
+      "name": "Gray curved shape",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0-107",
+      "visible": true,
+      "locked": false,
+      "fill": "#A1A1A1"
+    },
+    {
+      "id": "p-0-108",
+      "name": "Gray trapezoid 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#666666"
+    },
+    {
+      "id": "p-0-109",
+      "name": "Gray parallelogram 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#5C5C5C"
+    },
+    {
+      "id": "p-0-110",
+      "name": "Gray parallelogram 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#4D4D4D"
+    },
+    {
+      "id": "p-0-111",
+      "name": "Red parallelogram 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#AB2D2D"
+    },
+    {
+      "id": "p-0-112",
+      "name": "White parallelogram 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#FAFAFA"
+    },
+    {
+      "id": "p-0-113",
+      "name": "Light gray trapezoid 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#E0E0E0"
+    },
+    {
+      "id": "p-0-114",
+      "name": "Light gray triangle",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#D4D4D4"
+    },
+    {
+      "id": "p-0-115",
+      "name": "Red parallelogram 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#C53434"
+    },
+    {
+      "id": "p-0-116",
+      "name": "Dark red triangle",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#782020"
+    },
+    {
+      "id": "p-0-117",
+      "name": "Gray curved shape 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#7F7F7F"
+    },
+    {
+      "id": "p-0-118",
+      "name": "White curved shape 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "white",
+      "opacity": 0.2
+    },
+    {
+      "id": "p-0-119",
+      "name": "Gray rectangle",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#9D9D9D"
+    },
+    {
+      "id": "p-0-120",
+      "name": "Red rectangle 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#7F3333"
+    },
+    {
+      "id": "p-0-121",
+      "name": "Dark blue compound shape (3 pieces)",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#30485F"
+    }
+  ],
+  "createdAt": "2026-12-20T00:00:00.000Z"
+}</metadata>
+<g opacity="0.65" id="p-0" data-symbol-element="true" data-role="graphic">
+<g style="mix-blend-mode:multiply" id="p-0-0" data-symbol-element="true" data-role="graphic">
+<path d="M1437.59 597.059L1188.86 447.35L948.014 445.679L889.19 479.382L831.555 444.688L173.07 821.879L421.765 971.588L538.196 972.58L989.931 828.506L1112.11 782.794L1437.59 597.059Z" fill="#E2DEDE" id="p-0-0-0" data-symbol-element="true" data-role="graphic"/>
 </g>
-<path d="M85.4121 616.367V639.959L141.489 672.105C139.988 674.937 138.969 679.072 140.215 684.793L145.851 710.481L85.4121 675.815V736.565L335.636 880.016V759.789L85.4121 616.367Z" fill="#F2F2F2"/>
-<path d="M786.238 600.426C786.238 567.006 813.314 529.055 846.762 515.63C849.623 514.469 852.427 513.591 855.174 512.854C876.613 507.615 893.323 518.745 894.74 520.048L932.464 540.78L841.806 657.098L802.382 635.063C792.356 628.266 786.238 616.286 786.238 600.397V600.426Z" fill="#211915"/>
-<path d="M824.74 621.747C824.74 588.327 851.844 550.376 885.264 536.98C918.656 523.555 945.788 539.812 945.788 573.232C945.788 606.652 918.684 644.631 885.264 658.028C851.816 671.452 824.74 655.195 824.74 621.775V621.747Z" fill="url(#paint0_linear_898_1034)"/>
-<path d="M849.658 611.745C849.658 592.089 865.603 569.743 885.259 561.87C904.914 553.996 920.831 563.541 920.831 583.196C920.831 602.851 904.886 625.169 885.259 633.071C865.575 640.944 849.658 631.4 849.658 611.745Z" fill="url(#paint1_radial_898_1034)"/>
-<path d="M867.537 604.581C867.537 594.782 875.467 583.651 885.295 579.714C895.066 575.806 903.024 580.564 903.024 590.363C903.024 600.163 895.066 611.293 885.295 615.202C875.467 619.138 867.537 614.38 867.537 604.581Z" fill="#C2C2C2"/>
-<path d="M582.59 421.681V685.585L335.68 827.534V844.187L451.233 777.772C455.765 773.807 460.664 770.324 465.819 767.35C469.076 765.481 472.418 763.81 475.845 762.394C477.006 761.912 478.196 761.459 479.385 761.034C480.093 760.779 480.801 760.609 481.481 760.383C488.25 758.202 495.019 757.012 501.561 757.012C513.541 757.012 525.408 760.751 532.517 767.152L805.2 610.107L816.756 603.848C819.56 587.591 827.773 571.589 839.385 558.589C840.461 557.371 841.594 556.21 842.727 555.049C843.208 554.567 843.69 554.086 844.2 553.605C844.851 552.953 845.502 552.33 846.182 551.735C846.805 551.169 847.428 550.574 848.08 550.008C848.108 550.008 848.136 549.951 848.165 549.923C848.901 549.271 849.637 548.648 850.402 548.053C850.969 547.6 851.507 547.147 852.073 546.722C852.441 546.411 852.838 546.128 853.206 545.844C853.574 545.561 853.942 545.278 854.311 545.023C855.273 544.287 856.265 543.579 857.256 542.899C857.568 542.672 857.907 542.474 858.247 542.276C861.023 540.435 863.855 538.764 866.8 537.263C869.944 535.648 873.145 534.232 876.458 533.071C883.907 530.466 891.412 529.134 898.634 529.134C910.614 529.134 921.207 532.788 929.618 539.245L950.86 527.067V491.24L990.312 468.61V189.102L582.618 421.709L582.59 421.681Z" fill="#AAAAAA"/>
-<path d="M437.934 664.173L187.738 520.779L332.35 278.23L582.574 421.681L437.934 664.173Z" fill="#616161"/>
-<path d="M429.403 511.63V446.433L373.58 414.43L216.592 504.323L329.341 568.926L429.403 511.63Z" fill="url(#paint2_linear_898_1034)"/>
-<path d="M258.018 478.273C261.077 478.273 264.108 477.367 266.458 475.781C266.458 475.781 266.458 475.781 266.487 475.781L373.6 414.464L290.39 366.77L279.09 385.717L243.461 464.339C243.829 472.099 250.173 478.301 258.018 478.301V478.273Z" fill="#BFC8C9"/>
-<path d="M388.496 829.574C388.496 796.154 415.572 758.203 449.02 744.778C451.881 743.617 454.684 742.739 457.432 742.003C478.871 736.763 495.581 747.894 497.026 749.197L534.75 769.928L444.092 886.246L404.668 864.24C394.642 857.443 388.524 845.463 388.524 829.574H388.496Z" fill="#211915"/>
-<path d="M427.006 850.896C427.006 817.504 454.11 779.524 487.53 766.128C520.95 752.703 548.054 768.96 548.054 802.38C548.054 835.8 520.95 873.78 487.53 887.176C454.11 900.6 427.006 884.344 427.006 850.924V850.896Z" fill="url(#paint3_linear_898_1034)"/>
-<path d="M451.912 840.893C451.912 821.238 467.857 798.92 487.513 791.018C507.14 783.145 523.085 792.689 523.085 812.345C523.085 832 507.14 854.318 487.513 862.219C467.829 870.093 451.912 860.548 451.912 840.893Z" fill="url(#paint4_radial_898_1034)"/>
-<path d="M469.773 833.761C469.773 823.962 477.704 812.831 487.531 808.895C497.302 804.986 505.261 809.744 505.261 819.515C505.261 829.286 497.302 840.445 487.531 844.382C477.704 848.319 469.773 843.561 469.773 833.761Z" fill="#C2C2C2"/>
-<path d="M740.888 46.1133L990.234 189.082L582.569 421.69L333.223 278.749L740.888 46.1133Z" fill="#E2E2E2"/>
-<path d="M582.585 597.113V421.688L437.945 664.18L582.585 597.113Z" fill="#AAAAAA"/>
-<path d="M187.739 520.781L85.4121 616.368L335.636 759.762L437.935 664.175L187.739 520.781Z" fill="#E2E2E2"/>
-<path d="M740.888 46.1133L333.223 278.749L582.569 421.69L990.234 189.082L740.888 46.1133Z" fill="#F2F2F2"/>
-<path d="M85.4111 616.375L335.635 759.797L437.906 664.21L187.71 520.816L85.3828 616.375H85.4111Z" fill="#F2F2F2"/>
-<path d="M70.9863 702.01L85.4022 693.344L85.4305 700.736L335.655 844.215L334.947 853.023L70.9863 702.01Z" fill="#999999"/>
-<path d="M85.2715 639.825V616.742L335.524 760.136V783.275L85.2715 639.825Z" fill="#E63C3C"/>
-<path d="M258.498 766.928C257.082 771.771 251.163 772.961 245.329 769.619L171.154 726.796C165.319 723.426 159.4 715.382 157.984 708.925L152.518 683.945C151.102 677.459 154.727 674.939 160.533 678.281L255.921 733.367C261.755 736.737 265.352 743.449 263.936 748.264L258.47 766.928H258.498Z" fill="url(#paint5_linear_898_1034)"/>
-<path d="M276.512 749.477C276.399 750.355 276.286 751.233 276.031 752.11L270.366 771.454C269.46 774.513 267.789 777.119 265.58 779.13L335.479 819.205V783.293L276.484 749.477H276.512Z" fill="#63ADDC"/>
-<path d="M532.528 505.542L582.573 421.681L332.349 278.23L282.332 362.12L532.528 505.542Z" fill="#FAFAFA"/>
-<path d="M582.586 580.881V476.883L532.541 505.545L438.258 663.637L582.586 580.881Z" fill="#616161"/>
-<g opacity="0.2" style="mix-blend-mode:multiply">
-<path d="M608.549 462.356V566.042L743.361 489.12V385.434L608.549 462.356Z" fill="#A1A1A1"/>
+<path d="M85.4121 616.367V639.959L141.489 672.105C139.988 674.937 138.969 679.072 140.215 684.793L145.851 710.481L85.4121 675.815V736.565L335.636 880.016V759.789L85.4121 616.367Z" fill="#F2F2F2" id="p-0-1" data-symbol-element="true" data-role="graphic"/>
+<path d="M786.238 600.426C786.238 567.006 813.314 529.055 846.762 515.63C849.623 514.469 852.427 513.591 855.174 512.854C876.613 507.615 893.323 518.745 894.74 520.048L932.464 540.78L841.806 657.098L802.382 635.063C792.356 628.266 786.238 616.286 786.238 600.397V600.426Z" fill="#211915" id="p-0-2" data-symbol-element="true" data-role="graphic"/>
+<path d="M824.74 621.747C824.74 588.327 851.844 550.376 885.264 536.98C918.656 523.555 945.788 539.812 945.788 573.232C945.788 606.652 918.684 644.631 885.264 658.028C851.816 671.452 824.74 655.195 824.74 621.775V621.747Z" fill="url(#paint0_linear_898_1034)" id="p-0-3" data-symbol-element="true" data-role="graphic"/>
+<path d="M849.658 611.745C849.658 592.089 865.603 569.743 885.259 561.87C904.914 553.996 920.831 563.541 920.831 583.196C920.831 602.851 904.886 625.169 885.259 633.071C865.575 640.944 849.658 631.4 849.658 611.745Z" fill="url(#paint1_radial_898_1034)" id="p-0-4" data-symbol-element="true" data-role="graphic"/>
+<path d="M867.537 604.581C867.537 594.782 875.467 583.651 885.295 579.714C895.066 575.806 903.024 580.564 903.024 590.363C903.024 600.163 895.066 611.293 885.295 615.202C875.467 619.138 867.537 614.38 867.537 604.581Z" fill="#C2C2C2" id="p-0-5" data-symbol-element="true" data-role="graphic"/>
+<path d="M582.59 421.681V685.585L335.68 827.534V844.187L451.233 777.772C455.765 773.807 460.664 770.324 465.819 767.35C469.076 765.481 472.418 763.81 475.845 762.394C477.006 761.912 478.196 761.459 479.385 761.034C480.093 760.779 480.801 760.609 481.481 760.383C488.25 758.202 495.019 757.012 501.561 757.012C513.541 757.012 525.408 760.751 532.517 767.152L805.2 610.107L816.756 603.848C819.56 587.591 827.773 571.589 839.385 558.589C840.461 557.371 841.594 556.21 842.727 555.049C843.208 554.567 843.69 554.086 844.2 553.605C844.851 552.953 845.502 552.33 846.182 551.735C846.805 551.169 847.428 550.574 848.08 550.008C848.108 550.008 848.136 549.951 848.165 549.923C848.901 549.271 849.637 548.648 850.402 548.053C850.969 547.6 851.507 547.147 852.073 546.722C852.441 546.411 852.838 546.128 853.206 545.844C853.574 545.561 853.942 545.278 854.311 545.023C855.273 544.287 856.265 543.579 857.256 542.899C857.568 542.672 857.907 542.474 858.247 542.276C861.023 540.435 863.855 538.764 866.8 537.263C869.944 535.648 873.145 534.232 876.458 533.071C883.907 530.466 891.412 529.134 898.634 529.134C910.614 529.134 921.207 532.788 929.618 539.245L950.86 527.067V491.24L990.312 468.61V189.102L582.618 421.709L582.59 421.681Z" fill="#AAAAAA" id="p-0-6" data-symbol-element="true" data-role="graphic"/>
+<path d="M437.934 664.173L187.738 520.779L332.35 278.23L582.574 421.681L437.934 664.173Z" fill="#616161" id="p-0-7" data-symbol-element="true" data-role="graphic"/>
+<path d="M429.403 511.63V446.433L373.58 414.43L216.592 504.323L329.341 568.926L429.403 511.63Z" fill="url(#paint2_linear_898_1034)" id="p-0-8" data-symbol-element="true" data-role="graphic"/>
+<path d="M258.018 478.273C261.077 478.273 264.108 477.367 266.458 475.781C266.458 475.781 266.458 475.781 266.487 475.781L373.6 414.464L290.39 366.77L279.09 385.717L243.461 464.339C243.829 472.099 250.173 478.301 258.018 478.301V478.273Z" fill="#BFC8C9" id="p-0-9" data-symbol-element="true" data-role="graphic"/>
+<path d="M388.496 829.574C388.496 796.154 415.572 758.203 449.02 744.778C451.881 743.617 454.684 742.739 457.432 742.003C478.871 736.763 495.581 747.894 497.026 749.197L534.75 769.928L444.092 886.246L404.668 864.24C394.642 857.443 388.524 845.463 388.524 829.574H388.496Z" fill="#211915" id="p-0-10" data-symbol-element="true" data-role="graphic"/>
+<path d="M427.006 850.896C427.006 817.504 454.11 779.524 487.53 766.128C520.95 752.703 548.054 768.96 548.054 802.38C548.054 835.8 520.95 873.78 487.53 887.176C454.11 900.6 427.006 884.344 427.006 850.924V850.896Z" fill="url(#paint3_linear_898_1034)" id="p-0-11" data-symbol-element="true" data-role="graphic"/>
+<path d="M451.912 840.893C451.912 821.238 467.857 798.92 487.513 791.018C507.14 783.145 523.085 792.689 523.085 812.345C523.085 832 507.14 854.318 487.513 862.219C467.829 870.093 451.912 860.548 451.912 840.893Z" fill="url(#paint4_radial_898_1034)" id="p-0-12" data-symbol-element="true" data-role="graphic"/>
+<path d="M469.773 833.761C469.773 823.962 477.704 812.831 487.531 808.895C497.302 804.986 505.261 809.744 505.261 819.515C505.261 829.286 497.302 840.445 487.531 844.382C477.704 848.319 469.773 843.561 469.773 833.761Z" fill="#C2C2C2" id="p-0-13" data-symbol-element="true" data-role="graphic"/>
+<path d="M740.888 46.1133L990.234 189.082L582.569 421.69L333.223 278.749L740.888 46.1133Z" fill="#E2E2E2" id="p-0-14" data-symbol-element="true" data-role="graphic"/>
+<path d="M582.585 597.113V421.688L437.945 664.18L582.585 597.113Z" fill="#AAAAAA" id="p-0-15" data-symbol-element="true" data-role="graphic"/>
+<path d="M187.739 520.781L85.4121 616.368L335.636 759.762L437.935 664.175L187.739 520.781Z" fill="#E2E2E2" id="p-0-16" data-symbol-element="true" data-role="graphic"/>
+<path d="M740.888 46.1133L333.223 278.749L582.569 421.69L990.234 189.082L740.888 46.1133Z" fill="#F2F2F2" id="p-0-17" data-symbol-element="true" data-role="graphic"/>
+<path d="M85.4111 616.375L335.635 759.797L437.906 664.21L187.71 520.816L85.3828 616.375H85.4111Z" fill="#F2F2F2" id="p-0-18" data-symbol-element="true" data-role="graphic"/>
+<path d="M70.9863 702.01L85.4022 693.344L85.4305 700.736L335.655 844.215L334.947 853.023L70.9863 702.01Z" fill="#999999" id="p-0-19" data-symbol-element="true" data-role="graphic"/>
+<path d="M85.2715 639.825V616.742L335.524 760.136V783.275L85.2715 639.825Z" fill="#E63C3C" id="p-0-20" data-symbol-element="true" data-role="graphic"/>
+<path d="M258.498 766.928C257.082 771.771 251.163 772.961 245.329 769.619L171.154 726.796C165.319 723.426 159.4 715.382 157.984 708.925L152.518 683.945C151.102 677.459 154.727 674.939 160.533 678.281L255.921 733.367C261.755 736.737 265.352 743.449 263.936 748.264L258.47 766.928H258.498Z" fill="url(#paint5_linear_898_1034)" id="p-0-21" data-symbol-element="true" data-role="graphic"/>
+<path d="M276.512 749.477C276.399 750.355 276.286 751.233 276.031 752.11L270.366 771.454C269.46 774.513 267.789 777.119 265.58 779.13L335.479 819.205V783.293L276.484 749.477H276.512Z" fill="#63ADDC" id="p-0-22" data-symbol-element="true" data-role="graphic"/>
+<path d="M532.528 505.542L582.573 421.681L332.349 278.23L282.332 362.12L532.528 505.542Z" fill="#FAFAFA" id="p-0-23" data-symbol-element="true" data-role="graphic"/>
+<path d="M582.586 580.881V476.883L532.541 505.545L438.258 663.637L582.586 580.881Z" fill="#616161" id="p-0-24" data-symbol-element="true" data-role="graphic"/>
+<g opacity="0.2" style="mix-blend-mode:multiply" id="p-0-25" data-symbol-element="true" data-role="graphic">
+<path d="M608.549 462.356V566.042L743.361 489.12V385.434L608.549 462.356Z" fill="#A1A1A1" id="p-0-25-0" data-symbol-element="true" data-role="graphic"/>
 </g>
-<g opacity="0.2" style="mix-blend-mode:multiply">
-<path d="M764.625 373.425V477.084L969.421 361.275V257.617L764.625 373.425Z" fill="#A1A1A1"/>
+<g opacity="0.2" style="mix-blend-mode:multiply" id="p-0-26" data-symbol-element="true" data-role="graphic">
+<path d="M764.625 373.425V477.084L969.421 361.275V257.617L764.625 373.425Z" fill="#A1A1A1" id="p-0-26-0" data-symbol-element="true" data-role="graphic"/>
 </g>
-<path d="M664.774 335.445L990.249 149.71L741.555 0L416.051 185.735L664.774 335.445Z" fill="url(#paint6_linear_898_1034)"/>
-<path d="M664.768 335.442L990.243 149.707V189.074L664.768 374.781V335.442Z" fill="#AAAAAA"/>
-<path d="M664.767 335.441L416.242 185.93V225.269L664.767 374.78V335.441Z" fill="#FAFAFA"/>
-<path d="M671.418 301.153L470.247 180.049L465.744 182.626L671.418 306.421L940.561 152.831L936.058 150.141L671.418 301.153Z" fill="#D4D4D4"/>
-<path d="M671.432 301.153V306.421L940.575 152.831L936.072 150.141L671.432 301.153Z" fill="#BABABA"/>
-<path d="M734.887 23.7656L465.744 177.355L671.418 301.15L940.561 147.561L734.887 23.7656Z" fill="url(#paint7_linear_898_1034)"/>
-<path d="M585.713 350.683L613.553 333.293L404.141 212.727L376.301 230.116L585.713 350.683Z" fill="url(#paint8_linear_898_1034)"/>
-<rect x="581.195" y="333.203" width="42.8227" height="64.574" fill="url(#pattern0_898_1034)"/>
-<path d="M585.713 350.682L376.471 230.285L372.053 277.215L581.295 397.611L585.713 350.682Z" fill="url(#paint9_linear_898_1034)"/>
-<path d="M529.303 318.054L557.143 300.664L465.409 247.73L437.568 265.12L529.303 318.054Z" fill="#F2F2F2"/>
-<path d="M529.303 318.052L437.71 265.316L433.32 312.217L524.885 364.981L529.303 318.052Z" fill="#FAFAFA"/>
-<path d="M581.505 423.472L547.207 482.127L990.19 232.271V189.137L581.505 423.472Z" fill="#AB2D2D"/>
-<path d="M547.196 482.12L582.57 421.681L332.346 278.23L297 338.698L547.196 482.12Z" fill="#E63C3C"/>
-<path d="M85.4111 616.375L335.635 759.797L437.906 664.21L187.71 520.816L85.3828 616.375H85.4111Z" fill="#F2F2F2"/>
-<path d="M258.498 766.928C257.082 771.771 251.163 772.961 245.329 769.619L171.154 726.796C165.319 723.426 159.4 715.382 157.984 708.925L152.518 683.945C151.102 677.459 154.727 674.939 160.533 678.281L255.921 733.367C261.755 736.737 265.352 743.449 263.936 748.264L258.47 766.928H258.498Z" stroke-width="1.86" stroke-miterlimit="10" stroke="#404040"/>
-<path d="M153.734 682.469L262.745 745.428" stroke-width="0.93" stroke-miterlimit="10" stroke="#404040"/>
-<path d="M153.734 688.805L262.745 751.764" stroke-width="0.93" stroke-miterlimit="10" stroke="#404040"/>
-<path d="M153.734 695.16L262.745 758.12" stroke-width="0.93" stroke-miterlimit="10" stroke="#404040"/>
-<path d="M156.039 702.836L258.083 761.774" stroke-width="0.93" stroke-miterlimit="10" stroke="#404040"/>
-<path d="M157.299 709.918L257.19 767.61" stroke-width="0.93" stroke-miterlimit="10" stroke="#404040"/>
-<path d="M525.464 440.068L519.912 446.242L514.305 443.013L536.141 419.109L542.966 423.046L535.32 455.135L529.91 452.019L532.034 443.891L525.435 440.096L525.464 440.068ZM533.762 438.708L535.518 431.968C535.999 430.155 536.764 427.804 537.302 425.963L537.245 425.907C536.028 427.379 534.527 429.22 533.252 430.636L528.721 435.763L533.818 438.68L533.762 438.708Z" fill="white"/>
-<path d="M489.664 428.852L484.566 425.935L500.512 398.633L507.309 402.541L504.873 413.275C503.995 416.815 502.834 420.979 501.786 424.604L501.899 424.661C504.137 421.687 506.686 418.6 509.093 415.768L516.259 407.696L523.197 411.689L509.971 440.578L505.156 437.802L510.339 426.926C512.01 423.329 514.163 418.94 516.004 415.088H515.947C513.483 418.401 510.594 421.942 508.13 424.802L500.002 434.233L495.924 431.911L498.869 419.336C499.69 415.541 500.823 411.009 501.984 407.016L501.871 406.959C499.747 411.038 497.51 415.059 495.612 418.345L489.664 428.881V428.852Z" fill="white"/>
-<path d="M478.898 422.51C477.623 422.056 475.612 421.15 473.035 419.706C468.447 417.044 466.153 414.551 465.303 411.974C464.595 409.736 464.708 407.159 466.04 404.639C467.937 401.013 471.138 399.739 474.225 400.362L474.281 400.277C472.299 397.615 472.327 394.613 473.63 392.12C474.961 389.6 477.142 388.325 479.294 388.212C481.588 387.957 483.741 388.722 486.913 390.534C489.518 392.035 492.152 393.876 493.342 394.981L478.926 422.51H478.898ZM480.172 407.272L478.388 406.253C475.782 404.752 473.12 404.667 471.647 407.499C470.09 410.444 471.619 412.739 473.97 414.098C474.876 414.608 475.471 414.976 476.037 415.174L480.172 407.272ZM485.95 396.199C485.553 395.859 484.959 395.406 483.797 394.754C481.447 393.395 479.521 393.763 478.416 395.859C477.312 397.955 478.076 400.164 480.795 401.721L482.495 402.713L485.922 396.17L485.95 396.199Z" fill="white"/>
-<path d="M471.203 381.754L462.989 397.387C458.316 406.337 452.85 408.263 447.044 404.921C441.04 401.466 439.595 395.291 444.127 386.625L452.369 370.906L457.551 373.908L449.112 390.052C446.506 395.008 446.789 398.209 449.536 399.766C452.199 401.296 454.974 399.71 457.523 394.895L465.963 378.751L471.203 381.754Z" fill="white"/>
-<path d="M431.421 395.377L417.033 387.107L419.837 381.782L428.985 387.05L440.88 364.336L446.12 367.338L431.421 395.377Z" fill="white"/>
-<path d="M403.838 370.143L398.287 376.317L392.68 373.088L414.516 349.156L421.37 353.093L413.723 385.182L408.313 382.095L410.466 373.966L403.867 370.171L403.838 370.143ZM412.165 368.755L413.921 362.014C414.403 360.173 415.167 357.851 415.677 355.982H415.62C414.403 357.426 412.901 359.267 411.627 360.683L407.067 365.81L412.165 368.727V368.755Z" fill="white"/>
-<path d="M383.073 367.596L387.491 359.156C389.899 354.568 392.023 350.659 394.119 347.034L394.034 346.921C391.173 349.555 387.775 352.302 384.857 354.539L374.265 362.526L368.799 359.382L383.498 331.344L388.284 334.091L383.979 342.276C381.799 346.496 379.703 350.206 377.409 353.718L377.522 353.775C380.213 351.226 383.385 348.507 386.302 346.354L396.469 338.821L402.559 342.304L387.888 370.343L383.101 367.596H383.073Z" fill="white"/>
-<path d="M349.436 340.771C350.2 341.847 351.73 343.292 353.288 344.198C357.932 346.86 362.52 344.906 365.466 339.298C368.723 333.067 367.109 328.168 362.974 325.789C361.133 324.713 359.377 324.401 358.046 324.316L359.632 318.68C360.878 318.623 363.257 319.133 365.976 320.691C372.943 324.713 375.775 333.266 370.734 342.81C366.542 350.797 359.292 354.479 351.333 349.891C348.529 348.276 346.689 346.407 346.037 345.274L349.407 340.771H349.436Z" fill="white"/>
-<path d="M335.704 318.2L344.2 323.071L347.259 317.237L338.253 312.082L340.972 306.871L355.189 315.056L340.49 343.095L325.791 334.627L328.51 329.415L337.998 334.881L341.481 328.226L333.013 323.354L335.704 318.2Z" fill="white"/>
-<path d="M483.111 515.883C490.532 503.45 486.312 487.363 473.737 480.17L424.343 451.848C411.768 444.654 378.32 448.307 378.32 462.808L401.488 477.621C401.488 492.121 391.207 509.851 378.632 517.045L324.282 548.17C311.707 555.364 306.071 563.917 311.764 567.174C317.456 570.431 322.13 573.094 322.186 573.065C322.214 573.065 325.556 574.793 329.606 576.889H339.378C343.258 575.076 356.711 579.466 369.285 586.66L399.816 604.163C412.391 611.385 428.733 607.08 436.154 594.647L483.111 515.883Z" fill="#595959"/>
-<path d="M571.009 572.702C578.429 560.269 574.209 544.182 561.634 536.96L512.241 508.638C499.666 501.444 465.679 505.097 465.679 519.57L489.385 534.382C489.385 548.883 479.104 566.613 466.529 573.806L412.151 604.932C399.576 612.126 393.94 620.679 399.633 623.936C405.326 627.193 409.999 629.855 410.055 629.827C410.084 629.827 413.426 631.526 417.476 633.651H427.247C431.127 631.838 444.58 636.228 457.155 643.422L487.686 660.925C500.261 668.118 516.602 663.842 524.023 651.408L570.98 572.645L571.009 572.702Z" fill="#595959"/>
-<path d="M457.635 519.541C465.055 507.108 460.835 491.021 448.26 483.799L398.867 455.477C386.292 448.283 376.011 454.231 376.011 468.732V481.25C376.011 495.751 365.73 513.48 353.155 520.674L298.805 551.8C286.23 558.994 280.594 567.547 286.287 570.804C291.98 574.061 296.653 576.723 296.71 576.695C296.738 576.695 300.08 578.394 304.13 580.518H313.901C317.781 578.706 331.234 583.095 343.809 590.289L374.34 607.792C386.915 614.986 403.257 610.709 410.677 598.276L457.635 519.513V519.541Z" fill="url(#paint10_linear_898_1034)"/>
-<path d="M545.514 576.318C552.934 563.885 548.714 547.798 536.139 540.604L486.746 512.282C474.171 505.088 463.89 511.036 463.89 525.509V538.027C463.89 552.528 453.609 570.257 441.034 577.451L386.684 608.577C374.109 615.771 368.473 624.324 374.166 627.581C379.859 630.838 384.532 633.5 384.589 633.472C384.617 633.472 387.987 635.171 392.009 637.295H401.78C405.66 635.483 419.113 639.872 431.688 647.066L462.219 664.569C474.794 671.763 491.136 667.486 498.556 655.053L545.514 576.29V576.318Z" fill="url(#paint11_linear_898_1034)"/>
-<path d="M459.495 621.044C459.495 602.691 444.626 581.818 426.217 574.426C407.892 567.091 392.967 575.984 392.967 594.365C392.967 612.746 407.892 633.619 426.217 640.954C444.626 648.346 459.495 639.397 459.495 621.016V621.044Z" stroke-width="5.21" stroke-miterlimit="10" stroke="#444748"/>
-<path d="M441.736 613.935C441.736 605.382 434.797 595.639 426.216 592.184C417.662 588.757 410.695 592.92 410.695 601.502C410.695 610.084 417.662 619.798 426.216 623.225C434.797 626.68 441.736 622.489 441.736 613.935Z" fill="#444748"/>
-<path d="M374.354 581.283C371.465 583.294 367.302 584.596 362.629 584.596C357.559 584.596 353.085 583.067 350.196 580.745L350.054 580.801L216.63 504.332L187.77 520.815L437.965 664.209L478.579 641.042L374.383 581.311L374.354 581.283Z" fill="#8D9394"/>
-<path d="M478.561 641.014L437.947 664.181L532.542 505.522L552.169 494.363L478.561 641.014Z" fill="#AAAAAA"/>
-<path d="M516.651 619.175C514.3 620.761 511.269 621.667 508.211 621.667C500.139 621.667 493.568 615.125 493.568 607.053C493.568 606.118 493.313 605.495 492.86 605.07L478.529 641.039L516.679 619.203C516.679 619.203 516.679 619.175 516.622 619.203L516.651 619.175Z" fill="#AAAAAA"/>
-<path d="M516.236 496.32L532.578 505.525L437.926 664.184L421.98 654.923L433.338 653.875L520.286 508.046L520.088 501.305L516.207 496.32H516.236Z" fill="#FAFAFA"/>
-<path d="M228.344 497.617L187.73 520.784L282.326 362.125L288.103 365.722L228.344 497.617Z" fill="url(#paint12_linear_898_1034)"/>
-<path d="M266.456 475.75C264.106 477.336 261.075 478.242 258.016 478.242C249.945 478.242 243.374 471.7 243.374 463.6C243.374 462.665 243.119 462.042 242.694 461.617L228.363 497.586L266.513 475.75C266.513 475.75 266.513 475.75 266.456 475.75Z" fill="url(#paint13_linear_898_1034)"/>
-<path d="M282.33 362.125L297.312 370.735L286.918 372.434L199.346 519.312L202.603 529.366L187.734 520.841L282.358 362.182L282.33 362.125Z" fill="#FAFAFA"/>
-<path d="M299.547 371.975C294.534 369.086 287.992 370.814 285.018 375.798L201.185 516.303C198.211 521.288 199.911 527.717 204.924 530.606L420.822 654.401C425.835 657.29 432.377 655.562 435.351 650.606L519.155 510.044C522.129 505.059 520.43 498.63 515.417 495.77L299.547 372.003V371.975Z" stroke-width="0.93" stroke-miterlimit="10" stroke="#808080"/>
-<path d="M582.59 581.418V738.038L532.489 767.153C524.105 760.724 513.513 757.014 501.533 757.014C494.311 757.014 486.834 758.373 479.357 761.036C449.251 771.628 424.95 801.309 419.682 831.84L335.68 879.988V759.761L437.95 664.175L582.59 581.418Z" fill="#AAAAAA"/>
-<path d="M364.446 766.703L335.529 783.3V819.212L364.446 802.615V766.703Z" fill="#63ADDC"/>
-<path d="M391.009 751.492L364.443 766.701V802.613L380.927 793.154L391.009 751.492Z" fill="#CCAA00"/>
-<path d="M335.641 760.186V783.269L990.188 407.947V384.836L335.641 760.186Z" fill="#AB2D2D"/>
-<path d="M335.641 760.193L990.188 384.871V362.809L396.759 703.096L335.641 760.193Z" fill="#AB2D2D"/>
-<path d="M697.798 326.629L675.99 339.091V359.85L697.798 347.389V326.629Z" fill="#AB2D2D"/>
-<path d="M981.971 164.578L960.135 177.04V197.8L981.971 185.338V164.578Z" fill="#AB2D2D"/>
-<path d="M795.933 426.894C797.321 426.243 798.595 425.506 800.776 424.09C804.175 421.91 807.63 418.964 810.207 415.707C813.294 411.77 815.362 407.494 816.24 403.387L816.013 403.444C813.889 406.899 810.774 409.929 806.44 412.422C798.34 417.095 791.486 415.367 791.486 406.106C791.486 396.845 798.992 384.553 809.527 378.464C821.819 371.355 827.625 377.444 827.625 388.631C827.625 398.572 824.453 407.692 819.242 415.481C814.682 422.249 808.423 428.14 800.974 432.729C799.077 433.975 797.151 435.023 795.905 435.674V426.923L795.933 426.894ZM802.702 398.969C802.702 403.104 804.911 405.341 809.471 402.707C812.501 400.98 814.625 398.261 815.645 395.967C816.013 395.089 816.24 394.211 816.24 392.823C816.24 387.753 814.314 383.845 809.244 386.79C805.421 389 802.617 394.013 802.702 398.969Z" fill="#3A5E82"/>
-<path d="M843.863 369.398L843.721 369.483L834.573 379.113L832.732 371.777L845.392 358.579L854.682 353.227V401.091L843.863 407.35V369.427V369.398Z" fill="#3A5E82"/>
-<path d="M881.005 347.934L880.863 348.018L871.743 357.648L869.902 350.313L882.562 337.115L891.852 331.762V379.626L881.033 385.885V347.962L881.005 347.934Z" fill="#3A5E82"/>
-<path d="M709.456 448.14L699.374 436.5L683.372 454.994V436.5L663.235 448.14V466.606H647.205L637.15 489.887H653.152L637.15 508.353L647.205 519.993L663.235 501.499V519.993L683.372 508.353V489.887H699.374L709.456 466.635L693.454 466.606L709.456 448.14Z" fill="#3A5E82"/>
-<path d="M912.455 321.223V363.62L969.439 331.475V288.539L912.455 321.223Z" fill="#AB2D2D"/>
-<path d="M145.852 710.49L141.179 689.022L101.953 666.562L85.2715 675.739L145.852 710.49Z" fill="#73C9FF"/>
-<path d="M293.176 776.133C293.063 777.011 266.355 779.305 266.355 779.305L335.518 819.182V800.405L293.176 776.133Z" fill="#73C9FF"/>
-<path d="M364.446 766.703L335.529 783.3V819.212L364.446 802.615V766.703Z" fill="#63ADDC"/>
-<path d="M335.529 819.218L364.446 802.621V783.844L335.529 800.412V819.218Z" fill="#73C9FF"/>
-<path d="M293.195 776.135V758.66L335.537 783.3L364.453 766.704V783.838L335.537 800.407L293.195 776.135Z" fill="#E0F3FF"/>
-<path d="M141.182 689.013L140.247 684.765C139.001 679.044 140.021 674.909 141.522 672.076L102.126 649.504L101.984 666.525L141.21 689.013H141.182Z" fill="#E0F3FF"/>
-<path d="M291.58 371.238L366.916 414.429L265.269 472.63L265.071 472.687L264.589 472.998C262.805 474.216 260.397 474.924 258.018 474.924C252.241 474.924 247.483 470.563 246.831 464.898L282.007 387.239L291.552 371.266M290.39 366.734L279.09 385.682L243.461 464.303C243.829 472.064 250.173 478.266 258.018 478.266C261.077 478.266 264.108 477.36 266.458 475.774L373.572 414.457L290.362 366.763L290.39 366.734Z" fill="#A7AFAF"/>
-<path d="M85.4121 684.117V700.799L335.636 844.221V827.539L85.4121 684.117Z" fill="#F2F2F2"/>
-<path d="M581.307 397.615H627.415L658.824 378.554L618.89 355.84L623.336 374.532L581.307 397.615Z" fill="#D8D8D8"/>
-<g style="mix-blend-mode:color-dodge">
-<rect x="386.107" y="164.07" width="379.287" height="379.287" fill="url(#pattern1_898_1034)"/>
+<path d="M664.774 335.445L990.249 149.71L741.555 0L416.051 185.735L664.774 335.445Z" fill="url(#paint6_linear_898_1034)" id="p-0-27" data-symbol-element="true" data-role="graphic"/>
+<path d="M664.768 335.442L990.243 149.707V189.074L664.768 374.781V335.442Z" fill="#AAAAAA" id="p-0-28" data-symbol-element="true" data-role="graphic"/>
+<path d="M664.767 335.441L416.242 185.93V225.269L664.767 374.78V335.441Z" fill="#FAFAFA" id="p-0-29" data-symbol-element="true" data-role="graphic"/>
+<path d="M671.418 301.153L470.247 180.049L465.744 182.626L671.418 306.421L940.561 152.831L936.058 150.141L671.418 301.153Z" fill="#D4D4D4" id="p-0-30" data-symbol-element="true" data-role="graphic"/>
+<path d="M671.432 301.153V306.421L940.575 152.831L936.072 150.141L671.432 301.153Z" fill="#BABABA" id="p-0-31" data-symbol-element="true" data-role="graphic"/>
+<path d="M734.887 23.7656L465.744 177.355L671.418 301.15L940.561 147.561L734.887 23.7656Z" fill="url(#paint7_linear_898_1034)" id="p-0-32" data-symbol-element="true" data-role="graphic"/>
+<path d="M585.713 350.683L613.553 333.293L404.141 212.727L376.301 230.116L585.713 350.683Z" fill="url(#paint8_linear_898_1034)" id="p-0-33" data-symbol-element="true" data-role="graphic"/>
+<rect x="581.195" y="333.203" width="42.8227" height="64.574" fill="url(#pattern0_898_1034)" id="p-0-34" data-symbol-element="true" data-role="graphic"/>
+<path d="M585.713 350.682L376.471 230.285L372.053 277.215L581.295 397.611L585.713 350.682Z" fill="url(#paint9_linear_898_1034)" id="p-0-35" data-symbol-element="true" data-role="graphic"/>
+<path d="M529.303 318.054L557.143 300.664L465.409 247.73L437.568 265.12L529.303 318.054Z" fill="#F2F2F2" id="p-0-36" data-symbol-element="true" data-role="graphic"/>
+<path d="M529.303 318.052L437.71 265.316L433.32 312.217L524.885 364.981L529.303 318.052Z" fill="#FAFAFA" id="p-0-37" data-symbol-element="true" data-role="graphic"/>
+<path d="M581.505 423.472L547.207 482.127L990.19 232.271V189.137L581.505 423.472Z" fill="#AB2D2D" id="p-0-38" data-symbol-element="true" data-role="graphic"/>
+<path d="M547.196 482.12L582.57 421.681L332.346 278.23L297 338.698L547.196 482.12Z" fill="#E63C3C" id="p-0-39" data-symbol-element="true" data-role="graphic"/>
+<path d="M85.4111 616.375L335.635 759.797L437.906 664.21L187.71 520.816L85.3828 616.375H85.4111Z" fill="#F2F2F2" id="p-0-40" data-symbol-element="true" data-role="graphic"/>
+<path d="M258.498 766.928C257.082 771.771 251.163 772.961 245.329 769.619L171.154 726.796C165.319 723.426 159.4 715.382 157.984 708.925L152.518 683.945C151.102 677.459 154.727 674.939 160.533 678.281L255.921 733.367C261.755 736.737 265.352 743.449 263.936 748.264L258.47 766.928H258.498Z" stroke-width="1.86" stroke-miterlimit="10" stroke="#404040" id="p-0-41" data-symbol-element="true" data-role="graphic"/>
+<path d="M153.734 682.469L262.745 745.428" stroke-width="0.93" stroke-miterlimit="10" stroke="#404040" id="p-0-42" data-symbol-element="true" data-role="graphic"/>
+<path d="M153.734 688.805L262.745 751.764" stroke-width="0.93" stroke-miterlimit="10" stroke="#404040" id="p-0-43" data-symbol-element="true" data-role="graphic"/>
+<path d="M153.734 695.16L262.745 758.12" stroke-width="0.93" stroke-miterlimit="10" stroke="#404040" id="p-0-44" data-symbol-element="true" data-role="graphic"/>
+<path d="M156.039 702.836L258.083 761.774" stroke-width="0.93" stroke-miterlimit="10" stroke="#404040" id="p-0-45" data-symbol-element="true" data-role="graphic"/>
+<path d="M157.299 709.918L257.19 767.61" stroke-width="0.93" stroke-miterlimit="10" stroke="#404040" id="p-0-46" data-symbol-element="true" data-role="graphic"/>
+<path d="M525.464 440.068L519.912 446.242L514.305 443.013L536.141 419.109L542.966 423.046L535.32 455.135L529.91 452.019L532.034 443.891L525.435 440.096L525.464 440.068ZM533.762 438.708L535.518 431.968C535.999 430.155 536.764 427.804 537.302 425.963L537.245 425.907C536.028 427.379 534.527 429.22 533.252 430.636L528.721 435.763L533.818 438.68L533.762 438.708Z" fill="white" id="p-0-47" data-symbol-element="true" data-role="graphic"/>
+<path d="M489.664 428.852L484.566 425.935L500.512 398.633L507.309 402.541L504.873 413.275C503.995 416.815 502.834 420.979 501.786 424.604L501.899 424.661C504.137 421.687 506.686 418.6 509.093 415.768L516.259 407.696L523.197 411.689L509.971 440.578L505.156 437.802L510.339 426.926C512.01 423.329 514.163 418.94 516.004 415.088H515.947C513.483 418.401 510.594 421.942 508.13 424.802L500.002 434.233L495.924 431.911L498.869 419.336C499.69 415.541 500.823 411.009 501.984 407.016L501.871 406.959C499.747 411.038 497.51 415.059 495.612 418.345L489.664 428.881V428.852Z" fill="white" id="p-0-48" data-symbol-element="true" data-role="graphic"/>
+<path d="M478.898 422.51C477.623 422.056 475.612 421.15 473.035 419.706C468.447 417.044 466.153 414.551 465.303 411.974C464.595 409.736 464.708 407.159 466.04 404.639C467.937 401.013 471.138 399.739 474.225 400.362L474.281 400.277C472.299 397.615 472.327 394.613 473.63 392.12C474.961 389.6 477.142 388.325 479.294 388.212C481.588 387.957 483.741 388.722 486.913 390.534C489.518 392.035 492.152 393.876 493.342 394.981L478.926 422.51H478.898ZM480.172 407.272L478.388 406.253C475.782 404.752 473.12 404.667 471.647 407.499C470.09 410.444 471.619 412.739 473.97 414.098C474.876 414.608 475.471 414.976 476.037 415.174L480.172 407.272ZM485.95 396.199C485.553 395.859 484.959 395.406 483.797 394.754C481.447 393.395 479.521 393.763 478.416 395.859C477.312 397.955 478.076 400.164 480.795 401.721L482.495 402.713L485.922 396.17L485.95 396.199Z" fill="white" id="p-0-49" data-symbol-element="true" data-role="graphic"/>
+<path d="M471.203 381.754L462.989 397.387C458.316 406.337 452.85 408.263 447.044 404.921C441.04 401.466 439.595 395.291 444.127 386.625L452.369 370.906L457.551 373.908L449.112 390.052C446.506 395.008 446.789 398.209 449.536 399.766C452.199 401.296 454.974 399.71 457.523 394.895L465.963 378.751L471.203 381.754Z" fill="white" id="p-0-50" data-symbol-element="true" data-role="graphic"/>
+<path d="M431.421 395.377L417.033 387.107L419.837 381.782L428.985 387.05L440.88 364.336L446.12 367.338L431.421 395.377Z" fill="white" id="p-0-51" data-symbol-element="true" data-role="graphic"/>
+<path d="M403.838 370.143L398.287 376.317L392.68 373.088L414.516 349.156L421.37 353.093L413.723 385.182L408.313 382.095L410.466 373.966L403.867 370.171L403.838 370.143ZM412.165 368.755L413.921 362.014C414.403 360.173 415.167 357.851 415.677 355.982H415.62C414.403 357.426 412.901 359.267 411.627 360.683L407.067 365.81L412.165 368.727V368.755Z" fill="white" id="p-0-52" data-symbol-element="true" data-role="graphic"/>
+<path d="M383.073 367.596L387.491 359.156C389.899 354.568 392.023 350.659 394.119 347.034L394.034 346.921C391.173 349.555 387.775 352.302 384.857 354.539L374.265 362.526L368.799 359.382L383.498 331.344L388.284 334.091L383.979 342.276C381.799 346.496 379.703 350.206 377.409 353.718L377.522 353.775C380.213 351.226 383.385 348.507 386.302 346.354L396.469 338.821L402.559 342.304L387.888 370.343L383.101 367.596H383.073Z" fill="white" id="p-0-53" data-symbol-element="true" data-role="graphic"/>
+<path d="M349.436 340.771C350.2 341.847 351.73 343.292 353.288 344.198C357.932 346.86 362.52 344.906 365.466 339.298C368.723 333.067 367.109 328.168 362.974 325.789C361.133 324.713 359.377 324.401 358.046 324.316L359.632 318.68C360.878 318.623 363.257 319.133 365.976 320.691C372.943 324.713 375.775 333.266 370.734 342.81C366.542 350.797 359.292 354.479 351.333 349.891C348.529 348.276 346.689 346.407 346.037 345.274L349.407 340.771H349.436Z" fill="white" id="p-0-54" data-symbol-element="true" data-role="graphic"/>
+<path d="M335.704 318.2L344.2 323.071L347.259 317.237L338.253 312.082L340.972 306.871L355.189 315.056L340.49 343.095L325.791 334.627L328.51 329.415L337.998 334.881L341.481 328.226L333.013 323.354L335.704 318.2Z" fill="white" id="p-0-55" data-symbol-element="true" data-role="graphic"/>
+<path d="M483.111 515.883C490.532 503.45 486.312 487.363 473.737 480.17L424.343 451.848C411.768 444.654 378.32 448.307 378.32 462.808L401.488 477.621C401.488 492.121 391.207 509.851 378.632 517.045L324.282 548.17C311.707 555.364 306.071 563.917 311.764 567.174C317.456 570.431 322.13 573.094 322.186 573.065C322.214 573.065 325.556 574.793 329.606 576.889H339.378C343.258 575.076 356.711 579.466 369.285 586.66L399.816 604.163C412.391 611.385 428.733 607.08 436.154 594.647L483.111 515.883Z" fill="#595959" id="p-0-56" data-symbol-element="true" data-role="graphic"/>
+<path d="M571.009 572.702C578.429 560.269 574.209 544.182 561.634 536.96L512.241 508.638C499.666 501.444 465.679 505.097 465.679 519.57L489.385 534.382C489.385 548.883 479.104 566.613 466.529 573.806L412.151 604.932C399.576 612.126 393.94 620.679 399.633 623.936C405.326 627.193 409.999 629.855 410.055 629.827C410.084 629.827 413.426 631.526 417.476 633.651H427.247C431.127 631.838 444.58 636.228 457.155 643.422L487.686 660.925C500.261 668.118 516.602 663.842 524.023 651.408L570.98 572.645L571.009 572.702Z" fill="#595959" id="p-0-57" data-symbol-element="true" data-role="graphic"/>
+<path d="M457.635 519.541C465.055 507.108 460.835 491.021 448.26 483.799L398.867 455.477C386.292 448.283 376.011 454.231 376.011 468.732V481.25C376.011 495.751 365.73 513.48 353.155 520.674L298.805 551.8C286.23 558.994 280.594 567.547 286.287 570.804C291.98 574.061 296.653 576.723 296.71 576.695C296.738 576.695 300.08 578.394 304.13 580.518H313.901C317.781 578.706 331.234 583.095 343.809 590.289L374.34 607.792C386.915 614.986 403.257 610.709 410.677 598.276L457.635 519.513V519.541Z" fill="url(#paint10_linear_898_1034)" id="p-0-58" data-symbol-element="true" data-role="graphic"/>
+<path d="M545.514 576.318C552.934 563.885 548.714 547.798 536.139 540.604L486.746 512.282C474.171 505.088 463.89 511.036 463.89 525.509V538.027C463.89 552.528 453.609 570.257 441.034 577.451L386.684 608.577C374.109 615.771 368.473 624.324 374.166 627.581C379.859 630.838 384.532 633.5 384.589 633.472C384.617 633.472 387.987 635.171 392.009 637.295H401.78C405.66 635.483 419.113 639.872 431.688 647.066L462.219 664.569C474.794 671.763 491.136 667.486 498.556 655.053L545.514 576.29V576.318Z" fill="url(#paint11_linear_898_1034)" id="p-0-59" data-symbol-element="true" data-role="graphic"/>
+<path d="M459.495 621.044C459.495 602.691 444.626 581.818 426.217 574.426C407.892 567.091 392.967 575.984 392.967 594.365C392.967 612.746 407.892 633.619 426.217 640.954C444.626 648.346 459.495 639.397 459.495 621.016V621.044Z" stroke-width="5.21" stroke-miterlimit="10" stroke="#444748" id="p-0-60" data-symbol-element="true" data-role="graphic"/>
+<path d="M441.736 613.935C441.736 605.382 434.797 595.639 426.216 592.184C417.662 588.757 410.695 592.92 410.695 601.502C410.695 610.084 417.662 619.798 426.216 623.225C434.797 626.68 441.736 622.489 441.736 613.935Z" fill="#444748" id="p-0-61" data-symbol-element="true" data-role="graphic"/>
+<path d="M374.354 581.283C371.465 583.294 367.302 584.596 362.629 584.596C357.559 584.596 353.085 583.067 350.196 580.745L350.054 580.801L216.63 504.332L187.77 520.815L437.965 664.209L478.579 641.042L374.383 581.311L374.354 581.283Z" fill="#8D9394" id="p-0-62" data-symbol-element="true" data-role="graphic"/>
+<path d="M478.561 641.014L437.947 664.181L532.542 505.522L552.169 494.363L478.561 641.014Z" fill="#AAAAAA" id="p-0-63" data-symbol-element="true" data-role="graphic"/>
+<path d="M516.651 619.175C514.3 620.761 511.269 621.667 508.211 621.667C500.139 621.667 493.568 615.125 493.568 607.053C493.568 606.118 493.313 605.495 492.86 605.07L478.529 641.039L516.679 619.203C516.679 619.203 516.679 619.175 516.622 619.203L516.651 619.175Z" fill="#AAAAAA" id="p-0-64" data-symbol-element="true" data-role="graphic"/>
+<path d="M516.236 496.32L532.578 505.525L437.926 664.184L421.98 654.923L433.338 653.875L520.286 508.046L520.088 501.305L516.207 496.32H516.236Z" fill="#FAFAFA" id="p-0-65" data-symbol-element="true" data-role="graphic"/>
+<path d="M228.344 497.617L187.73 520.784L282.326 362.125L288.103 365.722L228.344 497.617Z" fill="url(#paint12_linear_898_1034)" id="p-0-66" data-symbol-element="true" data-role="graphic"/>
+<path d="M266.456 475.75C264.106 477.336 261.075 478.242 258.016 478.242C249.945 478.242 243.374 471.7 243.374 463.6C243.374 462.665 243.119 462.042 242.694 461.617L228.363 497.586L266.513 475.75C266.513 475.75 266.513 475.75 266.456 475.75Z" fill="url(#paint13_linear_898_1034)" id="p-0-67" data-symbol-element="true" data-role="graphic"/>
+<path d="M282.33 362.125L297.312 370.735L286.918 372.434L199.346 519.312L202.603 529.366L187.734 520.841L282.358 362.182L282.33 362.125Z" fill="#FAFAFA" id="p-0-68" data-symbol-element="true" data-role="graphic"/>
+<path d="M299.547 371.975C294.534 369.086 287.992 370.814 285.018 375.798L201.185 516.303C198.211 521.288 199.911 527.717 204.924 530.606L420.822 654.401C425.835 657.29 432.377 655.562 435.351 650.606L519.155 510.044C522.129 505.059 520.43 498.63 515.417 495.77L299.547 372.003V371.975Z" stroke-width="0.93" stroke-miterlimit="10" stroke="#808080" id="p-0-69" data-symbol-element="true" data-role="graphic"/>
+<path d="M582.59 581.418V738.038L532.489 767.153C524.105 760.724 513.513 757.014 501.533 757.014C494.311 757.014 486.834 758.373 479.357 761.036C449.251 771.628 424.95 801.309 419.682 831.84L335.68 879.988V759.761L437.95 664.175L582.59 581.418Z" fill="#AAAAAA" id="p-0-70" data-symbol-element="true" data-role="graphic"/>
+<path d="M364.446 766.703L335.529 783.3V819.212L364.446 802.615V766.703Z" fill="#63ADDC" id="p-0-71" data-symbol-element="true" data-role="graphic"/>
+<path d="M391.009 751.492L364.443 766.701V802.613L380.927 793.154L391.009 751.492Z" fill="#CCAA00" id="p-0-72" data-symbol-element="true" data-role="graphic"/>
+<path d="M335.641 760.186V783.269L990.188 407.947V384.836L335.641 760.186Z" fill="#AB2D2D" id="p-0-73" data-symbol-element="true" data-role="graphic"/>
+<path d="M335.641 760.193L990.188 384.871V362.809L396.759 703.096L335.641 760.193Z" fill="#AB2D2D" id="p-0-74" data-symbol-element="true" data-role="graphic"/>
+<path d="M697.798 326.629L675.99 339.091V359.85L697.798 347.389V326.629Z" fill="#AB2D2D" id="p-0-75" data-symbol-element="true" data-role="graphic"/>
+<path d="M981.971 164.578L960.135 177.04V197.8L981.971 185.338V164.578Z" fill="#AB2D2D" id="p-0-76" data-symbol-element="true" data-role="graphic"/>
+<path d="M795.933 426.894C797.321 426.243 798.595 425.506 800.776 424.09C804.175 421.91 807.63 418.964 810.207 415.707C813.294 411.77 815.362 407.494 816.24 403.387L816.013 403.444C813.889 406.899 810.774 409.929 806.44 412.422C798.34 417.095 791.486 415.367 791.486 406.106C791.486 396.845 798.992 384.553 809.527 378.464C821.819 371.355 827.625 377.444 827.625 388.631C827.625 398.572 824.453 407.692 819.242 415.481C814.682 422.249 808.423 428.14 800.974 432.729C799.077 433.975 797.151 435.023 795.905 435.674V426.923L795.933 426.894ZM802.702 398.969C802.702 403.104 804.911 405.341 809.471 402.707C812.501 400.98 814.625 398.261 815.645 395.967C816.013 395.089 816.24 394.211 816.24 392.823C816.24 387.753 814.314 383.845 809.244 386.79C805.421 389 802.617 394.013 802.702 398.969Z" fill="#3A5E82" id="p-0-77" data-symbol-element="true" data-role="graphic"/>
+<path d="M843.863 369.398L843.721 369.483L834.573 379.113L832.732 371.777L845.392 358.579L854.682 353.227V401.091L843.863 407.35V369.427V369.398Z" fill="#3A5E82" id="p-0-78" data-symbol-element="true" data-role="graphic"/>
+<path d="M881.005 347.934L880.863 348.018L871.743 357.648L869.902 350.313L882.562 337.115L891.852 331.762V379.626L881.033 385.885V347.962L881.005 347.934Z" fill="#3A5E82" id="p-0-79" data-symbol-element="true" data-role="graphic"/>
+<path d="M709.456 448.14L699.374 436.5L683.372 454.994V436.5L663.235 448.14V466.606H647.205L637.15 489.887H653.152L637.15 508.353L647.205 519.993L663.235 501.499V519.993L683.372 508.353V489.887H699.374L709.456 466.635L693.454 466.606L709.456 448.14Z" fill="#3A5E82" id="p-0-80" data-symbol-element="true" data-role="graphic"/>
+<path d="M912.455 321.223V363.62L969.439 331.475V288.539L912.455 321.223Z" fill="#AB2D2D" id="p-0-81" data-symbol-element="true" data-role="graphic"/>
+<path d="M145.852 710.49L141.179 689.022L101.953 666.562L85.2715 675.739L145.852 710.49Z" fill="#73C9FF" id="p-0-82" data-symbol-element="true" data-role="graphic"/>
+<path d="M293.176 776.133C293.063 777.011 266.355 779.305 266.355 779.305L335.518 819.182V800.405L293.176 776.133Z" fill="#73C9FF" id="p-0-83" data-symbol-element="true" data-role="graphic"/>
+<path d="M364.446 766.703L335.529 783.3V819.212L364.446 802.615V766.703Z" fill="#63ADDC" id="p-0-84" data-symbol-element="true" data-role="graphic"/>
+<path d="M335.529 819.218L364.446 802.621V783.844L335.529 800.412V819.218Z" fill="#73C9FF" id="p-0-85" data-symbol-element="true" data-role="graphic"/>
+<path d="M293.195 776.135V758.66L335.537 783.3L364.453 766.704V783.838L335.537 800.407L293.195 776.135Z" fill="#E0F3FF" id="p-0-86" data-symbol-element="true" data-role="graphic"/>
+<path d="M141.182 689.013L140.247 684.765C139.001 679.044 140.021 674.909 141.522 672.076L102.126 649.504L101.984 666.525L141.21 689.013H141.182Z" fill="#E0F3FF" id="p-0-87" data-symbol-element="true" data-role="graphic"/>
+<path d="M291.58 371.238L366.916 414.429L265.269 472.63L265.071 472.687L264.589 472.998C262.805 474.216 260.397 474.924 258.018 474.924C252.241 474.924 247.483 470.563 246.831 464.898L282.007 387.239L291.552 371.266M290.39 366.734L279.09 385.682L243.461 464.303C243.829 472.064 250.173 478.266 258.018 478.266C261.077 478.266 264.108 477.36 266.458 475.774L373.572 414.457L290.362 366.763L290.39 366.734Z" fill="#A7AFAF" id="p-0-88" data-symbol-element="true" data-role="graphic"/>
+<path d="M85.4121 684.117V700.799L335.636 844.221V827.539L85.4121 684.117Z" fill="#F2F2F2" id="p-0-89" data-symbol-element="true" data-role="graphic"/>
+<path d="M581.307 397.615H627.415L658.824 378.554L618.89 355.84L623.336 374.532L581.307 397.615Z" fill="#D8D8D8" id="p-0-90" data-symbol-element="true" data-role="graphic"/>
+<g style="mix-blend-mode:color-dodge" id="p-0-91" data-symbol-element="true" data-role="graphic">
+<rect x="386.107" y="164.07" width="379.287" height="379.287" fill="url(#pattern1_898_1034)" id="p-0-91-0" data-symbol-element="true" data-role="graphic"/>
 </g>
-<g style="mix-blend-mode:color-dodge">
-<rect x="219.672" y="60.8945" width="379.287" height="379.287" fill="url(#pattern2_898_1034)"/>
+<g style="mix-blend-mode:color-dodge" id="p-0-92" data-symbol-element="true" data-role="graphic">
+<rect x="219.672" y="60.8945" width="379.287" height="379.287" fill="url(#pattern2_898_1034)" id="p-0-92-0" data-symbol-element="true" data-role="graphic"/>
 </g>
-<g style="mix-blend-mode:color-dodge">
-<rect x="191.242" y="656.699" width="275.289" height="246.061" fill="url(#pattern3_898_1034)"/>
+<g style="mix-blend-mode:color-dodge" id="p-0-93" data-symbol-element="true" data-role="graphic">
+<rect x="191.242" y="656.699" width="275.289" height="246.061" fill="url(#pattern3_898_1034)" id="p-0-93-0" data-symbol-element="true" data-role="graphic"/>
 </g>
-<g style="mix-blend-mode:color-dodge">
-<rect y="547.539" width="244.022" height="244.022" fill="url(#pattern4_898_1034)"/>
+<g style="mix-blend-mode:color-dodge" id="p-0-94" data-symbol-element="true" data-role="graphic">
+<rect y="547.539" width="244.022" height="244.022" fill="url(#pattern4_898_1034)" id="p-0-94-0" data-symbol-element="true" data-role="graphic"/>
 </g>
-<path d="M70.9863 737.79V702.02L334.947 853.032V888.831L70.9863 737.79Z" fill="url(#paint14_linear_898_1034)"/>
-<path d="M156.17 778.548V759.176L248.584 812.138V831.51L156.17 778.548Z" fill="white"/>
-<path d="M175.892 786.161V783.357L170.709 780.383V778.599L175.127 774.039L178.469 775.965V782.819L179.885 783.64V785.679L178.469 784.858V787.634L175.892 786.132V786.161ZM175.892 781.318V778.741C175.892 778.032 175.92 777.353 175.977 776.616H175.892C175.524 777.126 175.212 777.608 174.816 778.117L173.258 779.76L175.892 781.318Z" fill="#A3A3A3"/>
-<path d="M189.744 784.715L185.212 782.11L184.957 783.752C185.212 783.866 185.41 783.979 185.722 784.149C186.826 784.772 187.959 785.706 188.809 786.754C189.687 787.859 190.225 789.133 190.225 790.493C190.225 792.674 188.356 793.523 185.212 791.682C183.796 790.861 182.606 789.841 181.955 789.133L182.437 787.377C182.946 787.916 184.023 788.85 185.07 789.473C186.203 790.125 187.421 790.266 187.421 789.048C187.421 787.831 186.458 786.556 184.136 785.197C183.484 784.828 183.031 784.602 182.55 784.404L183.315 778.711L189.744 782.421V784.659V784.715Z" fill="#A3A3A3"/>
-<path d="M200.284 790.491C199.972 790.292 199.661 790.122 199.236 789.924C196.8 788.735 195.724 789.329 195.412 790.519H195.469C196.035 790.292 196.857 790.406 197.961 791.057C199.915 792.19 201.586 794.541 201.586 796.948C201.586 799.355 199.802 800.148 197.282 798.676C194.166 796.891 192.637 793.691 192.637 790.887C192.637 788.706 193.43 787.319 194.704 786.894C195.865 786.526 197.395 786.809 199.207 787.772C199.717 788.027 200.029 788.225 200.312 788.395V790.491H200.284ZM198.811 795.504C198.811 794.427 198.244 793.153 197.055 792.473C196.319 792.048 195.695 792.133 195.441 792.586C195.356 792.7 195.327 792.898 195.327 793.209C195.384 794.484 195.979 795.928 197.225 796.665C198.188 797.231 198.811 796.665 198.811 795.504Z" fill="#A3A3A3"/>
-<path d="M207.194 794.976H207.165L204.928 794.721L204.475 792.398L207.562 792.738L209.827 794.041V805.738L207.194 804.209V794.947V794.976Z" fill="#A3A3A3"/>
-<path d="M214.584 808.509V806.866L216.085 806.385C218.634 805.563 219.88 804.968 219.908 803.637C219.908 802.674 219.342 801.598 217.983 800.805C216.963 800.21 216.085 800.21 215.49 800.324L214.726 797.916C215.604 797.746 216.963 798.001 218.549 798.936C221.183 800.465 222.656 802.844 222.656 804.968C222.656 806.923 221.24 807.659 219.54 808.197L218.464 808.48L222.882 811.058V813.295L214.584 808.509Z" fill="#A3A3A3"/>
-<path d="M225.869 802.899L233.289 807.176V809.413L228.645 806.723V809.47L233.006 811.991V814.2L228.645 811.708V816.579L225.897 814.993V802.871L225.869 802.899Z" fill="#A3A3A3"/>
-<g opacity="0.2" style="mix-blend-mode:multiply">
-<path d="M608.549 579.887V720.081L743.361 643.158V502.965L608.549 579.887Z" fill="#A1A1A1"/>
+<path d="M70.9863 737.79V702.02L334.947 853.032V888.831L70.9863 737.79Z" fill="url(#paint14_linear_898_1034)" id="p-0-95" data-symbol-element="true" data-role="graphic"/>
+<path d="M156.17 778.548V759.176L248.584 812.138V831.51L156.17 778.548Z" fill="white" id="p-0-96" data-symbol-element="true" data-role="graphic"/>
+<path d="M175.892 786.161V783.357L170.709 780.383V778.599L175.127 774.039L178.469 775.965V782.819L179.885 783.64V785.679L178.469 784.858V787.634L175.892 786.132V786.161ZM175.892 781.318V778.741C175.892 778.032 175.92 777.353 175.977 776.616H175.892C175.524 777.126 175.212 777.608 174.816 778.117L173.258 779.76L175.892 781.318Z" fill="#A3A3A3" id="p-0-97" data-symbol-element="true" data-role="graphic"/>
+<path d="M189.744 784.715L185.212 782.11L184.957 783.752C185.212 783.866 185.41 783.979 185.722 784.149C186.826 784.772 187.959 785.706 188.809 786.754C189.687 787.859 190.225 789.133 190.225 790.493C190.225 792.674 188.356 793.523 185.212 791.682C183.796 790.861 182.606 789.841 181.955 789.133L182.437 787.377C182.946 787.916 184.023 788.85 185.07 789.473C186.203 790.125 187.421 790.266 187.421 789.048C187.421 787.831 186.458 786.556 184.136 785.197C183.484 784.828 183.031 784.602 182.55 784.404L183.315 778.711L189.744 782.421V784.659V784.715Z" fill="#A3A3A3" id="p-0-98" data-symbol-element="true" data-role="graphic"/>
+<path d="M200.284 790.491C199.972 790.292 199.661 790.122 199.236 789.924C196.8 788.735 195.724 789.329 195.412 790.519H195.469C196.035 790.292 196.857 790.406 197.961 791.057C199.915 792.19 201.586 794.541 201.586 796.948C201.586 799.355 199.802 800.148 197.282 798.676C194.166 796.891 192.637 793.691 192.637 790.887C192.637 788.706 193.43 787.319 194.704 786.894C195.865 786.526 197.395 786.809 199.207 787.772C199.717 788.027 200.029 788.225 200.312 788.395V790.491H200.284ZM198.811 795.504C198.811 794.427 198.244 793.153 197.055 792.473C196.319 792.048 195.695 792.133 195.441 792.586C195.356 792.7 195.327 792.898 195.327 793.209C195.384 794.484 195.979 795.928 197.225 796.665C198.188 797.231 198.811 796.665 198.811 795.504Z" fill="#A3A3A3" id="p-0-99" data-symbol-element="true" data-role="graphic"/>
+<path d="M207.194 794.976H207.165L204.928 794.721L204.475 792.398L207.562 792.738L209.827 794.041V805.738L207.194 804.209V794.947V794.976Z" fill="#A3A3A3" id="p-0-100" data-symbol-element="true" data-role="graphic"/>
+<path d="M214.584 808.509V806.866L216.085 806.385C218.634 805.563 219.88 804.968 219.908 803.637C219.908 802.674 219.342 801.598 217.983 800.805C216.963 800.21 216.085 800.21 215.49 800.324L214.726 797.916C215.604 797.746 216.963 798.001 218.549 798.936C221.183 800.465 222.656 802.844 222.656 804.968C222.656 806.923 221.24 807.659 219.54 808.197L218.464 808.48L222.882 811.058V813.295L214.584 808.509Z" fill="#A3A3A3" id="p-0-101" data-symbol-element="true" data-role="graphic"/>
+<path d="M225.869 802.899L233.289 807.176V809.413L228.645 806.723V809.47L233.006 811.991V814.2L228.645 811.708V816.579L225.897 814.993V802.871L225.869 802.899Z" fill="#A3A3A3" id="p-0-102" data-symbol-element="true" data-role="graphic"/>
+<g opacity="0.2" style="mix-blend-mode:multiply" id="p-0-103" data-symbol-element="true" data-role="graphic">
+<path d="M608.549 579.887V720.081L743.361 643.158V502.965L608.549 579.887Z" fill="#A1A1A1" id="p-0-103-0" data-symbol-element="true" data-role="graphic"/>
 </g>
-<path d="M458.612 781.818L343.059 848.233L334.902 853.02V888.79L343.059 884.032L427.062 835.885C430.545 815.691 442.356 795.923 458.641 781.762C458.641 781.762 458.641 781.762 458.612 781.79V781.818Z" fill="url(#paint15_linear_898_1034)"/>
-<path d="M958.25 531.061L997.674 508.403V472.633L958.25 495.234V531.061Z" fill="url(#paint16_linear_898_1034)"/>
-<g opacity="0.2" style="mix-blend-mode:multiply">
-<path d="M494.746 646.788V786.953L590.418 732.377V592.184L494.746 646.788Z" fill="#A1A1A1"/>
+<path d="M458.612 781.818L343.059 848.233L334.902 853.02V888.79L343.059 884.032L427.062 835.885C430.545 815.691 442.356 795.923 458.641 781.762C458.641 781.762 458.641 781.762 458.612 781.79V781.818Z" fill="url(#paint15_linear_898_1034)" id="p-0-104" data-symbol-element="true" data-role="graphic"/>
+<path d="M958.25 531.061L997.674 508.403V472.633L958.25 495.234V531.061Z" fill="url(#paint16_linear_898_1034)" id="p-0-105" data-symbol-element="true" data-role="graphic"/>
+<g opacity="0.2" style="mix-blend-mode:multiply" id="p-0-106" data-symbol-element="true" data-role="graphic">
+<path d="M494.746 646.788V786.953L590.418 732.377V592.184L494.746 646.788Z" fill="#A1A1A1" id="p-0-106-0" data-symbol-element="true" data-role="graphic"/>
 </g>
-<g opacity="0.2" style="mix-blend-mode:multiply">
-<path d="M764.634 631.128L817.256 601.361C820.428 585.954 828.33 570.944 839.347 558.624C840.423 557.406 841.556 556.245 842.689 555.083C843.17 554.602 843.652 554.12 844.162 553.639C844.813 552.988 845.465 552.364 846.144 551.77C846.767 551.203 847.39 550.609 848.042 550.042C848.07 550.042 848.098 549.985 848.127 549.957C848.863 549.306 849.6 548.683 850.364 548.088C850.931 547.635 851.469 547.182 852.035 546.757C852.403 546.445 852.8 546.162 853.168 545.879C853.536 545.596 853.904 545.312 854.273 545.057C855.236 544.321 856.227 543.613 857.218 542.933C857.53 542.707 857.869 542.508 858.209 542.31C860.985 540.469 863.817 538.798 866.763 537.297C869.906 535.683 873.107 534.267 876.42 533.106C883.869 530.5 891.374 529.169 898.596 529.169C910.095 529.169 920.291 532.567 928.504 538.515L950.794 525.912V491.274L969.401 480.597V375.211L764.605 491.048V631.213L764.634 631.128Z" fill="#A1A1A1"/>
+<g opacity="0.2" style="mix-blend-mode:multiply" id="p-0-107" data-symbol-element="true" data-role="graphic">
+<path d="M764.634 631.128L817.256 601.361C820.428 585.954 828.33 570.944 839.347 558.624C840.423 557.406 841.556 556.245 842.689 555.083C843.17 554.602 843.652 554.12 844.162 553.639C844.813 552.988 845.465 552.364 846.144 551.77C846.767 551.203 847.39 550.609 848.042 550.042C848.07 550.042 848.098 549.985 848.127 549.957C848.863 549.306 849.6 548.683 850.364 548.088C850.931 547.635 851.469 547.182 852.035 546.757C852.403 546.445 852.8 546.162 853.168 545.879C853.536 545.596 853.904 545.312 854.273 545.057C855.236 544.321 856.227 543.613 857.218 542.933C857.53 542.707 857.869 542.508 858.209 542.31C860.985 540.469 863.817 538.798 866.763 537.297C869.906 535.683 873.107 534.267 876.42 533.106C883.869 530.5 891.374 529.169 898.596 529.169C910.095 529.169 920.291 532.567 928.504 538.515L950.794 525.912V491.274L969.401 480.597V375.211L764.605 491.048V631.213L764.634 631.128Z" fill="#A1A1A1" id="p-0-107-0" data-symbol-element="true" data-role="graphic"/>
 </g>
-<path d="M335.634 844.22L334.926 853.028L458.608 781.827L453.198 776.559L335.634 844.22Z" fill="#666666"/>
-<path d="M950.793 491.219L958.242 495.24V531.068L950.793 527.018V491.219Z" fill="#5C5C5C"/>
-<path d="M950.793 491.215L958.242 495.237L997.666 472.636L990.245 468.586L950.793 491.215Z" fill="#4D4D4D"/>
-<path d="M146.786 559.047L85.4121 616.37L335.636 759.764L396.981 702.441L146.786 559.047Z" fill="#AB2D2D"/>
-<path d="M377.698 635.003L245.236 559.016L142.938 649.334L278.883 727.248L377.698 635.003Z" fill="#FAFAFA"/>
-<path d="M377.687 634.973L381.227 631.66L245.254 553.746V559.014L377.687 634.973Z" fill="#E0E0E0"/>
-<path d="M245.236 553.746L142.938 649.333L245.236 559.014V553.746Z" fill="#D4D4D4"/>
-<path d="M206.464 593.258L142.938 649.335L197.032 680.319L278.883 727.249L340.256 669.925L206.464 593.258Z" fill="#C53434"/>
-<path d="M142.938 649.343L206.464 593.266L204.283 592.02L142.938 649.343Z" fill="#782020"/>
-<path d="M839.387 558.626C839.387 558.626 839.472 558.513 839.528 558.484L491.877 757.871C495.134 757.333 498.363 757.049 501.563 757.049C513.402 757.049 525.07 760.703 532.236 766.962L696.135 672.962L805.231 610.144L813.359 605.754L816.814 603.771C819.646 587.543 827.831 571.597 839.415 558.654L839.387 558.626Z" fill="#7F7F7F"/>
-<path opacity="0.2" d="M284.969 375.779L257.525 421.774C269.959 455.307 276.643 491.021 276.643 528.066C276.643 542.283 275.651 556.303 273.726 570.095L414.372 650.756C426.975 616.968 433.829 580.999 433.829 543.643C433.829 506.286 427.23 471.507 415.024 438.2L299.498 371.955C294.485 369.066 287.943 370.794 284.969 375.779Z" fill="white"/>
-<rect width="239.255" height="110.329" transform="matrix(0.866025 -0.5 0.0348995 0.999391 764.203 373.633)" fill="#9D9D9D"/>
-<rect width="65.6891" height="44.1899" transform="matrix(0.891007 -0.453991 0.0174524 0.999848 915 321.82)" fill="#7F3333"/>
-<path d="M806.429 376.391L807.444 434.564L796.484 440.148L795.672 393.65L795.368 393.805L783.642 408.204L783.452 397.297L796.126 381.64L806.429 376.391ZM823.329 426.47L823.174 417.608L841.293 389.032C842.832 386.528 844.122 384.324 845.161 382.419C846.217 380.505 847.012 378.753 847.546 377.163C848.08 375.553 848.334 373.982 848.307 372.448C848.277 370.744 847.906 369.452 847.192 368.574C846.478 367.677 845.517 367.202 844.307 367.15C843.097 367.078 841.733 367.43 840.214 368.203C838.628 369.012 837.25 370.077 836.081 371.398C834.913 372.719 834.02 374.216 833.402 375.887C832.784 377.558 832.491 379.322 832.524 381.178L822.12 386.478C822.054 382.672 822.764 378.977 824.251 375.391C825.737 371.806 827.851 368.542 830.592 365.598C833.332 362.654 836.508 360.262 840.12 358.422C843.832 356.53 847.077 355.622 849.853 355.698C852.646 355.746 854.833 356.676 856.414 358.488C857.995 360.299 858.815 362.881 858.873 366.233C858.912 368.43 858.561 370.796 857.822 373.331C857.1 375.858 855.783 378.926 853.871 382.537C851.959 386.129 849.255 390.65 845.757 396.1L838.334 408.279L838.341 408.676L860.11 397.584L860.285 407.64L823.329 426.47ZM890.967 392.809C887.187 394.735 883.808 395.721 880.829 395.768C877.867 395.787 875.511 394.943 873.762 393.236C872.029 391.502 871.108 388.953 870.998 385.589L882.034 379.965C882.127 381.351 882.562 382.39 883.34 383.083C884.135 383.748 885.179 384.047 886.471 383.981C887.764 383.914 889.212 383.473 890.815 382.656C892.486 381.805 893.957 380.721 895.228 379.405C896.499 378.088 897.487 376.658 898.192 375.114C898.897 373.571 899.236 372.032 899.209 370.498C899.182 368.945 898.77 367.77 897.973 366.973C897.192 366.148 896.079 365.76 894.633 365.809C893.203 365.849 891.51 366.368 889.552 367.366L884.718 369.829L884.56 360.796L889.395 358.333C891.048 357.49 892.503 356.425 893.757 355.136C895.028 353.839 896.008 352.441 896.697 350.944C897.386 349.428 897.717 347.903 897.69 346.369C897.665 344.911 897.33 343.792 896.686 343.011C896.059 342.204 895.184 341.771 894.059 341.714C892.951 341.648 891.663 341.989 890.195 342.737C888.71 343.493 887.357 344.489 886.136 345.722C884.914 346.937 883.941 348.283 883.218 349.759C882.495 351.236 882.121 352.726 882.096 354.228L871.591 359.581C871.583 356.203 872.384 352.815 873.993 349.416C875.602 346.017 877.795 342.884 880.571 340.018C883.364 337.124 886.532 334.774 890.076 332.968C893.653 331.145 896.796 330.279 899.505 330.37C902.213 330.461 904.332 331.369 905.86 333.093C907.405 334.789 908.196 337.176 908.232 340.252C908.306 343.501 907.451 346.678 905.666 349.784C903.899 352.882 901.569 355.464 898.676 357.53L898.684 357.984C902.508 356.59 905.436 356.598 907.47 358.007C909.52 359.389 910.568 361.892 910.614 365.518C910.689 368.823 909.888 372.202 908.212 375.654C906.553 379.098 904.234 382.324 901.256 385.331C898.278 388.339 894.848 390.832 890.967 392.809Z" fill="#30485F"/>
+<path d="M335.634 844.22L334.926 853.028L458.608 781.827L453.198 776.559L335.634 844.22Z" fill="#666666" id="p-0-108" data-symbol-element="true" data-role="graphic"/>
+<path d="M950.793 491.219L958.242 495.24V531.068L950.793 527.018V491.219Z" fill="#5C5C5C" id="p-0-109" data-symbol-element="true" data-role="graphic"/>
+<path d="M950.793 491.215L958.242 495.237L997.666 472.636L990.245 468.586L950.793 491.215Z" fill="#4D4D4D" id="p-0-110" data-symbol-element="true" data-role="graphic"/>
+<path d="M146.786 559.047L85.4121 616.37L335.636 759.764L396.981 702.441L146.786 559.047Z" fill="#AB2D2D" id="p-0-111" data-symbol-element="true" data-role="graphic"/>
+<path d="M377.698 635.003L245.236 559.016L142.938 649.334L278.883 727.248L377.698 635.003Z" fill="#FAFAFA" id="p-0-112" data-symbol-element="true" data-role="graphic"/>
+<path d="M377.687 634.973L381.227 631.66L245.254 553.746V559.014L377.687 634.973Z" fill="#E0E0E0" id="p-0-113" data-symbol-element="true" data-role="graphic"/>
+<path d="M245.236 553.746L142.938 649.333L245.236 559.014V553.746Z" fill="#D4D4D4" id="p-0-114" data-symbol-element="true" data-role="graphic"/>
+<path d="M206.464 593.258L142.938 649.335L197.032 680.319L278.883 727.249L340.256 669.925L206.464 593.258Z" fill="#C53434" id="p-0-115" data-symbol-element="true" data-role="graphic"/>
+<path d="M142.938 649.343L206.464 593.266L204.283 592.02L142.938 649.343Z" fill="#782020" id="p-0-116" data-symbol-element="true" data-role="graphic"/>
+<path d="M839.387 558.626C839.387 558.626 839.472 558.513 839.528 558.484L491.877 757.871C495.134 757.333 498.363 757.049 501.563 757.049C513.402 757.049 525.07 760.703 532.236 766.962L696.135 672.962L805.231 610.144L813.359 605.754L816.814 603.771C819.646 587.543 827.831 571.597 839.415 558.654L839.387 558.626Z" fill="#7F7F7F" id="p-0-117" data-symbol-element="true" data-role="graphic"/>
+<path opacity="0.2" d="M284.969 375.779L257.525 421.774C269.959 455.307 276.643 491.021 276.643 528.066C276.643 542.283 275.651 556.303 273.726 570.095L414.372 650.756C426.975 616.968 433.829 580.999 433.829 543.643C433.829 506.286 427.23 471.507 415.024 438.2L299.498 371.955C294.485 369.066 287.943 370.794 284.969 375.779Z" fill="white" id="p-0-118" data-symbol-element="true" data-role="graphic"/>
+<rect width="239.255" height="110.329" transform="matrix(0.866025 -0.5 0.0348995 0.999391 764.203 373.633)" fill="#9D9D9D" id="p-0-119" data-symbol-element="true" data-role="graphic"/>
+<rect width="65.6891" height="44.1899" transform="matrix(0.891007 -0.453991 0.0174524 0.999848 915 321.82)" fill="#7F3333" id="p-0-120" data-symbol-element="true" data-role="graphic"/>
+<path d="M806.429 376.391L807.444 434.564L796.484 440.148L795.672 393.65L795.368 393.805L783.642 408.204L783.452 397.297L796.126 381.64L806.429 376.391ZM823.329 426.47L823.174 417.608L841.293 389.032C842.832 386.528 844.122 384.324 845.161 382.419C846.217 380.505 847.012 378.753 847.546 377.163C848.08 375.553 848.334 373.982 848.307 372.448C848.277 370.744 847.906 369.452 847.192 368.574C846.478 367.677 845.517 367.202 844.307 367.15C843.097 367.078 841.733 367.43 840.214 368.203C838.628 369.012 837.25 370.077 836.081 371.398C834.913 372.719 834.02 374.216 833.402 375.887C832.784 377.558 832.491 379.322 832.524 381.178L822.12 386.478C822.054 382.672 822.764 378.977 824.251 375.391C825.737 371.806 827.851 368.542 830.592 365.598C833.332 362.654 836.508 360.262 840.12 358.422C843.832 356.53 847.077 355.622 849.853 355.698C852.646 355.746 854.833 356.676 856.414 358.488C857.995 360.299 858.815 362.881 858.873 366.233C858.912 368.43 858.561 370.796 857.822 373.331C857.1 375.858 855.783 378.926 853.871 382.537C851.959 386.129 849.255 390.65 845.757 396.1L838.334 408.279L838.341 408.676L860.11 397.584L860.285 407.64L823.329 426.47ZM890.967 392.809C887.187 394.735 883.808 395.721 880.829 395.768C877.867 395.787 875.511 394.943 873.762 393.236C872.029 391.502 871.108 388.953 870.998 385.589L882.034 379.965C882.127 381.351 882.562 382.39 883.34 383.083C884.135 383.748 885.179 384.047 886.471 383.981C887.764 383.914 889.212 383.473 890.815 382.656C892.486 381.805 893.957 380.721 895.228 379.405C896.499 378.088 897.487 376.658 898.192 375.114C898.897 373.571 899.236 372.032 899.209 370.498C899.182 368.945 898.77 367.77 897.973 366.973C897.192 366.148 896.079 365.76 894.633 365.809C893.203 365.849 891.51 366.368 889.552 367.366L884.718 369.829L884.56 360.796L889.395 358.333C891.048 357.49 892.503 356.425 893.757 355.136C895.028 353.839 896.008 352.441 896.697 350.944C897.386 349.428 897.717 347.903 897.69 346.369C897.665 344.911 897.33 343.792 896.686 343.011C896.059 342.204 895.184 341.771 894.059 341.714C892.951 341.648 891.663 341.989 890.195 342.737C888.71 343.493 887.357 344.489 886.136 345.722C884.914 346.937 883.941 348.283 883.218 349.759C882.495 351.236 882.121 352.726 882.096 354.228L871.591 359.581C871.583 356.203 872.384 352.815 873.993 349.416C875.602 346.017 877.795 342.884 880.571 340.018C883.364 337.124 886.532 334.774 890.076 332.968C893.653 331.145 896.796 330.279 899.505 330.37C902.213 330.461 904.332 331.369 905.86 333.093C907.405 334.789 908.196 337.176 908.232 340.252C908.306 343.501 907.451 346.678 905.666 349.784C903.899 352.882 901.569 355.464 898.676 357.53L898.684 357.984C902.508 356.59 905.436 356.598 907.47 358.007C909.52 359.389 910.568 361.892 910.614 365.518C910.689 368.823 909.888 372.202 908.212 375.654C906.553 379.098 904.234 382.324 901.256 385.331C898.278 388.339 894.848 390.832 890.967 392.809Z" fill="#30485F" id="p-0-121" data-symbol-element="true" data-role="graphic"/>
 </g>
 <defs>
 <pattern id="pattern0_898_1034" patternContentUnits="objectBoundingBox" width="1" height="1">

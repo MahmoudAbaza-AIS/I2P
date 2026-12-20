@@ -1,4 +1,33 @@
-<svg width="22" height="123" viewBox="0 0 22 123" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="22" height="123" fill="#54E9FF" fill-opacity="0.1"/>
-<rect y="99" width="22" height="24" fill="#FF4858"/>
+<svg width="22" height="123" viewBox="0 0 22 123" fill="none" xmlns="http://www.w3.org/2000/svg"><metadata id="symbol-definition" data-type="application/json">{
+  "schemaVersion": 2,
+  "symbolType": "composite-svg",
+  "name": "Side bar red",
+  "width": 22,
+  "height": 123,
+  "viewBox": "0 0 22 123",
+  "elements": [
+    {
+      "id": "p-0",
+      "name": "Cyan rectangle",
+      "role": "graphic",
+      "elementType": "other",
+      "visible": true,
+      "locked": false,
+      "fill": "#54E9FF"
+    },
+    {
+      "id": "p-1",
+      "name": "Red rectangle",
+      "role": "graphic",
+      "elementType": "other",
+      "visible": true,
+      "locked": false,
+      "y": 99,
+      "fill": "#FF4858"
+    }
+  ],
+  "createdAt": "2026-12-20T00:00:00.000Z"
+}</metadata>
+<rect width="22" height="123" fill="#54E9FF" fill-opacity="0.1" id="p-0" data-symbol-element="true" data-role="graphic"/>
+<rect y="99" width="22" height="24" fill="#FF4858" id="p-1" data-symbol-element="true" data-role="graphic"/>
 </svg>

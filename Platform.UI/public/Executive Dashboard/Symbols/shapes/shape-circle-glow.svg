@@ -1,3 +1,22 @@
-<svg width="223" height="225" viewBox="0 0 223 225" fill="none" xmlns="http://www.w3.org/2000/svg">
-<ellipse cx="111.166" cy="112.212" rx="111.166" ry="112.212" fill="#54E9FF" fill-opacity="0.1"/>
+<svg width="223" height="225" viewBox="0 0 223 225" fill="none" xmlns="http://www.w3.org/2000/svg"><metadata id="symbol-definition" data-type="application/json">{
+  "schemaVersion": 2,
+  "symbolType": "composite-svg",
+  "name": "Shape circle glow",
+  "width": 223,
+  "height": 225,
+  "viewBox": "0 0 223 225",
+  "elements": [
+    {
+      "id": "p-0",
+      "name": "Cyan circle",
+      "role": "graphic",
+      "elementType": "other",
+      "visible": true,
+      "locked": false,
+      "fill": "#54E9FF"
+    }
+  ],
+  "createdAt": "2026-12-20T00:00:00.000Z"
+}</metadata>
+<ellipse cx="111.166" cy="112.212" rx="111.166" ry="112.212" fill="#54E9FF" fill-opacity="0.1" id="p-0" data-symbol-element="true" data-role="graphic"/>
 </svg>

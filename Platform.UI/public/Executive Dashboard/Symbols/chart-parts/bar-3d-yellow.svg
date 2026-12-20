@@ -1,10 +1,88 @@
-<svg width="257" height="195" viewBox="0 0 257 195" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g opacity="0.9">
-<path d="M63.0167 97.4941L4.19141 130.618V171.736L35.5683 189.748L94.3862 156.625V115.514L63.0167 97.4941Z" fill="#F2C683"/>
-<path opacity="0.6" d="M35.5683 189.748L4.19141 171.736V130.617L35.5683 148.637V189.748Z" fill="#CD9532"/>
-<path opacity="0.5" d="M35.8496 189.675L94.2144 156.797V115.686L35.8496 148.118V189.675Z" fill="#CFA04D"/>
+<svg width="257" height="195" viewBox="0 0 257 195" fill="none" xmlns="http://www.w3.org/2000/svg"><metadata id="symbol-definition" data-type="application/json">{
+  "schemaVersion": 2,
+  "symbolType": "composite-svg",
+  "name": "Bar 3d yellow",
+  "width": 257,
+  "height": 195,
+  "viewBox": "0 0 257 195",
+  "elements": [
+    {
+      "id": "p-0",
+      "name": "Group (3 parts)",
+      "role": "graphic",
+      "elementType": "group",
+      "visible": true,
+      "locked": false,
+      "opacity": 0.9
+    },
+    {
+      "id": "p-0-0",
+      "name": "Orange hexagon",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#F2C683"
+    },
+    {
+      "id": "p-0-1",
+      "name": "Orange parallelogram 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#CD9532",
+      "opacity": 0.6
+    },
+    {
+      "id": "p-0-2",
+      "name": "Orange parallelogram 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#CFA04D",
+      "opacity": 0.5
+    },
+    {
+      "id": "p-1",
+      "name": "White hexagon outline",
+      "role": "graphic",
+      "elementType": "other",
+      "visible": true,
+      "locked": false,
+      "stroke": "white"
+    },
+    {
+      "id": "p-2",
+      "name": "White parallelogram outline 2",
+      "role": "graphic",
+      "elementType": "other",
+      "visible": true,
+      "locked": false,
+      "stroke": "white"
+    },
+    {
+      "id": "p-3",
+      "name": "White parallelogram outline 1",
+      "role": "graphic",
+      "elementType": "other",
+      "visible": true,
+      "locked": false,
+      "stroke": "white"
+    }
+  ],
+  "createdAt": "2026-12-20T00:00:00.000Z"
+}</metadata>
+<g opacity="0.9" id="p-0" data-symbol-element="true" data-role="graphic">
+<path d="M63.0167 97.4941L4.19141 130.618V171.736L35.5683 189.748L94.3862 156.625V115.514L63.0167 97.4941Z" fill="#F2C683" id="p-0-0" data-symbol-element="true" data-role="graphic"/>
+<path opacity="0.6" d="M35.5683 189.748L4.19141 171.736V130.617L35.5683 148.637V189.748Z" fill="#CD9532" id="p-0-1" data-symbol-element="true" data-role="graphic"/>
+<path opacity="0.5" d="M35.8496 189.675L94.2144 156.797V115.686L35.8496 148.118V189.675Z" fill="#CFA04D" id="p-0-2" data-symbol-element="true" data-role="graphic"/>
 </g>
-<path d="M220.035 0.576172L0.5 127.144V173.647L35.9838 194.016L255.511 67.4484V20.9457L220.035 0.576172Z" stroke-miterlimit="10" stroke="white"/>
-<path d="M35.9838 194.017L0.5 173.647V127.145L35.9838 147.522V194.017Z" stroke-miterlimit="10" stroke="white"/>
-<path d="M36.3105 193.934L255.318 67.6417V21.1465L36.3105 146.934V193.934Z" stroke-miterlimit="10" stroke="white"/>
+<path d="M220.035 0.576172L0.5 127.144V173.647L35.9838 194.016L255.511 67.4484V20.9457L220.035 0.576172Z" stroke-miterlimit="10" stroke="white" id="p-1" data-symbol-element="true" data-role="graphic"/>
+<path d="M35.9838 194.017L0.5 173.647V127.145L35.9838 147.522V194.017Z" stroke-miterlimit="10" stroke="white" id="p-2" data-symbol-element="true" data-role="graphic"/>
+<path d="M36.3105 193.934L255.318 67.6417V21.1465L36.3105 146.934V193.934Z" stroke-miterlimit="10" stroke="white" id="p-3" data-symbol-element="true" data-role="graphic"/>
 </svg>
