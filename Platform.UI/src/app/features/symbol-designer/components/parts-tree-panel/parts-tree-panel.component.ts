@@ -28,6 +28,7 @@ const KIND_ICON: Readonly<Record<PartKind, DesignerIconName>> = {
   shape: 'shape',
   image: 'image',
   use: 'link',
+  fill: 'gauge',
 };
 
 @Component({
@@ -98,7 +99,11 @@ const KIND_ICON: Readonly<Record<PartKind, DesignerIconName>> = {
               /></span>
               @let name = store.partName(row.part);
               <span class="sd-tree__name" dir="auto" [title]="name">{{ name }}</span>
-              <span class="sd-tree__tag sd-ltr">{{ row.part.tag }}</span>
+              @if (row.part.kind === 'fill') {
+                <span class="sd-badge sd-ltr">{{ row.part.fillPercent }}%</span>
+              } @else {
+                <span class="sd-tree__tag sd-ltr">{{ row.part.tag }}</span>
+              }
               <span class="sd-tree__actions">
                 <button
                   type="button"

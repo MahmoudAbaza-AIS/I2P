@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { EditOp, SymbolCommand } from '../models/symbol-command.model';
+import { SymbolCommand } from '../models/symbol-command.model';
 import {
   EditTransform,
   PartMeta,
@@ -9,7 +9,6 @@ import {
 import { SymbolDocument } from '../models/symbol.model';
 import { toHexColor } from '../utils/color';
 import {
-  GAUGE_TAGS,
   POSITIONED_TAGS,
   STYLABLE_TAGS,
   SVG_NS,
@@ -33,7 +32,20 @@ import {
   isElementVisible,
   newMeta,
 } from './symbol-breakdown.service';
-import { revertCommand } from './symbol-history.service';
+import { OpRecorder } from './op-recorder';
+import {
+  addFillSegment,
+  canMakeFillable,
+  suggestsFill,
+  isFillGroup,
+  makeFillable,
+  redrawFill,
+  removeFill,
+  removeFillSegment,
+  setFillOptions,
+  setFillSegment,
+  trackShapes,
+} from './symbol-fill.service';
 
 /** Geometry provided by the live canvas (jsdom has none, so tests inject a fake). */
 export interface SymbolGeometry {
@@ -100,56 +112,6 @@ const PRESERVED_ROOT_TAGS = new Set(['defs', 'title', 'desc', 'style', 'metadata
 
 export const SYMBOL_CONTENT_ID = 'symbol-content';
 
-/**
- * Applies ops live while recording them, then reverts. The returned command is
- * therefore guaranteed to replay exactly (insert positions are captured from the
- * real intermediate states, not predicted).
- */
-class OpRecorder {
-  readonly ops: EditOp[] = [];
-  constructor(private readonly doc: SymbolDocument) {}
-
-  attr(el: Element, name: string, value: string | null): void {
-    const before = el.getAttribute(name);
-    if (before === value) return;
-    this.ops.push({ kind: 'attr', el, name, before, after: value });
-    if (value === null) el.removeAttribute(name);
-    else el.setAttribute(name, value);
-  }
-
-  text(el: Element, value: string): void {
-    const before = el.textContent ?? '';
-    if (before === value) return;
-    this.ops.push({ kind: 'text', el, before, after: value });
-    el.textContent = value;
-  }
-
-  meta(el: Element, value: PartMeta): void {
-    const before = this.doc.meta.get(el) ?? null;
-    this.ops.push({ kind: 'meta', el, before, after: value });
-    this.doc.meta.set(el, value);
-  }
-
-  move(node: Element, toParent: Element | null, toNext: Node | null): void {
-    this.ops.push({
-      kind: 'node',
-      node,
-      fromParent: node.parentElement,
-      fromNext: node.nextSibling,
-      toParent,
-      toNext,
-    });
-    if (toParent) toParent.insertBefore(node, toNext);
-    else node.remove();
-  }
-
-  finish(extra: Omit<SymbolCommand, 'ops'> = {}): SymbolCommand | null {
-    const cmd: SymbolCommand = { ops: this.ops, ...extra };
-    revertCommand(this.doc, cmd);
-    return this.ops.length ? cmd : null;
-  }
-}
-
 function metaOf(doc: SymbolDocument, el: Element): PartMeta {
   const m = doc.meta.get(el);
   if (!m) throw new Error('Element is not a part of this symbol');
@@ -193,9 +155,6 @@ export interface PartProperties {
   readonly textAnchor: string;
   readonly textDecoration: string;
   readonly transform: EditTransform;
-  readonly gaugePercent: number;
-  readonly gaugeColor: string;
-  readonly gaugeApplicable: boolean;
 }
 
 function presentation(el: Element, attr: string): string | null {
@@ -205,14 +164,16 @@ function presentation(el: Element, attr: string): string | null {
 /** Current editable values of a part (POC `readPrimarySelection`, same defaults). */
 export function readProperties(doc: SymbolDocument, el: Element): PartProperties {
   const m = metaOf(doc, el);
+  // A fillable part shows (and edits) the paint of its track.
+  const painted = isFillGroup(el) ? (trackShapes(el)[0] ?? el) : el;
   return {
     tag: el.localName,
     text: el.textContent ?? '',
     x: num(el.getAttribute('x')),
     y: num(el.getAttribute('y')),
-    fill: toHexColor(presentation(el, 'fill'), '#1f2937'),
-    stroke: toHexColor(presentation(el, 'stroke'), '#000000'),
-    strokeWidth: num(presentation(el, 'stroke-width')),
+    fill: toHexColor(presentation(painted, 'fill'), '#1f2937'),
+    stroke: toHexColor(presentation(painted, 'stroke'), '#000000'),
+    strokeWidth: num(presentation(painted, 'stroke-width')),
     opacity: presentation(el, 'opacity') !== null ? num(presentation(el, 'opacity')) : 1,
     fontSize: num(presentation(el, 'font-size')) || 16,
     fontFamily: presentation(el, 'font-family') || 'Arial, sans-serif',
@@ -221,11 +182,6 @@ export function readProperties(doc: SymbolDocument, el: Element): PartProperties
     textAnchor: presentation(el, 'text-anchor') || 'start',
     textDecoration: presentation(el, 'text-decoration') || 'none',
     transform: m.editTransform,
-    gaugePercent: el.hasAttribute('data-gauge-progress')
-      ? num(el.getAttribute('data-gauge-progress'))
-      : 50,
-    gaugeColor: toHexColor(el.getAttribute('stroke'), '#16a34a'),
-    gaugeApplicable: GAUGE_TAGS.has(el.localName),
   };
 }
 
@@ -234,7 +190,7 @@ export function canGroup(els: readonly Element[]): boolean {
 }
 
 export function canUngroup(els: readonly Element[]): boolean {
-  return els.length === 1 && els[0].localName === 'g';
+  return els.length === 1 && els[0].localName === 'g' && !isFillGroup(els[0]);
 }
 
 export function canGroupAll(doc: SymbolDocument): boolean {
@@ -259,8 +215,10 @@ export function setStyle(
 ): SymbolCommand | null {
   const rec = new OpRecorder(doc);
   for (const el of els) {
-    const targets: Element[] = [el];
-    if (el.localName === 'g' && applyToChildren) {
+    const filled = isFillGroup(el);
+    // Paint goes to a fillable part's track; opacity still applies to the whole part.
+    const targets: Element[] = filled && patch.opacity === undefined ? trackShapes(el) : [el];
+    if (!filled && el.localName === 'g' && applyToChildren) {
       targets.push(
         ...Array.from(el.querySelectorAll('*')).filter((n) => STYLABLE_TAGS.has(n.localName)),
       );
@@ -293,6 +251,7 @@ export function setStyle(
         }
       }
     }
+    if (filled) redrawFill(doc, rec, el);
   }
   const keys = Object.keys(patch).sort().join(',');
   return rec.finish({ mergeKey: `style:${els.map((e) => metaOf(doc, e).id).join(',')}:${keys}` });
@@ -505,7 +464,8 @@ export function groupParts(
  * Children's editor transforms are baked into their `transform` attribute.
  */
 export function ungroup(doc: SymbolDocument, group: Element): SymbolCommand | null {
-  if (group.localName !== 'g' || !group.parentElement || ungroupBlocker(group)) return null;
+  if (group.localName !== 'g' || isFillGroup(group)) return null;
+  if (!group.parentElement || ungroupBlocker(group)) return null;
   const parent = group.parentElement;
   const groupTransform = group.getAttribute('transform');
   const groupOpacity = group.hasAttribute('opacity') ? num(group.getAttribute('opacity')) : 1;
@@ -589,42 +549,6 @@ export function addText(
   });
 }
 
-/** POC `applyGaugeProgress`: draw `percent` of the path from its start. */
-export function applyGauge(
-  doc: SymbolDocument,
-  el: Element,
-  percent: number,
-  color: string,
-): SymbolCommand | null {
-  if (!GAUGE_TAGS.has(el.localName)) return null;
-  const p = Math.round(clamp(percent, 0, 100));
-  const rec = new OpRecorder(doc);
-  rec.attr(el, 'pathLength', '100');
-  setPresentation(rec, el, 'stroke', color);
-  setPresentation(rec, el, 'stroke-dasharray', `${p} ${100 - p}`);
-  setPresentation(rec, el, 'stroke-dashoffset', '0');
-  setPresentation(rec, el, 'fill', 'none');
-  rec.attr(el, 'data-gauge-progress', String(p));
-  setPresentation(rec, el, 'stroke-linecap', 'round');
-  return rec.finish({
-    mergeKey: `gauge:${metaOf(doc, el).id}`,
-    status: { key: 'symbolDesigner.status.gaugeApplied', params: { percent: p } },
-  });
-}
-
-export function clearGauge(doc: SymbolDocument, el: Element): SymbolCommand | null {
-  const rec = new OpRecorder(doc);
-  for (const attr of [
-    'pathLength',
-    'stroke-dasharray',
-    'stroke-dashoffset',
-    'data-gauge-progress',
-  ]) {
-    rec.attr(el, attr, null);
-  }
-  return rec.finish({ status: { key: 'symbolDesigner.status.gaugeCleared' } });
-}
-
 /** Injectable façade so components depend on a service, not free functions. */
 @Injectable({ providedIn: 'root' })
 export class SymbolEditService {
@@ -648,6 +572,12 @@ export class SymbolEditService {
   readonly ungroup = ungroup;
   readonly groupAll = groupAll;
   readonly addText = addText;
-  readonly applyGauge = applyGauge;
-  readonly clearGauge = clearGauge;
+  readonly canMakeFillable = canMakeFillable;
+  readonly suggestsFill = suggestsFill;
+  readonly makeFillable = makeFillable;
+  readonly setFillOptions = setFillOptions;
+  readonly setFillSegment = setFillSegment;
+  readonly addFillSegment = addFillSegment;
+  readonly removeFillSegment = removeFillSegment;
+  readonly removeFill = removeFill;
 }

@@ -1,10 +1,83 @@
-<svg width="170" height="185" viewBox="0 0 170 185" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<ellipse cx="85" cy="137.348" rx="85" ry="47.5" fill="#537C8D" fill-opacity="0.14"/>
-<rect x="30" width="110" height="110" fill="url(#pattern0_827_9853)"/>
-<rect x="42.748" y="12.75" width="84.5027" height="84.5027" fill="url(#pattern1_827_9853)"/>
-<rect x="82.1191" y="47.6758" width="27.5244" height="10.0622" fill="url(#pattern2_827_9853)"/>
-<rect x="76.916" y="23.1055" width="11.3566" height="34.6314" fill="url(#pattern3_827_9853)"/>
-<rect x="79.334" y="49.3359" width="11.3321" height="11.3321" fill="url(#pattern4_827_9853)"/>
+<svg width="170" height="185" viewBox="0 0 170 185" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><metadata id="symbol-definition" data-type="application/json">{
+  "schemaVersion": 2,
+  "symbolType": "composite-svg",
+  "name": "Iso clock shadow",
+  "width": 170,
+  "height": 185,
+  "viewBox": "0 0 170 185",
+  "elements": [
+    {
+      "id": "p-0",
+      "name": "Cyan ellipse",
+      "role": "graphic",
+      "elementType": "other",
+      "visible": true,
+      "locked": false,
+      "fill": "#537C8D"
+    },
+    {
+      "id": "p-1",
+      "name": "Patterned square 3",
+      "role": "graphic",
+      "elementType": "other",
+      "visible": true,
+      "locked": false,
+      "x": 30,
+      "fill": "url(#pattern0_827_9853)"
+    },
+    {
+      "id": "p-2",
+      "name": "Patterned square 2",
+      "role": "graphic",
+      "elementType": "other",
+      "visible": true,
+      "locked": false,
+      "x": 42.748,
+      "y": 12.75,
+      "fill": "url(#pattern1_827_9853)"
+    },
+    {
+      "id": "p-3",
+      "name": "Patterned rectangle 2",
+      "role": "graphic",
+      "elementType": "other",
+      "visible": true,
+      "locked": false,
+      "x": 82.1191,
+      "y": 47.6758,
+      "fill": "url(#pattern2_827_9853)"
+    },
+    {
+      "id": "p-4",
+      "name": "Patterned rectangle 1",
+      "role": "graphic",
+      "elementType": "other",
+      "visible": true,
+      "locked": false,
+      "x": 76.916,
+      "y": 23.1055,
+      "fill": "url(#pattern3_827_9853)"
+    },
+    {
+      "id": "p-5",
+      "name": "Patterned square 1",
+      "role": "graphic",
+      "elementType": "other",
+      "visible": true,
+      "locked": false,
+      "x": 79.334,
+      "y": 49.3359,
+      "fill": "url(#pattern4_827_9853)"
+    }
+  ],
+  "createdAt": "2026-12-20T00:00:00.000Z"
+}</metadata>
+<ellipse cx="85" cy="137.348" rx="85" ry="47.5" fill="#537C8D" fill-opacity="0.14" id="p-0" data-symbol-element="true" data-role="graphic"/>
+<rect x="30" width="110" height="110" fill="url(#pattern0_827_9853)" id="p-1" data-symbol-element="true" data-role="graphic"/>
+<rect x="42.748" y="12.75" width="84.5027" height="84.5027" fill="url(#pattern1_827_9853)" id="p-2" data-symbol-element="true" data-role="graphic"/>
+<rect x="82.1191" y="47.6758" width="27.5244" height="10.0622" fill="url(#pattern2_827_9853)" id="p-3" data-symbol-element="true" data-role="graphic"/>
+<rect x="76.916" y="23.1055" width="11.3566" height="34.6314" fill="url(#pattern3_827_9853)" id="p-4" data-symbol-element="true" data-role="graphic"/>
+<rect x="79.334" y="49.3359" width="11.3321" height="11.3321" fill="url(#pattern4_827_9853)" id="p-5" data-symbol-element="true" data-role="graphic"/>
 <defs>
 <pattern id="pattern0_827_9853" patternContentUnits="objectBoundingBox" width="1" height="1">
 <use xlink:href="#image0_827_9853" transform="scale(0.000976779)"/>

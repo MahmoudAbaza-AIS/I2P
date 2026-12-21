@@ -1,13 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FileToSave, saveFile } from './file';
 
-const CONTENT = 'PK-fake-zip-bytes';
+const CONTENT = '<svg/>';
 const FILE: FileToSave = {
-  suggestedName: 'pump.zip',
-  content: new Blob([CONTENT], { type: 'application/zip' }),
-  mime: 'application/zip',
-  extension: '.zip',
-  description: 'ZIP archive',
+  suggestedName: 'pump.svg',
+  content: new Blob([CONTENT], { type: 'image/svg+xml' }),
+  mime: 'image/svg+xml',
+  extension: '.svg',
+  description: 'SVG symbol',
 };
 
 type PickerWindow = Window & { showSaveFilePicker?: unknown };
@@ -52,16 +52,16 @@ describe('saveTextFile', () => {
   });
 
   it('writes to the location chosen in the save dialog', async () => {
-    const { handle, writable, written } = fakeHandle('my-pump.zip');
+    const { handle, writable, written } = fakeHandle('my-pump.svg');
     const picker = vi.fn(async () => handle);
     win.showSaveFilePicker = picker;
 
     const result = await saveFile(document, FILE);
 
-    expect(result).toEqual({ outcome: 'saved', fileName: 'my-pump.zip' });
+    expect(result).toEqual({ outcome: 'saved', fileName: 'my-pump.svg' });
     expect(picker).toHaveBeenCalledWith({
-      suggestedName: 'pump.zip',
-      types: [{ description: 'ZIP archive', accept: { 'application/zip': ['.zip'] } }],
+      suggestedName: 'pump.svg',
+      types: [{ description: 'SVG symbol', accept: { 'image/svg+xml': ['.svg'] } }],
     });
     expect(written).toHaveLength(1);
     expect(await written[0].text()).toBe(CONTENT);
@@ -79,8 +79,8 @@ describe('saveTextFile', () => {
 
   it('falls back to a download when the browser has no save dialog', async () => {
     const result = await saveFile(document, FILE);
-    expect(result).toEqual({ outcome: 'downloaded', fileName: 'pump.zip' });
-    expect(clicked).toEqual(['pump.zip']);
+    expect(result).toEqual({ outcome: 'downloaded', fileName: 'pump.svg' });
+    expect(clicked).toEqual(['pump.svg']);
     expect(document.querySelector('a[download]')).toBeNull();
   });
 
@@ -90,13 +90,13 @@ describe('saveTextFile', () => {
     });
     expect(await saveFile(document, FILE)).toEqual({
       outcome: 'downloaded',
-      fileName: 'pump.zip',
+      fileName: 'pump.svg',
     });
-    expect(clicked).toEqual(['pump.zip']);
+    expect(clicked).toEqual(['pump.svg']);
   });
 
   it('aborts a failed write instead of committing a partial file, and rejects', async () => {
-    const { handle, writable } = fakeHandle('pump.zip', { failWrite: true });
+    const { handle, writable } = fakeHandle('pump.svg', { failWrite: true });
     win.showSaveFilePicker = vi.fn(async () => handle);
     await expect(saveFile(document, FILE)).rejects.toThrow('disk full');
     expect(writable.abort).toHaveBeenCalled();

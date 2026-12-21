@@ -3,19 +3,18 @@ import { SymbolDefinition, SymbolDocument, SymbolElementMetadata } from '../mode
 import { SymbolPart } from '../models/symbol-part.model';
 import { SVG_NS, num, readViewBox } from '../utils/svg-dom';
 import { safeFileName } from '../utils/file';
-import { createZip } from '../utils/zip';
 import { buildBreakdown } from './symbol-breakdown.service';
+import { isFillGroup, readFill } from './symbol-fill.service';
+
+/** `id` of the `<metadata>` element that carries the definition. */
+export const DEFINITION_ID = 'symbol-definition';
 
 export interface SymbolExport {
+  /** Suggested file name, e.g. `pump-01.svg`. */
+  readonly fileName: string;
+  /** The symbol's artwork with `definition` embedded. */
   readonly svg: string;
   readonly definition: SymbolDefinition;
-}
-
-/** The SVG and its JSON definition bundled in one ZIP archive. */
-export interface SymbolPackage {
-  /** Suggested archive name, e.g. `pump-01.zip`. */
-  readonly fileName: string;
-  readonly zip: Uint8Array<ArrayBuffer>;
 }
 
 /** Visit `a` and its structural twin `b` (a deep clone) in parallel. */
@@ -39,20 +38,24 @@ function optStr(el: Element, attr: string): string | undefined {
   return el.getAttribute(attr) || undefined;
 }
 
+/** Write the definition as the SVG's first child, replacing one from an earlier export. */
+function embedDefinition(svg: SVGSVGElement, definition: SymbolDefinition): void {
+  svg.querySelectorAll(`metadata[id="${DEFINITION_ID}"]`).forEach((n) => n.remove());
+  const metadata = svg.ownerDocument.createElementNS(SVG_NS, 'metadata');
+  metadata.setAttribute('id', DEFINITION_ID);
+  metadata.setAttribute('data-type', 'application/json');
+  metadata.textContent = JSON.stringify(definition, null, 2);
+  svg.prepend(metadata);
+}
+
 /**
- * Serialize the symbol and its JSON definition (POC `exportFiles` +
- * `buildDefinition`). The live document is never touched: a clone is
+ * Serialize the symbol as one SVG with its JSON definition embedded (POC
+ * `exportFiles` + `buildDefinition`). The live document is never touched: a clone is
  * annotated with the persistent part metadata (POC-compatible attributes:
  * `data-symbol-element`, `data-name`, `data-role`, `data-locked`) and parts
  * without an `id` receive their deterministic part id.
- * `svgFile` is the SVG file name the JSON definition refers to.
  */
-export function exportSymbol(
-  doc: SymbolDocument,
-  name: string,
-  createdAt: string,
-  svgFile = 'symbol.svg',
-): SymbolExport {
+export function exportSymbol(doc: SymbolDocument, name: string, createdAt: string): SymbolExport {
   const breakdown = buildBreakdown(doc);
   const clone = doc.root.cloneNode(true) as SVGSVGElement;
   const elements: SymbolElementMetadata[] = [];
@@ -67,21 +70,25 @@ export function exportSymbol(
     elements.push(describe(copy, part));
   }
 
+  // Drawn levels that a fill replaced are editor history, not part of the symbol.
+  clone.querySelectorAll('[data-sd-fill-role="replaced"]').forEach((n) => n.remove());
   clone.setAttribute('xmlns', SVG_NS);
   const vb = readViewBox(doc.root);
+  const definition: SymbolDefinition = {
+    schemaVersion: 2,
+    symbolType: 'composite-svg',
+    name,
+    width: vb.width,
+    height: vb.height,
+    viewBox: `${vb.x} ${vb.y} ${vb.width} ${vb.height}`,
+    elements,
+    createdAt,
+  };
+  embedDefinition(clone, definition);
   return {
+    fileName: `${safeFileName(name)}.svg`,
     svg: new XMLSerializer().serializeToString(clone),
-    definition: {
-      schemaVersion: 1,
-      symbolType: 'composite-svg',
-      name,
-      width: vb.width,
-      height: vb.height,
-      viewBox: `${vb.x} ${vb.y} ${vb.width} ${vb.height}`,
-      svgFile,
-      elements,
-      createdAt,
-    },
+    definition,
   };
 }
 
@@ -116,47 +123,13 @@ function describe(el: Element, part: SymbolPart): SymbolElementMetadata {
     fontWeight: optStr(el, 'font-weight'),
     fontStyle: optStr(el, 'font-style'),
     textAnchor: optStr(el, 'text-anchor'),
+    level: isFillGroup(el) ? readFill(el) : undefined,
   };
-}
-
-/**
- * Bundle the exported symbol as `<base>.zip` containing `<base>.svg` and
- * `<base>.json`; the definition's `svgFile` points at the SVG entry.
- */
-export function exportSymbolPackage(
-  doc: SymbolDocument,
-  name: string,
-  createdAt: string,
-): SymbolPackage {
-  const base = safeFileName(name);
-  const svgFile = `${base}.svg`;
-  const out = exportSymbol(doc, name, createdAt, svgFile);
-  const zip = createZip(
-    [
-      { name: svgFile, content: out.svg },
-      { name: `${base}.json`, content: JSON.stringify(out.definition, null, 2) },
-    ],
-    new Date(createdAt),
-  );
-  return { fileName: `${base}.zip`, zip };
 }
 
 @Injectable({ providedIn: 'root' })
 export class SymbolExportService {
-  export(
-    doc: SymbolDocument,
-    name: string,
-    svgFile?: string,
-    createdAt = new Date().toISOString(),
-  ): SymbolExport {
-    return exportSymbol(doc, name, createdAt, svgFile);
-  }
-
-  exportPackage(
-    doc: SymbolDocument,
-    name: string,
-    createdAt = new Date().toISOString(),
-  ): SymbolPackage {
-    return exportSymbolPackage(doc, name, createdAt);
+  export(doc: SymbolDocument, name: string, createdAt = new Date().toISOString()): SymbolExport {
+    return exportSymbol(doc, name, createdAt);
   }
 }
