@@ -151,6 +151,10 @@ public sealed class I2PDbContext : DbContext
             entity.Property(x => x.PasswordHash).HasMaxLength(500).IsRequired();
             entity.Property(x => x.DisplayName).HasMaxLength(200);
             entity.Property(x => x.TenantId).HasMaxLength(100).IsRequired();
+            entity.Property(x => x.Email).HasMaxLength(256);
+            entity.Property(x => x.ThemePreference).HasMaxLength(32);
+            entity.Property(x => x.LanguagePreference).HasMaxLength(8);
+            entity.Property(x => x.ConnectorViewPreference).HasMaxLength(16);
             entity.HasIndex(x => x.UserName).IsUnique();
             entity.HasIndex(x => x.TenantId);
         });

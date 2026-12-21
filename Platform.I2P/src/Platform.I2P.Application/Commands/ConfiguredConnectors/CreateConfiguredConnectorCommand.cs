@@ -45,10 +45,10 @@ public sealed class CreateConfiguredConnectorValidator : AbstractValidator<Creat
             .WithMessage("Parameters must be 1 MiB or fewer.");
 
         RuleFor(x => x.Request)
-            .Must(r => r is null || ParameterDocument.IsValid(r.Type, r.Parameters, r.ParametersFormat, out _))
+            .Must(r => r is null || ParameterDocument.IsValid(r.Type, r.Parameters, r.ParametersFormat, out _, requireSoapXml: true))
             .WithMessage(x =>
             {
-                ParameterDocument.IsValid(x.Request?.Type, x.Request?.Parameters, x.Request?.ParametersFormat, out var error);
+                ParameterDocument.IsValid(x.Request?.Type, x.Request?.Parameters, x.Request?.ParametersFormat, out var error, requireSoapXml: true);
                 return error;
             });
     }
@@ -78,13 +78,30 @@ public static class ParameterDocument
         return string.Equals(type, "rest", StringComparison.OrdinalIgnoreCase) ? "yaml" : "json";
     }
 
-    public static bool IsValid(string? type, string? content, string? requestedFormat, out string error)
+    public static bool IsValid(
+        string? type,
+        string? content,
+        string? requestedFormat,
+        out string error,
+        bool requireSoapXml = false)
     {
         error = string.Empty;
         if (string.IsNullOrWhiteSpace(content))
         {
             error = "Parameters are required.";
             return false;
+        }
+
+        var isSoap = string.Equals(type, "soap", StringComparison.OrdinalIgnoreCase);
+        if (requireSoapXml && isSoap)
+        {
+            if (!content.TrimStart().StartsWith('<') || !IsWellFormedXml(content))
+            {
+                error = "SOAP parameters must be valid XML.";
+                return false;
+            }
+
+            return true;
         }
 
         var format = DetectFormat(type, content, requestedFormat);
@@ -116,23 +133,13 @@ public static class ParameterDocument
                 return false;
             }
 
-            try
+            if (IsWellFormedXml(content))
             {
-                var settings = new XmlReaderSettings
-                {
-                    DtdProcessing = DtdProcessing.Prohibit,
-                    XmlResolver = null,
-                    MaxCharactersFromEntities = 0
-                };
-                using var reader = XmlReader.Create(new StringReader(content), settings);
-                XDocument.Load(reader);
                 return true;
             }
-            catch (XmlException)
-            {
-                error = "SOAP parameters must be valid JSON or XML.";
-                return false;
-            }
+
+            error = "SOAP parameters must be valid XML.";
+            return false;
         }
 
         if (format == "yaml" && string.Equals(type, "rest", StringComparison.OrdinalIgnoreCase))
@@ -149,6 +156,26 @@ public static class ParameterDocument
 
         error = "Parameters format is not supported for this connector type.";
         return false;
+    }
+
+    private static bool IsWellFormedXml(string content)
+    {
+        try
+        {
+            var settings = new XmlReaderSettings
+            {
+                DtdProcessing = DtdProcessing.Prohibit,
+                XmlResolver = null,
+                MaxCharactersFromEntities = 0
+            };
+            using var reader = XmlReader.Create(new StringReader(content), settings);
+            XDocument.Load(reader);
+            return true;
+        }
+        catch (XmlException)
+        {
+            return false;
+        }
     }
 }
 
@@ -192,7 +219,9 @@ public sealed class CreateConfiguredConnectorHandler
             ?? throw new InvalidOperationException("Unsupported connector type.");
 
         var actor = string.IsNullOrWhiteSpace(_user.Subject) ? "unknown" : _user.Subject;
-        var format = ParameterDocument.DetectFormat(type.Type, request.Parameters, request.ParametersFormat);
+        var format = string.Equals(type.Type, "soap", StringComparison.OrdinalIgnoreCase)
+            ? "xml"
+            : ParameterDocument.DetectFormat(type.Type, request.Parameters, request.ParametersFormat);
         var instance = ConfiguredConnectorInstance.Create(
             tenantId,
             instanceId,

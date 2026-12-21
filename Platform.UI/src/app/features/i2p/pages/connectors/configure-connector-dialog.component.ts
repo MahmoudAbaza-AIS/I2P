@@ -148,7 +148,7 @@ interface TypeGroup {
                     <span class="required" aria-hidden="true">*</span>
                   </label>
                   <div class="parameters-tools">
-                    @if (parametersFormat === 'json') {
+                    @if (parametersFormat === 'json' && type !== 'soap') {
                       <button
                         type="button"
                         class="btn-link"
@@ -562,13 +562,13 @@ export class ConfigureConnectorDialogComponent implements OnInit {
 
   protected acceptTypes(): string {
     return this.selectedType() === 'soap'
-      ? '.json,.xml,.wsdl,application/json,text/xml,application/xml'
+      ? '.xml,.wsdl,text/xml,application/xml'
       : '.json,.yaml,.yml,application/json,text/yaml,application/x-yaml';
   }
 
   protected parametersPlaceholder(): string {
     if (this.selectedType() === 'soap') {
-      return '{\n  "endpoint": "https://example.com/service",\n  "wsdl": "https://example.com/service?wsdl"\n}';
+      return '<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">\n  <soap:Body>\n    <endpoint>https://example.com/service</endpoint>\n  </soap:Body>\n</soap:Envelope>';
     }
     return '{\n  "baseUrl": "https://api.example.com",\n  "healthPath": "/health"\n}';
   }
@@ -688,7 +688,11 @@ export class ConfigureConnectorDialogComponent implements OnInit {
       return;
     }
     if (!this.parameters.trim()) {
-      this.formError.set('Parameters are required. Enter JSON or upload a file.');
+      this.formError.set(
+        type === 'soap'
+          ? 'Parameters are required. Enter XML or upload a file.'
+          : 'Parameters are required. Enter JSON or upload a file.'
+      );
       return;
     }
 
@@ -700,7 +704,7 @@ export class ConfigureConnectorDialogComponent implements OnInit {
     }
 
     let content = this.parameters;
-    if (format === 'json') {
+    if (format === 'json' && type !== 'soap') {
       content = JSON.stringify(JSON.parse(this.parameters), null, 2);
     }
 
@@ -711,7 +715,7 @@ export class ConfigureConnectorDialogComponent implements OnInit {
         label: this.label.trim(),
         type,
         parameters: content,
-        parametersFormat: format,
+        parametersFormat: type === 'soap' ? 'xml' : format,
       })
       .subscribe({
         next: (result) => {
@@ -756,7 +760,7 @@ export class ConfigureConnectorDialogComponent implements OnInit {
     const name = file.name.toLowerCase();
     const allowed =
       this.selectedType() === 'soap'
-        ? ['.json', '.xml', '.wsdl']
+        ? ['.xml', '.wsdl']
         : ['.json', '.yaml', '.yml'];
     if (!allowed.some((ext) => name.endsWith(ext))) {
       this.formError.set(`Unsupported file type. Choose one of: ${allowed.join(', ')}.`);
@@ -814,6 +818,13 @@ export class ConfigureConnectorDialogComponent implements OnInit {
   }
 
   private validateParameters(type: string, content: string, format: string): string | null {
+    if (type === 'soap') {
+      if (!content.trimStart().startsWith('<')) {
+        return 'SOAP parameters must be valid XML.';
+      }
+      const doc = new DOMParser().parseFromString(content, 'application/xml');
+      return doc.querySelector('parsererror') ? 'SOAP parameters must be valid XML.' : null;
+    }
     if (format === 'json') {
       try {
         const parsed = JSON.parse(content);
@@ -830,7 +841,7 @@ export class ConfigureConnectorDialogComponent implements OnInit {
         return 'REST API parameters must be JSON or YAML.';
       }
       const doc = new DOMParser().parseFromString(content, 'application/xml');
-      return doc.querySelector('parsererror') ? 'SOAP parameters must be valid JSON or XML.' : null;
+      return doc.querySelector('parsererror') ? 'SOAP parameters must be valid XML.' : null;
     }
     if (format === 'yaml' && type === 'rest') {
       return /openapi|swagger/i.test(content) ? null : 'YAML parameters must contain an OpenAPI definition.';

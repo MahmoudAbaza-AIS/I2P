@@ -1,32 +1,24 @@
 import { Routes } from '@angular/router';
-import { roleGuard } from '../../core/auth/auth.guard';
+import { homeRedirectGuard, pageGuard } from '../../core/auth/navigation-access';
 
 /**
  * Lazy-loaded routes for the I2P (Integration) feature area.
  *
- * Role mapping (I2P-12):
- *  health          → Integration.Reader | Integration.Operator | Integration.Admin
- *  platform-health → Integration.Reader | Integration.Operator | Integration.Admin
- *  exchanges       → Integration.Operator | Integration.Admin
- *  connectors/api       → Integration.Reader | Integration.Operator | Integration.Admin (import: Admin)
- *  connectors/http-api  → Integration.Reader | Integration.Operator | Integration.Admin (manage/approve: Admin)
- *
- * Roles are read from OIDC ID-token claims or the platform JWT issued by
- * POST /api/v1/platform/auth/login.
- *
- * Full role-mapping table: Platform.Docs/security/DASHBOARD_ROLE_MAPPING.md
+ * Access follows the signed-in account's role:
+ *  health / platform-health → Administrator, Operator, Viewer, and Integration roles
+ *  exchanges                → Administrator, Operator, and Integration.Operator
+ *  connectors               → every signed-in account, including Executive and Manager
  */
 export const I2P_ROUTES: Routes = [
   {
     path: '',
-    redirectTo: 'health',
     pathMatch: 'full',
+    canActivate: [homeRedirectGuard],
+    children: [],
   },
   {
     path: 'health',
-    canActivate: [
-      roleGuard('Integration.Reader', 'Integration.Operator', 'Integration.Admin'),
-    ],
+    canActivate: [pageGuard('integration-health')],
     loadComponent: () =>
       import('./pages/health/health-page.component').then(
         (m) => m.HealthPageComponent
@@ -35,9 +27,7 @@ export const I2P_ROUTES: Routes = [
   },
   {
     path: 'exchanges',
-    canActivate: [
-      roleGuard('Integration.Operator', 'Integration.Admin'),
-    ],
+    canActivate: [pageGuard('exchanges')],
     loadComponent: () =>
       import('./pages/exchanges/exchanges-page.component').then(
         (m) => m.ExchangesPageComponent
@@ -46,9 +36,7 @@ export const I2P_ROUTES: Routes = [
   },
   {
     path: 'platform-health',
-    canActivate: [
-      roleGuard('Integration.Reader', 'Integration.Operator', 'Integration.Admin'),
-    ],
+    canActivate: [pageGuard('platform-health')],
     loadComponent: () =>
       import('./pages/platform-health/platform-health-page.component').then(
         (m) => m.PlatformHealthPageComponent
@@ -58,9 +46,7 @@ export const I2P_ROUTES: Routes = [
   {
     path: 'connectors',
     pathMatch: 'full',
-    canActivate: [
-      roleGuard('Integration.Reader', 'Integration.Operator', 'Integration.Admin'),
-    ],
+    canActivate: [pageGuard('connectors')],
     loadComponent: () =>
       import('./pages/connectors/connectors-page.component').then(
         (m) => m.ConnectorsPageComponent
@@ -69,9 +55,7 @@ export const I2P_ROUTES: Routes = [
   },
   {
     path: 'connectors/instances/:id',
-    canActivate: [
-      roleGuard('Integration.Reader', 'Integration.Operator', 'Integration.Admin'),
-    ],
+    canActivate: [pageGuard('connectors')],
     loadComponent: () =>
       import('./pages/connectors/configured-connector-detail-page.component').then(
         (m) => m.ConfiguredConnectorDetailPageComponent
@@ -80,9 +64,7 @@ export const I2P_ROUTES: Routes = [
   },
   {
     path: 'connectors/api',
-    canActivate: [
-      roleGuard('Integration.Reader', 'Integration.Operator', 'Integration.Admin'),
-    ],
+    canActivate: [pageGuard('connectors')],
     loadComponent: () =>
       import('./pages/connectors/api-connectors-page.component').then(
         (m) => m.ApiConnectorsPageComponent
@@ -91,9 +73,7 @@ export const I2P_ROUTES: Routes = [
   },
   {
     path: 'connectors/api/:id',
-    canActivate: [
-      roleGuard('Integration.Reader', 'Integration.Operator', 'Integration.Admin'),
-    ],
+    canActivate: [pageGuard('connectors')],
     loadComponent: () =>
       import('./pages/connectors/api-connector-detail-page.component').then(
         (m) => m.ApiConnectorDetailPageComponent
@@ -102,9 +82,7 @@ export const I2P_ROUTES: Routes = [
   },
   {
     path: 'connectors/http-api',
-    canActivate: [
-      roleGuard('Integration.Reader', 'Integration.Operator', 'Integration.Admin'),
-    ],
+    canActivate: [pageGuard('connectors')],
     loadComponent: () =>
       import('./pages/connectors/http-api-instances-page.component').then(
         (m) => m.HttpApiInstancesPageComponent
@@ -113,9 +91,7 @@ export const I2P_ROUTES: Routes = [
   },
   {
     path: 'connectors/http-api/:id',
-    canActivate: [
-      roleGuard('Integration.Reader', 'Integration.Operator', 'Integration.Admin'),
-    ],
+    canActivate: [pageGuard('connectors')],
     loadComponent: () =>
       import('./pages/connectors/http-api-instance-detail-page.component').then(
         (m) => m.HttpApiInstanceDetailPageComponent

@@ -30,13 +30,15 @@ public sealed class UserSeedTests
         await UserSeed.EnsureDevelopmentUsersAsync(db, config, env, logger);
 
         var firstCount = await db.Users.CountAsync();
-        firstCount.Should().Be(4);
+        firstCount.Should().Be(6);
 
         await UserSeed.EnsureFirstAdminAsync(db, config, env, logger);
         await UserSeed.EnsureDevelopmentUsersAsync(db, config, env, logger);
 
         (await db.Users.CountAsync()).Should().Be(firstCount);
         (await db.Users.CountAsync(u => u.UserName == UserSeed.DevelopmentUserNames.Admin)).Should().Be(1);
+        (await db.Users.CountAsync(u => u.UserName == UserSeed.DevelopmentUserNames.Executive)).Should().Be(1);
+        (await db.Users.CountAsync(u => u.UserName == UserSeed.DevelopmentUserNames.Manager)).Should().Be(1);
         (await db.Users.CountAsync(u => u.UserName == UserSeed.DevelopmentUserNames.Operator)).Should().Be(1);
         (await db.Users.CountAsync(u => u.UserName == UserSeed.DevelopmentUserNames.Viewer)).Should().Be(1);
         (await db.Users.CountAsync(u => u.UserName == UserSeed.DevelopmentUserNames.Inactive)).Should().Be(1);
