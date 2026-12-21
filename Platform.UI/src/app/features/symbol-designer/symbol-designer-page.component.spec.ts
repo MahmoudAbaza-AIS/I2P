@@ -131,14 +131,39 @@ describe('SymbolDesignerPageComponent', () => {
     expect(el.textContent).not.toMatch(/symbolDesigner\./);
 
     // The exported symbol never depends on the UI language (rule 3c).
-    const pkg = new TextDecoder().decode(
-      TestBed.inject(SymbolExportService).exportPackage(
-        store.doc()!,
-        'Tile bed',
-        '2026-11-29T00:00:00.000Z',
-      ).zip,
+    const { svg } = TestBed.inject(SymbolExportService).export(
+      store.doc()!,
+      'Tile bed',
+      '2026-11-29T00:00:00.000Z',
     );
-    expect(pkg).toContain('data-name="White rounded square"');
+    expect(svg).toContain('data-name="White rounded square"');
+  });
+
+  it('opens a bar already fillable and drives its level from the panel', async () => {
+    const { fixture, store, el } = create();
+    const source = readSample('chart-parts/side-bar-red.svg');
+    await store.importFile(new File([source], 'bar.svg', { type: 'image/svg+xml' }));
+    // The track and drawn level arrive as one fillable part, with nothing to undo.
+    expect(store.partCount()).toBe(1);
+    expect(store.canUndo()).toBe(false);
+    store.select(store.roots()[0].id);
+    fixture.detectChanges();
+    const button = (text: string) =>
+      Array.from(el.querySelectorAll('button')).find((b) => b.textContent?.includes(text))!;
+
+    const slider = el.querySelector<HTMLInputElement>('.sd-fill__segment input[type="range"]')!;
+    expect(slider.value).toBe('20');
+    slider.value = '65';
+    slider.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(store.fill()?.total).toBe(65);
+    expect(el.querySelector('[role="treeitem"] .sd-badge')?.textContent).toContain('65%');
+    expect(el.textContent).not.toMatch(/symbolDesigner./);
+
+    button('Remove fill').click();
+    fixture.detectChanges();
+    expect(store.fill()).toBeNull();
+    expect(store.partCount()).toBe(2);
   });
 
   it('shows a translated error state for an invalid file', async () => {

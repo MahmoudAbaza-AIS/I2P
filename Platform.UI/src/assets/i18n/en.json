@@ -368,8 +368,8 @@
       "label": "Designer tools",
       "file": "File",
       "import": "Import SVG",
-      "export": "Export SVG + JSON (.zip)…",
-      "exportHint": "Save the edited SVG and its JSON definition together in one ZIP file and choose where to save it",
+      "export": "Export SVG",
+      "exportHint": "Save the symbol as one SVG file with its JSON definition inside and choose where to save it",
       "history": "History",
       "undo": "Undo",
       "redo": "Redo",
@@ -430,7 +430,7 @@
       "exportFailed": "The file could not be saved. Check that the location is writable and try again."
     },
     "export": {
-      "zipType": "ZIP archive (SVG + JSON)"
+      "svgType": "SVG symbol"
     },
     "status": {
       "empty": "Open a symbol to begin.",
@@ -447,9 +447,10 @@
       "ungrouped": "Group removed; its parts are now independent.",
       "groupedAll": "Grouped all artwork into symbol-content.",
       "added": "Added {{name}}.",
-      "gaugeApplied": "Gauge path filled to {{percent}}%.",
-      "gaugeCleared": "Gauge progress cleared.",
-      "ungroupBlocked": "This group uses {{effect}}; ungrouping would change the artwork."
+      "ungroupBlocked": "This group uses {{effect}}; ungrouping would change the artwork.",
+      "fillAdded": "Shape is now fillable. Set its level in Properties.",
+      "fillReplaced": "Shape is now fillable. Its drawn level was read and replaced.",
+      "fillRemoved": "Fill removed; original artwork restored."
     },
     "tree": {
       "title": "Parts",
@@ -525,12 +526,6 @@
       "scaleX": "Scale X",
       "scaleY": "Scale Y",
       "rotation": "Rotation (degrees)",
-      "gauge": "Gauge path progress",
-      "gaugePercent": "Fill percentage",
-      "gaugeColor": "Progress colour",
-      "gaugeApply": "Apply gauge fill",
-      "gaugeClear": "Clear progress",
-      "gaugeHelp": "For an arc or line path, progress is drawn along the path from its start point.",
       "noSelectionHeading": "No part selected",
       "noSelectionMessage": "Select a part on the canvas or in the parts list to edit it."
     },
@@ -646,6 +641,37 @@
       "emptyGroup": "empty {{shape}}",
       "instanceOf": "instance of {{inner}}",
       "indexed": "{{name}} {{index}}"
+    },
+    "fill": {
+      "title": "Fill level",
+      "make": "Make fillable",
+      "help": "Fills the whole bar or chart element this shape belongs to, by percentage.",
+      "color": "Colour of segment {{index}}",
+      "percent": "Percentage of segment {{index}}",
+      "total": "Total {{percent}}%",
+      "addSegment": "Add segment",
+      "removeSegment": "Remove segment",
+      "shape": "Fill style",
+      "direction": "Direction",
+      "showValue": "Show percentage",
+      "valueColor": "Percentage text colour",
+      "remove": "Remove fill",
+      "modes": {
+        "linear": "Straight",
+        "radial": "Circular",
+        "slant": "3D bar",
+        "stroke": "Along line"
+      },
+      "directions": {
+        "right": "Left to right",
+        "left": "Right to left",
+        "up": "Bottom to top",
+        "down": "Top to bottom",
+        "cw": "Clockwise",
+        "ccw": "Anticlockwise",
+        "forward": "From lower end",
+        "back": "From upper end"
+      }
     }
   }
 }

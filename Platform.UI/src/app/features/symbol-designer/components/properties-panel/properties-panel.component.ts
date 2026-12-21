@@ -1,17 +1,10 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  ViewEncapsulation,
-  effect,
-  inject,
-  signal,
-  untracked,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, inject } from '@angular/core';
 import { TranslocoModule } from '@jsverse/transloco';
 import { EditTransform, SYMBOL_ROLES, SymbolElementRole } from '../../models/symbol-part.model';
 import { StylePatch } from '../../services/symbol-edit.service';
 import { SymbolDesignerStore } from '../../state/symbol-designer.store';
 import { DesignerIconComponent } from '../designer-icon/designer-icon.component';
+import { FillPanelComponent } from '../fill-panel/fill-panel.component';
 
 /** POC option lists. Font names are technical values and stay untranslated. */
 const FONT_FAMILIES = [
@@ -36,7 +29,7 @@ let uid = 0;
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styleUrl: './properties-panel.component.css',
-  imports: [TranslocoModule, DesignerIconComponent],
+  imports: [TranslocoModule, DesignerIconComponent, FillPanelComponent],
   template: `
     <section class="sd-panel sd-props" [attr.aria-labelledby]="id + '-title'">
       <header class="sd-panel__head">
@@ -104,6 +97,8 @@ let uid = 0;
               </select>
             </label>
             <p class="sd-hint">{{ 'symbolDesigner.props.roleHelp' | transloco }}</p>
+
+            <app-fill-panel />
 
             @if (p.tag === 'text') {
               <fieldset class="sd-props__group">
@@ -317,57 +312,6 @@ let uid = 0;
                   (input)="onNumber($event, transformSetter('rotation'))"
               /></label>
             </fieldset>
-
-            @if (p.gaugeApplicable) {
-              <fieldset class="sd-props__group sd-props__group--accent">
-                <legend>
-                  <app-designer-icon name="gauge" /> {{ 'symbolDesigner.props.gauge' | transloco }}
-                </legend>
-                <label class="sd-field">
-                  <span
-                    >{{ 'symbolDesigner.props.gaugePercent' | transloco }}
-                    <output class="sd-ltr">{{ gaugePercent() ?? p.gaugePercent }}%</output></span
-                  >
-                  <input
-                    type="range"
-                    min="0"
-                    max="100"
-                    step="1"
-                    [value]="gaugePercent() ?? p.gaugePercent"
-                    (input)="gaugePercent.set(+value($event))"
-                  />
-                </label>
-                <label class="sd-field"
-                  ><span>{{ 'symbolDesigner.props.gaugeColor' | transloco }}</span>
-                  <span class="sd-color">
-                    <input
-                      type="color"
-                      [value]="gaugeColor() ?? p.gaugeColor"
-                      (input)="gaugeColor.set(value($event))"
-                    />
-                    <code class="sd-ltr">{{ gaugeColor() ?? p.gaugeColor }}</code>
-                  </span></label
-                >
-                <div class="sd-props__row">
-                  <button
-                    type="button"
-                    class="sd-btn sd-btn--primary"
-                    (click)="
-                      store.applyGauge(
-                        gaugePercent() ?? p.gaugePercent,
-                        gaugeColor() ?? p.gaugeColor
-                      )
-                    "
-                  >
-                    {{ 'symbolDesigner.props.gaugeApply' | transloco }}
-                  </button>
-                  <button type="button" class="sd-btn" (click)="store.clearGauge()">
-                    {{ 'symbolDesigner.props.gaugeClear' | transloco }}
-                  </button>
-                </div>
-                <p class="sd-hint">{{ 'symbolDesigner.props.gaugeHelp' | transloco }}</p>
-              </fieldset>
-            }
           }
         } @else {
           <div class="sd-panel__empty">
@@ -389,20 +333,6 @@ export class PropertiesPanelComponent {
   protected readonly fontStyles = FONT_STYLES;
   protected readonly anchors = TEXT_ANCHORS;
   protected readonly decorations = TEXT_DECORATIONS;
-
-  /** Pending gauge inputs (applied on button press, as in the POC); reset on selection change. */
-  protected readonly gaugePercent = signal<number | null>(null);
-  protected readonly gaugeColor = signal<string | null>(null);
-
-  constructor() {
-    effect(() => {
-      this.store.primaryId();
-      untracked(() => {
-        this.gaugePercent.set(null);
-        this.gaugeColor.set(null);
-      });
-    });
-  }
 
   protected readonly setX = (x: number) =>
     this.store.setPosition(x, this.store.properties()?.y ?? 0);

@@ -22,9 +22,9 @@ export function displayNameFromFile(file: string): string {
 export interface FileToSave {
   readonly suggestedName: string;
   readonly content: Blob;
-  /** e.g. `application/zip`. */
+  /** e.g. `image/svg+xml`. */
   readonly mime: string;
-  /** e.g. `.zip`. */
+  /** e.g. `.svg`. */
   readonly extension: string;
   /** File-type label in the save dialog (already translated). */
   readonly description: string;

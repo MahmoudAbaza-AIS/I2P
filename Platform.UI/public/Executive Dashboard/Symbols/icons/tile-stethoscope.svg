@@ -1,9 +1,69 @@
-<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="120" height="120" rx="24" fill="white" fill-opacity="0.05"/>
-<g clip-path="url(#clip0_827_10575)">
-<path d="M93.75 70C93.75 74.8325 89.8325 78.75 85 78.75C80.1675 78.75 76.25 74.8325 76.25 70C76.25 65.1675 80.1675 61.25 85 61.25C89.8325 61.25 93.75 65.1675 93.75 70Z" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5"/>
-<path d="M52.5 65V80C52.5 83.3152 53.817 86.4946 56.1612 88.8388C58.5054 91.183 61.6848 92.5 65 92.5H72.5C75.8152 92.5 78.9946 91.183 81.3388 88.8388C83.683 86.4946 85 83.3152 85 80V78.75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5"/>
-<path d="M62.5 32.5H70V47.2406C70 56.8562 62.35 64.875 52.7312 65C50.4137 65.0306 48.1132 64.6006 45.9633 63.7349C43.8133 62.8691 41.8567 61.5849 40.2071 59.9569C38.5575 58.3288 37.2478 56.3892 36.3539 54.2508C35.46 52.1124 34.9998 49.8177 35 47.5V32.5H42.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5"/>
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><metadata id="symbol-definition" data-type="application/json">{
+  "schemaVersion": 2,
+  "symbolType": "composite-svg",
+  "name": "Tile stethoscope",
+  "width": 120,
+  "height": 120,
+  "viewBox": "0 0 120 120",
+  "elements": [
+    {
+      "id": "p-0",
+      "name": "White rounded square",
+      "role": "graphic",
+      "elementType": "other",
+      "visible": true,
+      "locked": false,
+      "fill": "white"
+    },
+    {
+      "id": "p-1",
+      "name": "Clipped group (3 parts)",
+      "role": "graphic",
+      "elementType": "group",
+      "visible": true,
+      "locked": false
+    },
+    {
+      "id": "p-1-0",
+      "name": "White circle outline",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-1",
+      "visible": true,
+      "locked": false,
+      "stroke": "white",
+      "strokeWidth": 3
+    },
+    {
+      "id": "p-1-1",
+      "name": "White curve 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-1",
+      "visible": true,
+      "locked": false,
+      "stroke": "white",
+      "strokeWidth": 3
+    },
+    {
+      "id": "p-1-2",
+      "name": "White curve 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-1",
+      "visible": true,
+      "locked": false,
+      "stroke": "white",
+      "strokeWidth": 3
+    }
+  ],
+  "createdAt": "2026-12-20T00:00:00.000Z"
+}</metadata>
+<rect width="120" height="120" rx="24" fill="white" fill-opacity="0.05" id="p-0" data-symbol-element="true" data-role="graphic"/>
+<g clip-path="url(#clip0_827_10575)" id="p-1" data-symbol-element="true" data-role="graphic">
+<path d="M93.75 70C93.75 74.8325 89.8325 78.75 85 78.75C80.1675 78.75 76.25 74.8325 76.25 70C76.25 65.1675 80.1675 61.25 85 61.25C89.8325 61.25 93.75 65.1675 93.75 70Z" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5" id="p-1-0" data-symbol-element="true" data-role="graphic"/>
+<path d="M52.5 65V80C52.5 83.3152 53.817 86.4946 56.1612 88.8388C58.5054 91.183 61.6848 92.5 65 92.5H72.5C75.8152 92.5 78.9946 91.183 81.3388 88.8388C83.683 86.4946 85 83.3152 85 80V78.75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5" id="p-1-1" data-symbol-element="true" data-role="graphic"/>
+<path d="M62.5 32.5H70V47.2406C70 56.8562 62.35 64.875 52.7312 65C50.4137 65.0306 48.1132 64.6006 45.9633 63.7349C43.8133 62.8691 41.8567 61.5849 40.2071 59.9569C38.5575 58.3288 37.2478 56.3892 36.3539 54.2508C35.46 52.1124 34.9998 49.8177 35 47.5V32.5H42.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5" id="p-1-2" data-symbol-element="true" data-role="graphic"/>
 </g>
 <defs>
 <clipPath id="clip0_827_10575">

@@ -1,9 +1,72 @@
-<svg width="110" height="110" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<rect width="110" height="110" fill="url(#pattern0_827_10482)"/>
-<rect x="12.748" y="12.748" width="84.5027" height="84.5027" fill="url(#pattern1_827_10482)"/>
-<rect x="52.1191" y="47.6738" width="27.5244" height="10.0622" fill="url(#pattern2_827_10482)"/>
-<rect x="46.916" y="23.1035" width="11.3566" height="34.6314" fill="url(#pattern3_827_10482)"/>
-<rect x="49.334" y="49.334" width="11.3321" height="11.3321" fill="url(#pattern4_827_10482)"/>
+<svg width="110" height="110" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><metadata id="symbol-definition" data-type="application/json">{
+  "schemaVersion": 2,
+  "symbolType": "composite-svg",
+  "name": "Iso clock",
+  "width": 110,
+  "height": 110,
+  "viewBox": "0 0 110 110",
+  "elements": [
+    {
+      "id": "p-0",
+      "name": "Patterned square 3",
+      "role": "graphic",
+      "elementType": "other",
+      "visible": true,
+      "locked": false,
+      "fill": "url(#pattern0_827_10482)"
+    },
+    {
+      "id": "p-1",
+      "name": "Patterned square 2",
+      "role": "graphic",
+      "elementType": "other",
+      "visible": true,
+      "locked": false,
+      "x": 12.748,
+      "y": 12.748,
+      "fill": "url(#pattern1_827_10482)"
+    },
+    {
+      "id": "p-2",
+      "name": "Patterned rectangle 2",
+      "role": "graphic",
+      "elementType": "other",
+      "visible": true,
+      "locked": false,
+      "x": 52.1191,
+      "y": 47.6738,
+      "fill": "url(#pattern2_827_10482)"
+    },
+    {
+      "id": "p-3",
+      "name": "Patterned rectangle 1",
+      "role": "graphic",
+      "elementType": "other",
+      "visible": true,
+      "locked": false,
+      "x": 46.916,
+      "y": 23.1035,
+      "fill": "url(#pattern3_827_10482)"
+    },
+    {
+      "id": "p-4",
+      "name": "Patterned square 1",
+      "role": "graphic",
+      "elementType": "other",
+      "visible": true,
+      "locked": false,
+      "x": 49.334,
+      "y": 49.334,
+      "fill": "url(#pattern4_827_10482)"
+    }
+  ],
+  "createdAt": "2026-12-20T00:00:00.000Z"
+}</metadata>
+<rect width="110" height="110" fill="url(#pattern0_827_10482)" id="p-0" data-symbol-element="true" data-role="graphic"/>
+<rect x="12.748" y="12.748" width="84.5027" height="84.5027" fill="url(#pattern1_827_10482)" id="p-1" data-symbol-element="true" data-role="graphic"/>
+<rect x="52.1191" y="47.6738" width="27.5244" height="10.0622" fill="url(#pattern2_827_10482)" id="p-2" data-symbol-element="true" data-role="graphic"/>
+<rect x="46.916" y="23.1035" width="11.3566" height="34.6314" fill="url(#pattern3_827_10482)" id="p-3" data-symbol-element="true" data-role="graphic"/>
+<rect x="49.334" y="49.334" width="11.3321" height="11.3321" fill="url(#pattern4_827_10482)" id="p-4" data-symbol-element="true" data-role="graphic"/>
 <defs>
 <pattern id="pattern0_827_10482" patternContentUnits="objectBoundingBox" width="1" height="1">
 <use xlink:href="#image0_827_10482" transform="scale(0.000976779)"/>

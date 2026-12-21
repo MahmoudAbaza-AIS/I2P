@@ -36,10 +36,7 @@ export const STYLABLE_TAGS: ReadonlySet<string> = new Set([
   'polygon',
 ]);
 
-/** Gauge progress is applicable to stroke-able open paths (POC rule). */
-export const GAUGE_TAGS: ReadonlySet<string> = new Set(['path', 'polyline', 'line']);
-
-export function partKind(tag: string): PartKind {
+export function partKind(tag: string): Exclude<PartKind, 'fill'> {
   switch (tag) {
     case 'g':
       return 'group';

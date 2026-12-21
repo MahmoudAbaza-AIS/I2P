@@ -1,3 +1,4 @@
+import { FillSpec } from './symbol-fill.model';
 import { PartMeta, SymbolElementRole } from './symbol-part.model';
 
 /**
@@ -39,17 +40,21 @@ export interface SymbolElementMetadata {
   fontWeight?: string;
   fontStyle?: string;
   textAnchor?: string;
+  /** Present on fillable parts, so a dashboard can bind data to the level. */
+  level?: FillSpec;
 }
 
-/** Exported JSON definition. Schema v1, compatible with the standalone POC. */
+/**
+ * Symbol definition, embedded as JSON in the exported SVG. Schema v2: v1 (the
+ * POC's separate JSON file) minus `svgFile`.
+ */
 export interface SymbolDefinition {
-  schemaVersion: 1;
+  schemaVersion: 2;
   symbolType: 'composite-svg';
   name: string;
   width: number;
   height: number;
   viewBox: string;
-  svgFile: string;
   elements: SymbolElementMetadata[];
   createdAt: string;
 }

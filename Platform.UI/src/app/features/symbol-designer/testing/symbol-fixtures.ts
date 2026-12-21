@@ -2,6 +2,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { SymbolDocument } from '../models/symbol.model';
 import { parseAndSanitizeSvg } from '../services/svg-import.service';
 import { createSymbolDocument } from '../services/symbol-breakdown.service';
+import { DEFINITION_ID } from '../services/symbol-export.service';
 
 /**
  * Spec-only helpers. Sample symbols are read (never written) from the public
@@ -46,7 +47,8 @@ export function docFrom(source: string): SymbolDocument {
  * Structural fingerprint used to compare SVGs for visual equivalence:
  * tags, attributes and text, ignoring the metadata attributes the exporter
  * adds (`data-symbol-element/name/role/locked/hidden`) and ids it assigns to
- * id-less parts (pass the original to know which ids existed).
+ * id-less parts (pass the original to know which ids existed). The embedded
+ * definition block is skipped too.
  */
 export function fingerprint(root: Element, ignoreIdsNotIn?: ReadonlySet<string>): string {
   const skip = new Set([
@@ -63,7 +65,10 @@ export function fingerprint(root: Element, ignoreIdsNotIn?: ReadonlySet<string>)
       .map((a) => `${a.name}=${a.value}`)
       .sort()
       .join(' ');
-    const kids = Array.from(el.children).map(walk).join('');
+    const kids = Array.from(el.children)
+      .filter((c) => c.getAttribute('id') !== DEFINITION_ID)
+      .map(walk)
+      .join('');
     const text = el.children.length === 0 ? (el.textContent ?? '').trim() : '';
     return `<${el.localName} ${attrs}>${text}${kids}</>`;
   };

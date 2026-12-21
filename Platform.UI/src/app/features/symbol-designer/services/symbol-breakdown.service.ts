@@ -23,6 +23,7 @@ import {
   labelKey,
   namingContext,
 } from '../utils/part-naming';
+import { baseShapes, isFillGroup, readFill, totalPercent } from './symbol-fill.service';
 
 /**
  * Editor attributes written by the POC (and by our exporter). On import they
@@ -68,7 +69,8 @@ export function walkParts(root: Element, visit: Visit): void {
       const tag = child.localName;
       if (PART_TAGS.has(tag)) {
         visit(child, parentPart, childPath);
-        if (tag === 'g') walk(child, childPath, child);
+        // A fillable group is one part; the fill controls manage its insides.
+        if (tag === 'g' && !isFillGroup(child)) walk(child, childPath, child);
       } else if (TRANSPARENT_TAGS.has(tag)) {
         walk(child, childPath, parentPart);
       }
@@ -194,7 +196,8 @@ export function buildBreakdown(doc: SymbolDocument): BreakdownResult {
       name: m.name ?? formatPartLabel(auto, englishPartNames),
       label: m.name ? null : auto,
       tag: el.localName,
-      kind: partKind(el.localName),
+      kind: isFillGroup(el) ? 'fill' : partKind(el.localName),
+      ...(isFillGroup(el) ? { fillPercent: totalPercent(readFill(el)) } : {}),
       role: m.role,
       visible: isElementVisible(el),
       locked: m.locked,
@@ -236,13 +239,15 @@ function autoLabels(
     const { el } = order[i];
     raw.set(
       el,
-      el.localName === 'g'
-        ? describeGroup(
-            el,
-            (kids.get(el) ?? []).map((k) => raw.get(k)!),
-            ctx,
-          )
-        : describeLeaf(el, ctx),
+      isFillGroup(el) && baseShapes(el)[0]
+        ? describeLeaf(baseShapes(el)[0], ctx)
+        : el.localName === 'g'
+          ? describeGroup(
+              el,
+              (kids.get(el) ?? []).map((k) => raw.get(k)!),
+              ctx,
+            )
+          : describeLeaf(el, ctx),
     );
   }
 
