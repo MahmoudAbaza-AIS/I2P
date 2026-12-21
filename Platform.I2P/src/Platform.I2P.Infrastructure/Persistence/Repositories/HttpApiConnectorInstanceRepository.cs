@@ -48,4 +48,13 @@ public sealed class HttpApiConnectorInstanceRepository : IHttpApiConnectorInstan
 
         return (items, total);
     }
+
+    public async Task<IReadOnlyList<HttpApiConnectorInstance>> ListForTenantAsync(
+        string tenantId,
+        CancellationToken cancellationToken = default)
+    {
+        return await _db.HttpApiConnectorInstances.AsNoTracking()
+            .Where(x => x.TenantId == tenantId)
+            .ToListAsync(cancellationToken);
+    }
 }

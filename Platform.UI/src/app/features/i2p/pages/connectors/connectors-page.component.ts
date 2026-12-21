@@ -1,10 +1,11 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 import { forkJoin, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { AuthService } from '../../../../core/auth/auth.service';
+import { AccountSettingsService } from '../../../../core/account/account-settings.service';
 import { ApiError } from '../../../../core/http/api-error';
 import { DisplayTimePipe } from '../../../../core/time/display-time.pipe';
 import { RelativeTimePipe } from '../../../../core/time/relative-time.pipe';
@@ -23,6 +24,7 @@ import {
   PagedResultDto,
 } from '../../data/integration.models';
 import { ConfigureConnectorDialogComponent } from './configure-connector-dialog.component';
+import { ConnectorTreeViewComponent } from './connector-tree-view.component';
 import { ConnectorIconComponent, ConnectorIconName, connectorTypeIcon } from './connector-icon.component';
 
 type PageState = 'loading' | 'loaded' | 'error' | 'unauthorized';
@@ -71,6 +73,7 @@ interface InstanceRow {
     ErrorStateComponent,
     UnauthorizedStateComponent,
     ConfigureConnectorDialogComponent,
+    ConnectorTreeViewComponent,
     ConnectorIconComponent,
   ],
   template: `
@@ -161,6 +164,28 @@ interface InstanceRow {
               {{ 'i2p.connectors.center.instances' | transloco }}
             </h2>
             <span class="count">{{ rows().length }}</span>
+            <div class="view-switch" role="group" [attr.aria-label]="'i2p.connectors.center.tree.viewMode' | transloco">
+              <button
+                type="button"
+                class="view-option"
+                [class.view-option--active]="instanceView() === 'list'"
+                [attr.aria-pressed]="instanceView() === 'list'"
+                (click)="selectView('list')"
+              >
+                <app-connector-icon name="format" />
+                {{ 'i2p.connectors.center.tree.listView' | transloco }}
+              </button>
+              <button
+                type="button"
+                class="view-option"
+                [class.view-option--active]="instanceView() === 'tree'"
+                [attr.aria-pressed]="instanceView() === 'tree'"
+                (click)="selectView('tree')"
+              >
+                <app-connector-icon name="catalog" />
+                {{ 'i2p.connectors.center.tree.treeView' | transloco }}
+              </button>
+            </div>
           </div>
 
           @if (rows().length === 0) {
@@ -169,6 +194,14 @@ interface InstanceRow {
               <p class="empty-title">{{ 'i2p.connectors.center.empty.heading' | transloco }}</p>
               <p>{{ 'i2p.connectors.center.empty.message' | transloco }}</p>
             </div>
+          } @else if (instanceView() === 'tree') {
+            <app-connector-tree-view
+              [rows]="rows()"
+              [canTest]="canTest()"
+              [canManage]="canManage()"
+              [busyKeys]="busyRows()"
+              (action)="runAction($event.row, $event.action)"
+            />
           } @else {
             <div class="table-wrap">
               <table class="table" [attr.aria-label]="'i2p.connectors.center.instances' | transloco">
@@ -505,6 +538,39 @@ interface InstanceRow {
       margin-bottom: 0.5rem;
     }
     .card-heading h2 { margin: 0; font-size: 1.0625rem; }
+    .view-switch {
+      display: inline-flex;
+      margin-inline-start: auto;
+      padding: 0.2rem;
+      gap: 0.2rem;
+      border: 1px solid var(--surface-border);
+      border-radius: 10px;
+      background: var(--surface-ground);
+    }
+    .view-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.7rem;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-color-secondary);
+      font: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .view-option:hover { color: var(--text-color); background: var(--surface-hover); }
+    .view-option--active {
+      background: var(--surface-card);
+      color: var(--primary-color);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+    .view-option:focus-visible {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 1px;
+    }
     .count {
       min-width: 1.75rem;
       padding: 0.1rem 0.5rem;
@@ -829,6 +895,8 @@ interface InstanceRow {
 export class ConnectorsPageComponent implements OnInit {
   private readonly api = inject(IntegrationApiService);
   private readonly auth = inject(AuthService);
+  private readonly accountSettings = inject(AccountSettingsService);
+  private viewChosenByUser = false;
   private readonly transloco = inject(TranslocoService);
   private toastSequence = 0;
   private readonly toastTimers = new Map<number, ReturnType<typeof setTimeout>>();
@@ -844,6 +912,7 @@ export class ConnectorsPageComponent implements OnInit {
   protected readonly dialogOpen = signal(false);
   protected readonly successMessage = signal<string | null>(null);
   protected readonly activeTab = signal<PageTab>('instances');
+  protected readonly instanceView = signal<'list' | 'tree'>('list');
   protected readonly initialType = signal('');
   protected readonly catalogQuery = signal('');
   protected readonly categoryFilter = signal('');
@@ -869,8 +938,22 @@ export class ConnectorsPageComponent implements OnInit {
     this.rows().map((row) => row.instanceId)
   );
 
+  constructor() {
+    effect(() => {
+      const preferredView = this.accountSettings.connectorView();
+      if (preferredView && !this.viewChosenByUser) {
+        this.instanceView.set(preferredView);
+      }
+    });
+  }
+
   ngOnInit(): void {
     this.load();
+  }
+
+  protected selectView(view: 'list' | 'tree'): void {
+    this.viewChosenByUser = true;
+    this.instanceView.set(view);
   }
 
   protected canManage(): boolean {

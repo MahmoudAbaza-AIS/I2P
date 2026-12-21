@@ -15,4 +15,8 @@ public interface IHttpApiConnectorInstanceRepository
         int page,
         int pageSize,
         CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<HttpApiConnectorInstance>> ListForTenantAsync(
+        string tenantId,
+        CancellationToken cancellationToken = default);
 }

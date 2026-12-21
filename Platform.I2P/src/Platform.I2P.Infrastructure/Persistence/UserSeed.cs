@@ -22,6 +22,8 @@ public static class UserSeed
     public static class DevelopmentUserNames
     {
         public const string Admin = "admin";
+        public const string Executive = "executive";
+        public const string Manager = "manager";
         public const string Operator = "operator";
         public const string Viewer = "viewer";
         public const string Inactive = "inactive";
@@ -88,6 +90,30 @@ public static class UserSeed
         await EnsureUserAsync(
             db,
             configuration,
+            DevelopmentUserNames.Executive,
+            DevelopmentPassword,
+            displayName: "Executive",
+            isDisabled: false,
+            isSystem: false,
+            roleNames: [RoleSeed.RoleNames.Executive],
+            logger,
+            cancellationToken);
+
+        await EnsureUserAsync(
+            db,
+            configuration,
+            DevelopmentUserNames.Manager,
+            DevelopmentPassword,
+            displayName: "Manager",
+            isDisabled: false,
+            isSystem: false,
+            roleNames: [RoleSeed.RoleNames.Manager],
+            logger,
+            cancellationToken);
+
+        await EnsureUserAsync(
+            db,
+            configuration,
             DevelopmentUserNames.Operator,
             DevelopmentPassword,
             displayName: "Dev Operator",
@@ -120,6 +146,29 @@ public static class UserSeed
             roleNames: [RoleSeed.RoleNames.Viewer],
             logger,
             cancellationToken);
+
+        // Role accounts share the administrator's tenant so they see the same connectors.
+        var adminUsername = Environment.GetEnvironmentVariable("Platform__FirstAdmin__Username")
+            ?? configuration["Auth:FirstAdmin:Username"]
+            ?? DevelopmentUserNames.Admin;
+        var adminTenant = await db.Users
+            .Where(u => u.UserName == adminUsername)
+            .Select(u => u.TenantId)
+            .FirstOrDefaultAsync(cancellationToken);
+
+        if (!string.IsNullOrWhiteSpace(adminTenant))
+        {
+            foreach (var username in new[] { DevelopmentUserNames.Executive, DevelopmentUserNames.Manager })
+            {
+                var existing = await db.Users.FirstOrDefaultAsync(u => u.UserName == username, cancellationToken);
+                if (existing is not null && existing.TenantId != adminTenant)
+                {
+                    existing.TenantId = adminTenant;
+                }
+            }
+
+            await db.SaveChangesAsync(cancellationToken);
+        }
     }
 
     internal static string ResolveSeedTenantId(IConfiguration configuration)

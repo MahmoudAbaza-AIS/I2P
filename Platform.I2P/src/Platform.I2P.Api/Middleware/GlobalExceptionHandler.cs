@@ -103,6 +103,12 @@ public sealed class GlobalExceptionHandler : IExceptionHandler
                 exception.Message,
                 new Dictionary<string, object?>()),
 
+            DuplicateConnectorException duplicate => (
+                StatusCodes.Status409Conflict,
+                "Conflict",
+                duplicate.Message,
+                new Dictionary<string, object?>()),
+
             InvalidOpenApiDefinitionException => (
                 StatusCodes.Status400BadRequest,
                 "Invalid OpenAPI Definition",

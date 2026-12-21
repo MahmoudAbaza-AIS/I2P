@@ -94,6 +94,8 @@ dotnet ef database update `
 | Username   | Roles                                         | Notes                          |
 |------------|-----------------------------------------------|--------------------------------|
 | `admin`    | Administrator, Integration.Admin              | First admin; override via env  |
+| `executive`| Executive                                     | Executive Overview, Connectors, and Symbol Designer |
+| `manager`  | Manager                                       | Connectors and Symbol Designer |
 | `operator` | Operator, Integration.Operator                | Active; can open Exchanges     |
 | `viewer`   | Viewer, Integration.Reader                    | Active; Exchanges denied in UI |
 | `inactive` | Viewer                                        | `IsDisabled=true`; login fails |

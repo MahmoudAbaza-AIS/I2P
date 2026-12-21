@@ -1,9 +1,11 @@
-import { Component, ElementRef, HostListener, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 import { DestroyRef } from '@angular/core';
 import { AuthService } from '../core/auth/auth.service';
+import { AppPage, canAccessPage, homePath } from '../core/auth/navigation-access';
+import { AccountSettingsService } from '../core/account/account-settings.service';
 import { LocaleService } from '../core/i18n/locale.service';
 import { ThemeService, Theme } from '../core/theme/theme.service';
 import { SupportedLang } from '../core/i18n/locale.service';
@@ -37,7 +39,7 @@ import { SupportedLang } from '../core/i18n/locale.service';
 
         <a
           class="topbar-brand"
-          routerLink="/executive"
+          [routerLink]="homeLink()"
           [attr.aria-label]="'shell.brandHome' | transloco"
         >
           <span class="brand-logo" aria-hidden="true">
@@ -113,6 +115,16 @@ import { SupportedLang } from '../core/i18n/locale.service';
                     </span>
                   </div>
 
+                  <a
+                    routerLink="/settings"
+                    class="account-item"
+                    role="menuitem"
+                    (click)="closeAccountMenu()"
+                  >
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" /></svg>
+                    <span>{{ 'shell.settings' | transloco }}</span>
+                  </a>
+
                   <button
                     type="button"
                     class="account-item"
@@ -121,8 +133,7 @@ import { SupportedLang } from '../core/i18n/locale.service';
                     aria-controls="account-settings"
                     (click)="settingsOpen.set(!settingsOpen())"
                   >
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" /></svg>
-                    <span>{{ 'shell.settings' | transloco }}</span>
+                    <span>{{ 'shell.appearance' | transloco }}</span>
                     <svg class="account-item__chevron" [class.account-item__chevron--open]="settingsOpen()" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
                   </button>
 
@@ -190,6 +201,7 @@ import { SupportedLang } from '../core/i18n/locale.service';
         <ul class="sidebar-nav-list" role="list">
 
           <!-- ── Executive section ─────────────────────────────────── -->
+          @if (canAccess('executive')) {
           <li class="sidebar-section-label" aria-hidden="true">
             {{ 'shell.sections.executive' | transloco }}
           </li>
@@ -208,14 +220,16 @@ import { SupportedLang } from '../core/i18n/locale.service';
               <span class="nav-label">{{ 'executive.title' | transloco }}</span>
             </a>
           </li>
+          }
 
           <!-- ── I2P section ───────────────────────────────────────── -->
           <!-- Links hidden when user lacks the minimum required role.    -->
           <!-- When OIDC is not configured, canShowI2p() is true.         -->
-          @if (canShowI2p()) {
+          @if (canAccess('integration-health') || canAccess('platform-health') || canAccess('exchanges') || canAccess('connectors')) {
             <li class="sidebar-section-label" aria-hidden="true">
               {{ 'shell.sections.i2p' | transloco }}
             </li>
+            @if (canAccess('integration-health')) {
             <li>
               <a
                 routerLink="/i2p/health"
@@ -231,6 +245,8 @@ import { SupportedLang } from '../core/i18n/locale.service';
                 <span class="nav-label">{{ 'i2p.health.title' | transloco }}</span>
               </a>
             </li>
+            }
+            @if (canAccess('platform-health')) {
             <li>
               <a
                 routerLink="/i2p/platform-health"
@@ -246,7 +262,8 @@ import { SupportedLang } from '../core/i18n/locale.service';
                 <span class="nav-label">{{ 'i2p.platformHealth.title' | transloco }}</span>
               </a>
             </li>
-            @if (canShowExchanges()) {
+            }
+            @if (canAccess('exchanges')) {
               <li>
                 <a
                   routerLink="/i2p/exchanges"
@@ -263,6 +280,7 @@ import { SupportedLang } from '../core/i18n/locale.service';
                 </a>
               </li>
             }
+            @if (canAccess('connectors')) {
             <li>
               <a
                 routerLink="/i2p/connectors"
@@ -279,6 +297,7 @@ import { SupportedLang } from '../core/i18n/locale.service';
                 <span class="nav-label">{{ 'shell.sections.connectors' | transloco }}</span>
               </a>
             </li>
+            }
           }
 
           <!-- ── Design tools section ──────────────────────────────── -->
@@ -727,6 +746,7 @@ export class ShellComponent {
   protected readonly auth = inject(AuthService);
   protected readonly locale = inject(LocaleService);
   protected readonly theme = inject(ThemeService);
+  private readonly accountSettings = inject(AccountSettingsService);
 
   private readonly router = inject(Router);
 
@@ -755,7 +775,11 @@ export class ShellComponent {
   private readonly accountMenu = viewChild<ElementRef<HTMLElement>>('accountMenu');
   private readonly avatarButton = viewChild<ElementRef<HTMLButtonElement>>('avatarButton');
 
-  protected readonly userName = computed(() => this.auth.currentUserName() ?? '');
+  protected readonly userName = computed(() =>
+    this.accountSettings.account()?.displayName || this.auth.currentUserName() || ''
+  );
+
+  protected readonly homeLink = computed(() => homePath(this.auth));
 
   protected readonly initials = computed(() => {
     const name = this.userName().trim();
@@ -770,6 +794,13 @@ export class ShellComponent {
   });
 
   constructor() {
+    effect(() => {
+      const collapsed = this.accountSettings.sidebarCollapsed();
+      if (collapsed !== null) {
+        this.sidebarCollapsed.set(collapsed);
+      }
+    });
+
     this.router.events
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe(() => {
@@ -801,6 +832,11 @@ export class ShellComponent {
     } catch {
       // localStorage may be unavailable; the choice still applies for this visit.
     }
+    this.accountSettings.saveSidebarCollapsed(collapsed);
+  }
+
+  protected canAccess(page: AppPage): boolean {
+    return canAccessPage(this.auth, page);
   }
 
   /** Native tooltip for icon-only links while the desktop sidebar is collapsed. */
@@ -919,18 +955,4 @@ export class ShellComponent {
     this.closeAccountMenu(true);
   }
 
-  /**
-   * Whether to show Integration (I2P) section links.
-   * Requires at least one Integration.* role from OIDC or platform JWT claims.
-   */
-  protected canShowI2p(): boolean {
-    return this.auth.hasRole('Integration.Reader', 'Integration.Operator', 'Integration.Admin');
-  }
-
-  /**
-   * Whether to show the Exchanges link (requires Operator or Admin).
-   */
-  protected canShowExchanges(): boolean {
-    return this.auth.hasRole('Integration.Operator', 'Integration.Admin');
-  }
 }

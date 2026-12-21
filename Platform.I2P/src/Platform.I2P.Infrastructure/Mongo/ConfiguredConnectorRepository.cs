@@ -6,6 +6,8 @@ using MongoDB.Driver;
 using Platform.I2P.Application.Options;
 using Platform.I2P.Application.Ports;
 using Platform.I2P.Domain.Entities;
+using Platform.I2P.Domain.Exceptions;
+using Platform.I2P.Infrastructure.Connectors;
 
 namespace Platform.I2P.Infrastructure.Mongo;
 
@@ -79,6 +81,7 @@ public sealed class MongoConfiguredConnectorRepository : IConfiguredConnectorRep
 {
     private readonly IMongoCollection<ConfiguredConnectorDocument> _collection;
     private readonly SemaphoreSlim _indexLock = new(1, 1);
+    private readonly SemaphoreSlim _insertLock = new(1, 1);
     private bool _indexReady;
 
     public MongoConfiguredConnectorRepository(IMongoClient client, IOptions<ApiConnectorOptions> options)
@@ -90,17 +93,41 @@ public sealed class MongoConfiguredConnectorRepository : IConfiguredConnectorRep
     public async Task InsertAsync(ConfiguredConnectorInstance instance, CancellationToken cancellationToken = default)
     {
         await EnsureIndexAsync(cancellationToken);
+        var fingerprint = ConnectorDefinitionFingerprint.Create(instance.Parameters, instance.ParametersFormat);
+
+        await _insertLock.WaitAsync(cancellationToken);
         try
         {
-            await _collection.InsertOneAsync(
-                ConfiguredConnectorDocument.FromDomain(instance),
-                cancellationToken: cancellationToken);
+            var existing = await _collection
+                .Find(x => x.TenantId == instance.TenantId && x.Type == instance.Type)
+                .Project(x => new { x.Parameters, x.ParametersFormat })
+                .ToListAsync(cancellationToken);
+
+            if (existing.Any(item =>
+                    string.Equals(
+                        ConnectorDefinitionFingerprint.Create(item.Parameters, item.ParametersFormat),
+                        fingerprint,
+                        StringComparison.Ordinal)))
+            {
+                throw new DuplicateConnectorException(DuplicateConnectorException.ConnectorMessage);
+            }
+
+            try
+            {
+                await _collection.InsertOneAsync(
+                    ConfiguredConnectorDocument.FromDomain(instance),
+                    cancellationToken: cancellationToken);
+            }
+            catch (MongoWriteException ex) when (ex.WriteError?.Category == ServerErrorCategory.DuplicateKey)
+            {
+                throw new InvalidOperationException(
+                    $"Conflict: connector instance '{instance.InstanceId}' already exists.",
+                    ex);
+            }
         }
-        catch (MongoWriteException ex) when (ex.WriteError?.Category == ServerErrorCategory.DuplicateKey)
+        finally
         {
-            throw new InvalidOperationException(
-                $"Conflict: connector instance '{instance.InstanceId}' already exists.",
-                ex);
+            _insertLock.Release();
         }
     }
 
@@ -192,6 +219,18 @@ public sealed class InMemoryConfiguredConnectorRepository : IConfiguredConnector
             {
                 throw new InvalidOperationException(
                     $"Conflict: connector instance '{instance.InstanceId}' already exists.");
+            }
+
+            var fingerprint = ConnectorDefinitionFingerprint.Create(instance.Parameters, instance.ParametersFormat);
+            if (_store.Values.Any(x =>
+                    x.TenantId == instance.TenantId &&
+                    string.Equals(x.Type, instance.Type, StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(
+                        ConnectorDefinitionFingerprint.Create(x.Parameters, x.ParametersFormat),
+                        fingerprint,
+                        StringComparison.Ordinal)))
+            {
+                throw new DuplicateConnectorException(DuplicateConnectorException.ConnectorMessage);
             }
 
             _store[instance.Id] = instance;
