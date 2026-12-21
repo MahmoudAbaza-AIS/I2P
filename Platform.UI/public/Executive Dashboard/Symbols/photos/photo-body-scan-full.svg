@@ -1,5 +1,24 @@
-<svg width="879" height="1318" viewBox="0 0 879 1318" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<rect width="879" height="1318" fill="url(#pattern0_827_5382)" fill-opacity="0.62"/>
+<svg width="879" height="1318" viewBox="0 0 879 1318" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><metadata id="symbol-definition" data-type="application/json">{
+  "schemaVersion": 2,
+  "symbolType": "composite-svg",
+  "name": "Photo body scan full",
+  "width": 879,
+  "height": 1318,
+  "viewBox": "0 0 879 1318",
+  "elements": [
+    {
+      "id": "p-0",
+      "name": "Patterned rectangle",
+      "role": "graphic",
+      "elementType": "other",
+      "visible": true,
+      "locked": false,
+      "fill": "url(#pattern0_827_5382)"
+    }
+  ],
+  "createdAt": "2026-12-20T00:00:00.000Z"
+}</metadata>
+<rect width="879" height="1318" fill="url(#pattern0_827_5382)" fill-opacity="0.62" id="p-0" data-symbol-element="true" data-role="graphic"/>
 <defs>
 <pattern id="pattern0_827_5382" patternContentUnits="objectBoundingBox" width="1" height="1">
 <use xlink:href="#image0_827_5382" transform="scale(0.000488281 0.000325521)"/>

@@ -1,14 +1,131 @@
-<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_827_2422)">
-<path d="M5 67.5H75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5"/>
-<path d="M32.5 67.5V12.5H10V67.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5"/>
-<path d="M70 67.5V27.5H47.5V67.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5"/>
-<path d="M47.5 42.5H32.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5"/>
-<path d="M21.25 23.75V26.25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5"/>
-<path d="M21.25 38.75V41.25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5"/>
-<path d="M21.25 53.75V56.25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5"/>
-<path d="M58.75 53.75V56.25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5"/>
-<path d="M58.75 38.75V41.25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5"/>
+<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><metadata id="symbol-definition" data-type="application/json">{
+  "schemaVersion": 2,
+  "symbolType": "composite-svg",
+  "name": "Icon city",
+  "width": 80,
+  "height": 80,
+  "viewBox": "0 0 80 80",
+  "elements": [
+    {
+      "id": "p-0",
+      "name": "Clipped group (9 parts)",
+      "role": "graphic",
+      "elementType": "group",
+      "visible": true,
+      "locked": false
+    },
+    {
+      "id": "p-0-0",
+      "name": "White horizontal line 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "white",
+      "strokeWidth": 3
+    },
+    {
+      "id": "p-0-1",
+      "name": "White polyline 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "white",
+      "strokeWidth": 3
+    },
+    {
+      "id": "p-0-2",
+      "name": "White polyline 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "white",
+      "strokeWidth": 3
+    },
+    {
+      "id": "p-0-3",
+      "name": "White horizontal line 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "white",
+      "strokeWidth": 3
+    },
+    {
+      "id": "p-0-4",
+      "name": "White vertical line 5",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "white",
+      "strokeWidth": 3
+    },
+    {
+      "id": "p-0-5",
+      "name": "White vertical line 4",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "white",
+      "strokeWidth": 3
+    },
+    {
+      "id": "p-0-6",
+      "name": "White vertical line 3",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "white",
+      "strokeWidth": 3
+    },
+    {
+      "id": "p-0-7",
+      "name": "White vertical line 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "white",
+      "strokeWidth": 3
+    },
+    {
+      "id": "p-0-8",
+      "name": "White vertical line 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "white",
+      "strokeWidth": 3
+    }
+  ],
+  "createdAt": "2026-12-20T00:00:00.000Z"
+}</metadata>
+<g clip-path="url(#clip0_827_2422)" id="p-0" data-symbol-element="true" data-role="graphic">
+<path d="M5 67.5H75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5" id="p-0-0" data-symbol-element="true" data-role="graphic"/>
+<path d="M32.5 67.5V12.5H10V67.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5" id="p-0-1" data-symbol-element="true" data-role="graphic"/>
+<path d="M70 67.5V27.5H47.5V67.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5" id="p-0-2" data-symbol-element="true" data-role="graphic"/>
+<path d="M47.5 42.5H32.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5" id="p-0-3" data-symbol-element="true" data-role="graphic"/>
+<path d="M21.25 23.75V26.25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5" id="p-0-4" data-symbol-element="true" data-role="graphic"/>
+<path d="M21.25 38.75V41.25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5" id="p-0-5" data-symbol-element="true" data-role="graphic"/>
+<path d="M21.25 53.75V56.25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5" id="p-0-6" data-symbol-element="true" data-role="graphic"/>
+<path d="M58.75 53.75V56.25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5" id="p-0-7" data-symbol-element="true" data-role="graphic"/>
+<path d="M58.75 38.75V41.25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5" id="p-0-8" data-symbol-element="true" data-role="graphic"/>
 </g>
 <defs>
 <clipPath id="clip0_827_2422">

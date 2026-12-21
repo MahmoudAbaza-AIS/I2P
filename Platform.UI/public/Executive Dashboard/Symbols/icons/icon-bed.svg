@@ -1,9 +1,72 @@
-<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g opacity="0.5" clip-path="url(#clip0_827_2445)">
-<path d="M35 52.5V25H66.25C68.9022 25 71.4457 26.0536 73.3211 27.9289C75.1964 29.8043 76.25 32.3478 76.25 35V52.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
-<path d="M7.5 65V15" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
-<path d="M7.5 52.5H76.25V65" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
-<path d="M35 25H7.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><metadata id="symbol-definition" data-type="application/json">{
+  "schemaVersion": 2,
+  "symbolType": "composite-svg",
+  "name": "Icon bed",
+  "width": 80,
+  "height": 80,
+  "viewBox": "0 0 80 80",
+  "elements": [
+    {
+      "id": "p-0",
+      "name": "Clipped group (4 parts)",
+      "role": "graphic",
+      "elementType": "group",
+      "visible": true,
+      "locked": false,
+      "opacity": 0.5
+    },
+    {
+      "id": "p-0-0",
+      "name": "White polyline 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "white",
+      "strokeWidth": 3
+    },
+    {
+      "id": "p-0-1",
+      "name": "White vertical line",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "white",
+      "strokeWidth": 3
+    },
+    {
+      "id": "p-0-2",
+      "name": "White polyline 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "white",
+      "strokeWidth": 3
+    },
+    {
+      "id": "p-0-3",
+      "name": "White horizontal line",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "white",
+      "strokeWidth": 3
+    }
+  ],
+  "createdAt": "2026-12-20T00:00:00.000Z"
+}</metadata>
+<g opacity="0.5" clip-path="url(#clip0_827_2445)" id="p-0" data-symbol-element="true" data-role="graphic">
+<path d="M35 52.5V25H66.25C68.9022 25 71.4457 26.0536 73.3211 27.9289C75.1964 29.8043 76.25 32.3478 76.25 35V52.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" id="p-0-0" data-symbol-element="true" data-role="graphic"/>
+<path d="M7.5 65V15" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" id="p-0-1" data-symbol-element="true" data-role="graphic"/>
+<path d="M7.5 52.5H76.25V65" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" id="p-0-2" data-symbol-element="true" data-role="graphic"/>
+<path d="M35 25H7.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" id="p-0-3" data-symbol-element="true" data-role="graphic"/>
 </g>
 <defs>
 <clipPath id="clip0_827_2445">

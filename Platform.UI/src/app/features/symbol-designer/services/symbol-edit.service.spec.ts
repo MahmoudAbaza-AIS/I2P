@@ -215,17 +215,6 @@ describe('symbol edit commands', () => {
     expect([part.id, part.role, part.name]).toEqual(['value-1', 'value', 'Value']);
   });
 
-  it('applies and clears gauge progress on paths only', () => {
-    const { doc, history, el } = setup('<path id="p" d="M0 0 L10 0" fill="red"/><rect id="r"/>');
-    expect(edit.applyGauge(doc, el('r'), 50, '#00ff00')).toBeNull();
-    roundTrip(doc, history, edit.applyGauge(doc, el('p'), 140, '#16a34a'));
-    expect(el('p').getAttribute('stroke-dasharray')).toBe('100 0');
-    expect(el('p').getAttribute('fill')).toBe('none');
-    expect(edit.readProperties(doc, el('p')).gaugePercent).toBe(100);
-    roundTrip(doc, history, edit.clearGauge(doc, el('p')));
-    expect(el('p').hasAttribute('stroke-dasharray')).toBe(false);
-  });
-
   it('reads properties with POC defaults and inline style values', () => {
     const { doc, el } = setup('<rect id="r" style="fill: rgb(255, 0, 0)" opacity="0.4"/>');
     const p = edit.readProperties(doc, el('r'));

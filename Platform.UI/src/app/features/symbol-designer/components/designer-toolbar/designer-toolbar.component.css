@@ -7,6 +7,10 @@
   background: var(--surface-card);
   border: 1px solid var(--surface-border);
   border-radius: var(--sd-radius);
+  container-type: inline-size;
+}
+.sd .sd-toolbar .sd-btn:not(.sd-btn--icon) {
+  padding-inline: 0.5rem;
 }
 .sd-toolbar__group {
   display: flex;
@@ -33,4 +37,18 @@
 .sd-toolbar__backdrop .sd-input {
   width: auto;
   margin-inline-start: 0.25rem;
+}
+/*
+ * To stay on one row, the arrange buttons show icons only when the toolbar is
+ * narrow. Their text stays available to screen readers, and each has a tooltip.
+ */
+@container (max-width: 92rem) {
+  .sd-toolbar__group--arrange .sd-btn > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }

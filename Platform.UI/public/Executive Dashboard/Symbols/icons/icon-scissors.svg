@@ -1,10 +1,83 @@
-<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g clip-path="url(#clip0_827_2409)">
-<path d="M27.5 23.75C27.5 28.5825 23.5825 32.5 18.75 32.5C13.9175 32.5 10 28.5825 10 23.75C10 18.9175 13.9175 15 18.75 15C23.5825 15 27.5 18.9175 27.5 23.75Z" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5"/>
-<path d="M27.5 56.25C27.5 61.0825 23.5825 65 18.75 65C13.9175 65 10 61.0825 10 56.25C10 51.4175 13.9175 47.5 18.75 47.5C23.5825 47.5 27.5 51.4175 27.5 56.25Z" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5"/>
-<path d="M42.5008 40L25.9727 51.3094" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5"/>
-<path d="M72.5008 60.5258L25.9727 28.6914" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5"/>
-<path d="M72.4996 19.4746L53.5684 32.4277" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5"/>
+<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><metadata id="symbol-definition" data-type="application/json">{
+  "schemaVersion": 2,
+  "symbolType": "composite-svg",
+  "name": "Icon scissors",
+  "width": 80,
+  "height": 80,
+  "viewBox": "0 0 80 80",
+  "elements": [
+    {
+      "id": "p-0",
+      "name": "Clipped group (5 parts)",
+      "role": "graphic",
+      "elementType": "group",
+      "visible": true,
+      "locked": false
+    },
+    {
+      "id": "p-0-0",
+      "name": "White circle outline 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "white",
+      "strokeWidth": 3
+    },
+    {
+      "id": "p-0-1",
+      "name": "White circle outline 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "white",
+      "strokeWidth": 3
+    },
+    {
+      "id": "p-0-2",
+      "name": "White diagonal line 3",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "white",
+      "strokeWidth": 3
+    },
+    {
+      "id": "p-0-3",
+      "name": "White diagonal line 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "white",
+      "strokeWidth": 3
+    },
+    {
+      "id": "p-0-4",
+      "name": "White diagonal line 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false,
+      "stroke": "white",
+      "strokeWidth": 3
+    }
+  ],
+  "createdAt": "2026-12-20T00:00:00.000Z"
+}</metadata>
+<g clip-path="url(#clip0_827_2409)" id="p-0" data-symbol-element="true" data-role="graphic">
+<path d="M27.5 23.75C27.5 28.5825 23.5825 32.5 18.75 32.5C13.9175 32.5 10 28.5825 10 23.75C10 18.9175 13.9175 15 18.75 15C23.5825 15 27.5 18.9175 27.5 23.75Z" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5" id="p-0-0" data-symbol-element="true" data-role="graphic"/>
+<path d="M27.5 56.25C27.5 61.0825 23.5825 65 18.75 65C13.9175 65 10 61.0825 10 56.25C10 51.4175 13.9175 47.5 18.75 47.5C23.5825 47.5 27.5 51.4175 27.5 56.25Z" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5" id="p-0-1" data-symbol-element="true" data-role="graphic"/>
+<path d="M42.5008 40L25.9727 51.3094" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5" id="p-0-2" data-symbol-element="true" data-role="graphic"/>
+<path d="M72.5008 60.5258L25.9727 28.6914" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5" id="p-0-3" data-symbol-element="true" data-role="graphic"/>
+<path d="M72.4996 19.4746L53.5684 32.4277" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.5" id="p-0-4" data-symbol-element="true" data-role="graphic"/>
 </g>
 <defs>
 <clipPath id="clip0_827_2409">

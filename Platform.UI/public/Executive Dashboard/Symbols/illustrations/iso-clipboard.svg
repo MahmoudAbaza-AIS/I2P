@@ -1,5 +1,24 @@
-<svg width="106" height="125" viewBox="0 0 106 125" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<rect width="106" height="125" fill="url(#pattern0_827_10827)"/>
+<svg width="106" height="125" viewBox="0 0 106 125" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><metadata id="symbol-definition" data-type="application/json">{
+  "schemaVersion": 2,
+  "symbolType": "composite-svg",
+  "name": "Iso clipboard",
+  "width": 106,
+  "height": 125,
+  "viewBox": "0 0 106 125",
+  "elements": [
+    {
+      "id": "p-0",
+      "name": "Patterned rectangle",
+      "role": "graphic",
+      "elementType": "other",
+      "visible": true,
+      "locked": false,
+      "fill": "url(#pattern0_827_10827)"
+    }
+  ],
+  "createdAt": "2026-12-20T00:00:00.000Z"
+}</metadata>
+<rect width="106" height="125" fill="url(#pattern0_827_10827)" id="p-0" data-symbol-element="true" data-role="graphic"/>
 <defs>
 <pattern id="pattern0_827_10827" patternContentUnits="objectBoundingBox" width="1" height="1">
 <use xlink:href="#image0_827_10827" transform="matrix(0.00116686 0 0 0.00093985 0.000219073 0.0256982)"/>

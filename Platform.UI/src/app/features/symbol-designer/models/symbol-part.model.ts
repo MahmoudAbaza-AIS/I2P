@@ -22,7 +22,7 @@ export const TEXT_PLACEHOLDER_ROLES: readonly TextPlaceholderRole[] = [
 ];
 
 /** Structural kind of a part, derived from its SVG tag. */
-export type PartKind = 'group' | 'text' | 'shape' | 'image' | 'use';
+export type PartKind = 'group' | 'text' | 'shape' | 'image' | 'use' | 'fill';
 
 /** Editor-level transform applied on top of an element's original transform. */
 export interface EditTransform {
@@ -169,6 +169,8 @@ export interface SymbolPart {
   readonly locked: boolean;
   readonly depth: number;
   readonly parentId: string | null;
+  /** Total level of a fillable part (0–100). */
+  readonly fillPercent?: number;
   /** Children in visual stacking order: topmost first (matches the POC). */
   readonly children: readonly SymbolPart[];
 }

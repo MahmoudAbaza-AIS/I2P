@@ -1,15 +1,133 @@
-<svg width="86" height="110" viewBox="0 0 86 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g opacity="0.8">
-<g clip-path="url(#clip0_827_7576)">
-<path d="M57.6523 81.4096L49.6663 76.7676L49.7152 94.7245L57.7012 99.3665L57.6523 81.4096Z" fill="#4376B9"/>
-<path d="M57.5541 45.7885L49.5681 41.1465L49.6195 59.1034L57.6055 63.7454L57.5541 45.7885Z" fill="#4376B9"/>
-<path d="M85.9883 56.1847L78.0023 51.5427L49.5661 41.1465L57.5521 45.7885L85.9883 56.1847Z" fill="#7EC2F5"/>
-<path d="M8.08539 92.3349L0.0993853 87.6953L0.150716 105.359L8.13672 110.001L8.08539 92.3349Z" fill="#4376B9"/>
-<path d="M57.6055 63.7436L49.6195 59.1016L0.0974655 87.6942L8.08347 92.3338L57.6055 63.7436Z" fill="#7EC2F5"/>
-<path d="M57.5521 45.7852L57.6034 63.742L8.0814 92.3323L8.13273 109.998L57.6547 81.408L57.7036 99.3649L85.9883 56.1814L57.5521 45.7852Z" fill="#579AE2"/>
-<path d="M85.8457 4.642L77.8597 0L28.3401 28.5902L36.3261 33.2322L85.8457 4.642Z" fill="#7EC2F5"/>
-<path d="M36.2704 15.3175L7.98569 58.4595L36.4219 68.8948L36.3706 50.9404L85.8926 22.3477L85.8412 4.64258L36.3217 33.2328L36.2704 15.3175Z" fill="#579AE2"/>
-<path d="M36.2812 15.3158L28.2952 10.6738L0.010582 53.8158L7.99658 58.4578L36.2812 15.3158Z" fill="#7EC2F5"/>
+<svg width="86" height="110" viewBox="0 0 86 110" fill="none" xmlns="http://www.w3.org/2000/svg"><metadata id="symbol-definition" data-type="application/json">{
+  "schemaVersion": 2,
+  "symbolType": "composite-svg",
+  "name": "Iso transfer arrows",
+  "width": 86,
+  "height": 110,
+  "viewBox": "0 0 86 110",
+  "elements": [
+    {
+      "id": "p-0",
+      "name": "Group · clipped group (9 parts)",
+      "role": "graphic",
+      "elementType": "group",
+      "visible": true,
+      "locked": false,
+      "opacity": 0.8
+    },
+    {
+      "id": "p-0-0",
+      "name": "Clipped group (9 parts)",
+      "role": "graphic",
+      "elementType": "group",
+      "parentId": "p-0",
+      "visible": true,
+      "locked": false
+    },
+    {
+      "id": "p-0-0-0",
+      "name": "Blue parallelogram 7",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#4376B9"
+    },
+    {
+      "id": "p-0-0-1",
+      "name": "Blue parallelogram 6",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#4376B9"
+    },
+    {
+      "id": "p-0-0-2",
+      "name": "Blue parallelogram 5",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#7EC2F5"
+    },
+    {
+      "id": "p-0-0-3",
+      "name": "Blue parallelogram 4",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#4376B9"
+    },
+    {
+      "id": "p-0-0-4",
+      "name": "Blue parallelogram 3",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#7EC2F5"
+    },
+    {
+      "id": "p-0-0-5",
+      "name": "Blue polygon (7 sides) 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#579AE2"
+    },
+    {
+      "id": "p-0-0-6",
+      "name": "Blue parallelogram 2",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#7EC2F5"
+    },
+    {
+      "id": "p-0-0-7",
+      "name": "Blue polygon (7 sides) 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#579AE2"
+    },
+    {
+      "id": "p-0-0-8",
+      "name": "Blue parallelogram 1",
+      "role": "graphic",
+      "elementType": "other",
+      "parentId": "p-0-0",
+      "visible": true,
+      "locked": false,
+      "fill": "#7EC2F5"
+    }
+  ],
+  "createdAt": "2026-12-20T00:00:00.000Z"
+}</metadata>
+<g opacity="0.8" id="p-0" data-symbol-element="true" data-role="graphic">
+<g clip-path="url(#clip0_827_7576)" id="p-0-0" data-symbol-element="true" data-role="graphic">
+<path d="M57.6523 81.4096L49.6663 76.7676L49.7152 94.7245L57.7012 99.3665L57.6523 81.4096Z" fill="#4376B9" id="p-0-0-0" data-symbol-element="true" data-role="graphic"/>
+<path d="M57.5541 45.7885L49.5681 41.1465L49.6195 59.1034L57.6055 63.7454L57.5541 45.7885Z" fill="#4376B9" id="p-0-0-1" data-symbol-element="true" data-role="graphic"/>
+<path d="M85.9883 56.1847L78.0023 51.5427L49.5661 41.1465L57.5521 45.7885L85.9883 56.1847Z" fill="#7EC2F5" id="p-0-0-2" data-symbol-element="true" data-role="graphic"/>
+<path d="M8.08539 92.3349L0.0993853 87.6953L0.150716 105.359L8.13672 110.001L8.08539 92.3349Z" fill="#4376B9" id="p-0-0-3" data-symbol-element="true" data-role="graphic"/>
+<path d="M57.6055 63.7436L49.6195 59.1016L0.0974655 87.6942L8.08347 92.3338L57.6055 63.7436Z" fill="#7EC2F5" id="p-0-0-4" data-symbol-element="true" data-role="graphic"/>
+<path d="M57.5521 45.7852L57.6034 63.742L8.0814 92.3323L8.13273 109.998L57.6547 81.408L57.7036 99.3649L85.9883 56.1814L57.5521 45.7852Z" fill="#579AE2" id="p-0-0-5" data-symbol-element="true" data-role="graphic"/>
+<path d="M85.8457 4.642L77.8597 0L28.3401 28.5902L36.3261 33.2322L85.8457 4.642Z" fill="#7EC2F5" id="p-0-0-6" data-symbol-element="true" data-role="graphic"/>
+<path d="M36.2704 15.3175L7.98569 58.4595L36.4219 68.8948L36.3706 50.9404L85.8926 22.3477L85.8412 4.64258L36.3217 33.2328L36.2704 15.3175Z" fill="#579AE2" id="p-0-0-7" data-symbol-element="true" data-role="graphic"/>
+<path d="M36.2812 15.3158L28.2952 10.6738L0.010582 53.8158L7.99658 58.4578L36.2812 15.3158Z" fill="#7EC2F5" id="p-0-0-8" data-symbol-element="true" data-role="graphic"/>
 </g>
 </g>
 <defs>
