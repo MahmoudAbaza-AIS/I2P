@@ -246,6 +246,7 @@ public static class AuthEndpoints
         var claims = new List<Claim>
         {
             new(I2PAuthPolicies.ClaimTypes.Subject, user.UserName),
+            new("user_id", user.Id.ToString()),
             new("name", user.DisplayName ?? user.UserName),
             // Required by ICurrentUserContext for tenant-scoped queries (exchange history, etc.).
             new(I2PAuthPolicies.ClaimTypes.TenantId, tenantId),

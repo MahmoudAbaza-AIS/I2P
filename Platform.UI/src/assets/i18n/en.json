@@ -112,6 +112,22 @@
         "catalog": "Connector Catalog",
         "catalogNote": "REST API and SOAP API are available to configure.",
         "tabsLabel": "Connector views",
+        "tree": {
+          "viewMode": "Connector display",
+          "listView": "List view",
+          "treeView": "Tree view",
+          "label": "Connectors grouped by type and state",
+          "started": "Started",
+          "stopped": "Stopped",
+          "faulted": "Faulted",
+          "expandAll": "Expand all",
+          "collapseAll": "Collapse all",
+          "expand": "Expand {{name}}",
+          "collapse": "Collapse {{name}}",
+          "configuration": "Configuration",
+          "httpApi": "HTTP API instances",
+          "openApi": "OpenAPI catalog"
+        },
         "search": "Search connector types",
         "filterCategory": "Filter by category",
         "allCategories": "All categories",
@@ -188,7 +204,7 @@
           "upload": "Upload file",
           "loadedFile": "Loaded {{name}}. Review the contents below before submitting.",
           "restHelp": "Paste JSON, or upload a JSON or OpenAPI YAML file. Uploaded content appears here before you submit. Do not include real credentials.",
-          "soapHelp": "Paste JSON, or upload a JSON, XML, or WSDL file. Uploaded content appears here before you submit. Do not include real credentials.",
+          "soapHelp": "Paste XML, or upload an XML or WSDL file. Uploaded content appears here before you submit. Do not include real credentials.",
           "cancel": "Cancel",
           "submit": "Save connector",
           "submitting": "Saving…"
@@ -646,6 +662,65 @@
       "emptyGroup": "empty {{shape}}",
       "instanceOf": "instance of {{inner}}",
       "indexed": "{{name}} {{index}}"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Update your user information, password, and account preferences.",
+    "loadFailed": "Your account settings could not be loaded.",
+    "save": "Save profile",
+    "profile": {
+      "title": "User information",
+      "note": "Change the username, display name, and email for your account.",
+      "username": "Username",
+      "displayName": "Display name",
+      "email": "Email",
+      "roles": "Roles",
+      "noRoles": "No roles assigned",
+      "saved": "Your profile was saved.",
+      "failed": "Your profile could not be saved."
+    },
+    "password": {
+      "title": "Password",
+      "note": "Enter your current password, then choose a new password with at least 8 characters.",
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Confirm new password",
+      "change": "Change password",
+      "changed": "Your password was changed.",
+      "failed": "Your password could not be changed.",
+      "mismatch": "The new password and confirmation do not match.",
+      "tooShort": "Password must be at least 8 characters."
+    },
+    "preferences": {
+      "title": "Account preferences",
+      "note": "These preferences are saved for your account and applied when you sign in.",
+      "theme": "Theme",
+      "language": "Language",
+      "connectorView": "Default connector view",
+      "sidebarCollapsed": "Start with the sidebar collapsed",
+      "save": "Save preferences",
+      "saved": "Your preferences were saved.",
+      "failed": "Your preferences could not be saved."
+    },
+    "accounts": {
+      "title": "Accounts",
+      "note": "Manage user information, roles, preferences, passwords, and account status for every account.",
+      "active": "Active",
+      "disabled": "Disabled",
+      "newPassword": "New password",
+      "save": "Save account",
+      "resetPassword": "Reset password",
+      "enable": "Enable account",
+      "disable": "Disable account",
+      "saved": "Account '{{name}}' was saved.",
+      "failed": "The account could not be saved.",
+      "passwordReset": "Password for '{{name}}' was reset.",
+      "passwordFailed": "The password could not be reset.",
+      "enabled": "Account '{{name}}' was enabled.",
+      "disabledMessage": "Account '{{name}}' was disabled.",
+      "statusFailed": "The account status could not be changed.",
+      "loadFailed": "Accounts could not be loaded."
     }
   }
 }

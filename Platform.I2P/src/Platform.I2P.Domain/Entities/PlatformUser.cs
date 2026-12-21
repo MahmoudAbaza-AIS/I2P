@@ -21,5 +21,18 @@ public sealed class PlatformUser
     public DateTimeOffset CreatedAtUtc { get; set; }
     public DateTimeOffset? UpdatedAtUtc { get; set; }
 
+    public string? Email { get; set; }
+
+    /// <summary>Account appearance preference: light, dark, or high-contrast.</summary>
+    public string? ThemePreference { get; set; }
+
+    /// <summary>Account language preference: en or ar.</summary>
+    public string? LanguagePreference { get; set; }
+
+    public bool SidebarCollapsed { get; set; }
+
+    /// <summary>Default connector display: list or tree.</summary>
+    public string? ConnectorViewPreference { get; set; }
+
     public ICollection<UserRole> UserRoles { get; set; } = new List<UserRole>();
 }
