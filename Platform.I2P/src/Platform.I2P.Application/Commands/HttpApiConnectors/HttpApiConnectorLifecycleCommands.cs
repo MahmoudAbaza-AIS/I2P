@@ -71,14 +71,28 @@ public sealed class CreateHttpApiConnectorDraftHandler
             request.TokenEndpointUrl,
             request.ProvisionedRouteId);
 
-        await _repository.AddAsync(instance, cancellationToken);
-        await TryAuditAsync(
-            "HttpApiConnectorDraftCreated",
-            instance.Id,
-            $"Draft '{instance.Name}' created (source={instance.SourceKind}, host={SafeHost(instance.DestinationUrl)}).",
-            cancellationToken);
-        await _uow.SaveChangesAsync(cancellationToken);
-        return new HttpApiConnectorIdDto(instance.Id);
+        await HttpApiConnectorDuplicates.EnterAsync(cancellationToken);
+        try
+        {
+            await HttpApiConnectorDuplicates.EnsureUniqueAsync(
+                _repository,
+                instance,
+                excludedId: null,
+                cancellationToken);
+
+            await _repository.AddAsync(instance, cancellationToken);
+            await TryAuditAsync(
+                "HttpApiConnectorDraftCreated",
+                instance.Id,
+                $"Draft '{instance.Name}' created (source={instance.SourceKind}, host={SafeHost(instance.DestinationUrl)}).",
+                cancellationToken);
+            await _uow.SaveChangesAsync(cancellationToken);
+            return new HttpApiConnectorIdDto(instance.Id);
+        }
+        finally
+        {
+            HttpApiConnectorDuplicates.Exit();
+        }
     }
 
     private async Task TryAuditAsync(string action, Guid id, string details, CancellationToken ct)
@@ -155,24 +169,38 @@ public sealed class UpdateHttpApiConnectorDraftHandler : IRequestHandler<UpdateH
             request.TokenEndpointUrl,
             request.ProvisionedRouteId);
 
-        await _repository.UpdateAsync(instance, cancellationToken);
-
-        if (previousStatus != instance.Status && instance.Status == HttpApiConnectorStatus.Draft)
+        await HttpApiConnectorDuplicates.EnterAsync(cancellationToken);
+        try
         {
-            await TryAuditAsync(
-                "HttpApiConnectorApprovalInvalidated",
-                instance.Id,
-                "Approval invalidated because destination, credentials, or network path changed.",
+            await HttpApiConnectorDuplicates.EnsureUniqueAsync(
+                _repository,
+                instance,
+                excludedId: instance.Id,
                 cancellationToken);
-        }
 
-        await TryAuditAsync(
-            "HttpApiConnectorUpdated",
-            instance.Id,
-            $"Instance '{instance.Name}' updated (status={instance.Status}).",
-            cancellationToken);
-        await _uow.SaveChangesAsync(cancellationToken);
-        return Unit.Value;
+            await _repository.UpdateAsync(instance, cancellationToken);
+
+            if (previousStatus != instance.Status && instance.Status == HttpApiConnectorStatus.Draft)
+            {
+                await TryAuditAsync(
+                    "HttpApiConnectorApprovalInvalidated",
+                    instance.Id,
+                    "Approval invalidated because destination, credentials, or network path changed.",
+                    cancellationToken);
+            }
+
+            await TryAuditAsync(
+                "HttpApiConnectorUpdated",
+                instance.Id,
+                $"Instance '{instance.Name}' updated (status={instance.Status}).",
+                cancellationToken);
+            await _uow.SaveChangesAsync(cancellationToken);
+            return Unit.Value;
+        }
+        finally
+        {
+            HttpApiConnectorDuplicates.Exit();
+        }
     }
 
     private async Task<HttpApiConnectorInstance> LoadAsync(Guid id, CancellationToken ct) =>

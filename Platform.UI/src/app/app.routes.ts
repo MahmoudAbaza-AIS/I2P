@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
-import { authGuard, roleGuard } from './core/auth/auth.guard';
+import { authGuard } from './core/auth/auth.guard';
+import { homeRedirectGuard, pageGuard } from './core/auth/navigation-access';
 
 export const routes: Routes = [
   // ── OIDC callback ───────────────────────────────────────────────────
@@ -49,8 +50,17 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        redirectTo: 'i2p/health',
         pathMatch: 'full',
+        canActivate: [homeRedirectGuard],
+        children: [],
+      },
+      {
+        path: 'settings',
+        loadComponent: () =>
+          import('./features/settings/settings-page.component').then(
+            (m) => m.SettingsPageComponent
+          ),
+        title: 'settings.title',
       },
       {
         path: 'i2p',
@@ -59,18 +69,7 @@ export const routes: Routes = [
       },
       {
         path: 'executive',
-        canActivate: [
-          roleGuard(
-            'Integration.Reader',
-            'Integration.Operator',
-            'Integration.Admin',
-            'Executive',
-            'Administrator',
-            'Manager',
-            'Viewer',
-            'Operator'
-          ),
-        ],
+        canActivate: [pageGuard('executive')],
         loadComponent: () =>
           import('./features/executive/executive-overview.page').then(
             (m) => m.ExecutiveOverviewPage

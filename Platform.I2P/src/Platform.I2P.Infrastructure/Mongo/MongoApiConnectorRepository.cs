@@ -3,12 +3,15 @@ using MongoDB.Driver;
 using Platform.I2P.Application.Options;
 using Platform.I2P.Application.Ports;
 using Platform.I2P.Domain.Entities;
+using Platform.I2P.Domain.Exceptions;
+using Platform.I2P.Infrastructure.Connectors;
 
 namespace Platform.I2P.Infrastructure.Mongo;
 
 public sealed class MongoApiConnectorRepository : IApiConnectorRepository
 {
     private readonly IMongoCollection<ApiConnectorDocument> _collection;
+    private readonly SemaphoreSlim _insertLock = new(1, 1);
 
     public MongoApiConnectorRepository(IMongoClient client, IOptions<ApiConnectorOptions> options)
     {
@@ -20,7 +23,33 @@ public sealed class MongoApiConnectorRepository : IApiConnectorRepository
     public async Task InsertAsync(ApiConnector connector, CancellationToken cancellationToken = default)
     {
         var document = ApiConnectorDocument.FromDomain(connector);
-        await _collection.InsertOneAsync(document, cancellationToken: cancellationToken);
+        var fingerprint = ConnectorDefinitionFingerprint.Create(
+            connector.Definition.Content,
+            connector.Definition.Format);
+
+        await _insertLock.WaitAsync(cancellationToken);
+        try
+        {
+            var existing = await _collection
+                .Find(Builders<ApiConnectorDocument>.Filter.Empty)
+                .Project(x => new { x.Definition.Content, x.Definition.Format })
+                .ToListAsync(cancellationToken);
+
+            if (existing.Any(item =>
+                    string.Equals(
+                        ConnectorDefinitionFingerprint.Create(item.Content, item.Format),
+                        fingerprint,
+                        StringComparison.Ordinal)))
+            {
+                throw new DuplicateConnectorException(DuplicateConnectorException.ApiDefinitionMessage);
+            }
+
+            await _collection.InsertOneAsync(document, cancellationToken: cancellationToken);
+        }
+        finally
+        {
+            _insertLock.Release();
+        }
     }
 
     public async Task<ApiConnector?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)

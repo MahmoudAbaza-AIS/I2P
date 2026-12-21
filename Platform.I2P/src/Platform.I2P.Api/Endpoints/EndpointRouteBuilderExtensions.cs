@@ -10,6 +10,7 @@ public static class EndpointRouteBuilderExtensions
         api.MapAuthEndpoints();
         api.MapRolesEndpoints();
         api.MapUsersEndpoints();
+        api.MapAccountSettingsEndpoints();
         api.MapPermissionsEndpoints();
         api.MapAuditEndpoints();
         api.MapModulesEndpoints();

@@ -1,6 +1,8 @@
 using System.Collections.Concurrent;
 using Platform.I2P.Application.Ports;
 using Platform.I2P.Domain.Entities;
+using Platform.I2P.Domain.Exceptions;
+using Platform.I2P.Infrastructure.Connectors;
 
 namespace Platform.I2P.Infrastructure.Mongo;
 
@@ -13,9 +15,28 @@ public sealed class InMemoryApiConnectorRepository : IApiConnectorRepository
 
     public Task InsertAsync(ApiConnector connector, CancellationToken cancellationToken = default)
     {
-        if (!_store.TryAdd(connector.Id, connector))
+        lock (_store)
         {
-            throw new InvalidOperationException($"API connector '{connector.Id}' already exists.");
+            if (_store.ContainsKey(connector.Id))
+            {
+                throw new InvalidOperationException($"API connector '{connector.Id}' already exists.");
+            }
+
+            var fingerprint = ConnectorDefinitionFingerprint.Create(
+                connector.Definition.Content,
+                connector.Definition.Format);
+            if (_store.Values.Any(existing =>
+                    string.Equals(
+                        ConnectorDefinitionFingerprint.Create(
+                            existing.Definition.Content,
+                            existing.Definition.Format),
+                        fingerprint,
+                        StringComparison.Ordinal)))
+            {
+                throw new DuplicateConnectorException(DuplicateConnectorException.ApiDefinitionMessage);
+            }
+
+            _store[connector.Id] = connector;
         }
 
         return Task.CompletedTask;
