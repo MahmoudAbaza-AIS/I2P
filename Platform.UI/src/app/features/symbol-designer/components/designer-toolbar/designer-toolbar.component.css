@@ -1,20 +1,45 @@
+:host {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
 .sd-toolbar {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 0.5rem;
   padding: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   background: var(--surface-card);
   border: 1px solid var(--surface-border);
   border-radius: var(--sd-radius);
   container-type: inline-size;
 }
+.sd-toolbar__line {
+  display: flex;
+  flex: 1 0 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.5rem;
+  width: max-content;
+  min-width: 0;
+}
 .sd .sd-toolbar .sd-btn:not(.sd-btn--icon) {
   padding-inline: 0.5rem;
 }
+.sd-toolbar .sd-btn,
+.sd-toolbar__backdrop,
+.sd-toolbar__backdrop .sd-input,
+.sd-toolbar__zoom {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
 .sd-toolbar__group {
   display: flex;
-  flex-wrap: wrap;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 0.25rem;
   padding-inline-end: 0.5rem;
@@ -39,8 +64,10 @@
   margin-inline-start: 0.25rem;
 }
 /*
- * To stay on one row, the arrange buttons show icons only when the toolbar is
- * narrow. Their text stays available to screen readers, and each has a tooltip.
+ * The toolbar stays on one row at every width. When the controls are wider
+ * than the available space, the whole row is scaled down to fit.
+ * On narrower toolbars, the arrange buttons show icons only. Their text stays
+ * available to screen readers, and each has a tooltip.
  */
 @container (max-width: 92rem) {
   .sd-toolbar__group--arrange .sd-btn > span {

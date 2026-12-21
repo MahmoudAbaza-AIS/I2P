@@ -1,6 +1,10 @@
 import {
+  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
+  OnDestroy,
+  ViewChild,
   ViewEncapsulation,
   computed,
   inject,
@@ -19,16 +23,18 @@ import { DesignerIconComponent } from '../designer-icon/designer-icon.component'
   imports: [TranslocoModule, DesignerIconComponent],
   template: `
     <div
+      #toolbar
       class="sd-toolbar"
       role="toolbar"
       [attr.aria-label]="'symbolDesigner.toolbar.label' | transloco"
     >
+      <div #line class="sd-toolbar__line">
       <div
-        class="sd-toolbar__group"
+        class="sd-toolbar__group sd-toolbar__group--file"
         role="group"
         [attr.aria-label]="'symbolDesigner.toolbar.file' | transloco"
       >
-        <label class="sd-btn sd-btn--primary">
+        <label class="sd-btn sd-btn--primary" [title]="'symbolDesigner.toolbar.import' | transloco">
           <app-designer-icon name="import" />
           <span>{{ 'symbolDesigner.toolbar.import' | transloco }}</span>
           <input
@@ -78,7 +84,7 @@ import { DesignerIconComponent } from '../designer-icon/designer-icon.component'
       </div>
 
       <div
-        class="sd-toolbar__group"
+        class="sd-toolbar__group sd-toolbar__group--add"
         role="group"
         [attr.aria-label]="'symbolDesigner.toolbar.add' | transloco"
       >
@@ -208,10 +214,17 @@ import { DesignerIconComponent } from '../designer-icon/designer-icon.component'
           </select>
         </label>
       </div>
+      </div>
     </div>
   `,
 })
-export class DesignerToolbarComponent {
+export class DesignerToolbarComponent implements AfterViewInit, OnDestroy {
+  @ViewChild('toolbar', { static: true }) private readonly toolbarRef!: ElementRef<HTMLElement>;
+  @ViewChild('line', { static: true }) private readonly lineRef!: ElementRef<HTMLElement>;
+  private resizeObserver: ResizeObserver | null = null;
+  private mutationObserver: MutationObserver | null = null;
+  private frame = 0;
+
   protected readonly store = inject(SymbolDesignerStore);
   protected readonly roles = TEXT_PLACEHOLDER_ROLES;
   protected readonly backdrops: readonly Backdrop[] = ['theme', 'inverse', 'checker'];
@@ -228,5 +241,60 @@ export class DesignerToolbarComponent {
 
   protected onBackdrop(event: Event): void {
     this.store.backdrop.set((event.target as HTMLSelectElement).value as Backdrop);
+  }
+
+  ngAfterViewInit(): void {
+    this.fitToOneLine();
+    if (typeof ResizeObserver === 'undefined') return;
+    this.resizeObserver = new ResizeObserver(() => this.scheduleFit());
+    this.resizeObserver.observe(this.toolbarRef.nativeElement);
+    this.resizeObserver.observe(this.lineRef.nativeElement);
+    for (const group of Array.from(this.lineRef.nativeElement.children)) {
+      this.resizeObserver.observe(group);
+    }
+    // Language changes replace the button text, which changes the row width.
+    this.mutationObserver = new MutationObserver(() => this.scheduleFit());
+    this.mutationObserver.observe(this.lineRef.nativeElement, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.resizeObserver?.disconnect();
+    this.mutationObserver?.disconnect();
+    if (this.frame) cancelAnimationFrame(this.frame);
+  }
+
+  private scheduleFit(): void {
+    if (this.frame) cancelAnimationFrame(this.frame);
+    this.frame = requestAnimationFrame(() => {
+      this.frame = 0;
+      this.fitToOneLine();
+    });
+  }
+
+  /** Shrink the toolbar row when its controls are wider than the space available. */
+  private fitToOneLine(): void {
+    const toolbar = this.toolbarRef.nativeElement;
+    const line = this.lineRef.nativeElement;
+    const style = getComputedStyle(toolbar);
+    const available =
+      toolbar.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+
+    line.style.setProperty('zoom', '1');
+    line.style.width = 'max-content';
+    const groups = Array.from(line.children) as HTMLElement[];
+    const gap = parseFloat(getComputedStyle(line).columnGap) || 0;
+    const groupsWidth =
+      groups.reduce((sum, group) => sum + group.getBoundingClientRect().width, 0) +
+      gap * Math.max(0, groups.length - 1);
+    const needed = Math.ceil(Math.max(line.scrollWidth, line.offsetWidth, groupsWidth));
+    const scale = available > 0 && needed > available ? (available / needed) * 0.995 : 1;
+    // Give the row the full available width when it fits, so the view controls
+    // stay aligned to the end. Use an explicit width so zoom cannot stretch it.
+    line.style.width = `${scale < 1 ? needed : Math.max(needed, available)}px`;
+    line.style.setProperty('zoom', scale.toFixed(4));
   }
 }
